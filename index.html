@@ -33,7 +33,7 @@
     <i class="fas fa-spinner fa-spin"></i> <span id="global-loader-text">Saving...</span>
   </div>
 
-  <!-- PUBLIC CUSTOMER SELF-COMPLAINT PORTAL (?complaint=1) -->
+  <!-- PUBLIC CUSTOMER SELF-COMPLAINT PORTAL (?complaint=1) - STRICT LOCK -->
   <div id="public-complaint-screen" class="fixed inset-0 bg-slate-950 z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-4 my-auto">
       <div class="text-center border-b pb-3">
@@ -52,8 +52,27 @@
         <i class="fas fa-paper-plane mr-1"></i> Complaint Submit Karein
       </button>
       <div id="pub-cmp-success" class="hidden p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-900 font-bold text-center"></div>
-      <div class="text-center pt-1">
-        <button onclick="closePublicComplaintPortal()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700">Staff / Admin Login →</button>
+      <p class="text-[10px] text-center text-slate-400 pt-1">Kirtika Mobile - The TB Store • Customer Support</p>
+    </div>
+  </div>
+
+  <!-- SHOP QR STANDY MODAL -->
+  <div id="shop-qr-modal" class="fixed inset-0 bg-slate-950/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-3 text-xs">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-extrabold text-sm text-slate-900"><i class="fas fa-qrcode text-indigo-600 mr-1.5"></i>Shop Counter Complaint QR</h3>
+        <button onclick="closeModalById('shop-qr-modal')" class="text-slate-400 font-bold text-base">✕</button>
+      </div>
+      <div id="shop-qr-print-area" class="p-4 border-2 border-slate-900 rounded-2xl bg-white text-center space-y-2">
+        <p class="font-black text-base text-indigo-950">KIRTIKA MOBILE - THE TB STORE</p>
+        <p class="text-[11px] font-bold text-slate-600">Scan For Customer Complaint & Support</p>
+        <div id="shop-qr-canvas-box" class="flex justify-center py-2"></div>
+        <p id="shop-qr-link-text" class="text-[10px] font-mono text-slate-500 break-all"></p>
+        <p class="text-[10px] font-bold text-slate-700">Madhuban, Jodhpur • 8209618586</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="printSection('shop-qr-print-area')" class="py-2.5 bg-slate-900 text-white font-bold rounded-xl"><i class="fas fa-print mr-1"></i>Print QR</button>
+        <button onclick="downloadShopQRImage(this)" class="py-2.5 bg-indigo-600 text-white font-bold rounded-xl"><i class="fas fa-download mr-1"></i>Download PNG</button>
       </div>
     </div>
   </div>
@@ -110,8 +129,9 @@
 
   <!-- MAIN CONTENT -->
   <main class="max-w-6xl mx-auto p-3 md:p-5">
+```[cite: 1]
 
-    <!-- ==================== TAB 1: BILLING ==================== -->
+<!-- ==================== TAB 1: BILLING ==================== -->
     <section id="tab-pos" class="space-y-3">
       <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 space-y-2.5">
         <div class="flex gap-2">
@@ -573,7 +593,7 @@
         <button onclick="showMoreSubView('online')" id="more-btn-online" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-shipping-fast text-indigo-600 text-base mb-1"></i><p class="font-extrabold text-xs">Online Orders</p><p class="text-[10px] text-slate-500">AI WhatsApp + Courier</p></button>
         <button onclick="showMoreSubView('customers')" id="more-btn-customers" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-address-book text-emerald-600 text-base mb-1"></i><p class="font-extrabold text-xs">Customers (<span id="unique-cust-count">0</span>)</p><p class="text-[10px] text-slate-500">Add, Notes & Export</p></button>
         <button onclick="showMoreSubView('feedback')" id="more-btn-feedback" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-star text-amber-500 text-base mb-1"></i><p class="font-extrabold text-xs">Feedback (<span id="fb-avg-badge">5.0★</span>)</p><p class="text-[10px] text-slate-500">Ratings & Tags</p></button>
-        <button onclick="showMoreSubView('complaints')" id="more-btn-complaints" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-headset text-rose-600 text-base mb-1"></i><p class="font-extrabold text-xs">Complaints (<span id="cmp-open-count">0</span>)</p><p class="text-[10px] text-slate-500">Tickets & Self Link</p></button>
+        <button onclick="showMoreSubView('complaints')" id="more-btn-complaints" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-headset text-rose-600 text-base mb-1"></i><p class="font-extrabold text-xs">Complaints (<span id="cmp-open-count">0</span>)</p><p class="text-[10px] text-slate-500">Tickets, Link & Shop QR</p></button>
         <button onclick="showMoreSubView('followups')" id="more-btn-followups" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-phone-alt text-sky-600 text-base mb-1"></i><p class="font-extrabold text-xs">Follow-up Board</p><p class="text-[10px] text-slate-500">Quotes & Callbacks</p></button>
         <button onclick="showMoreSubView('reservations')" id="more-btn-reservations" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-bookmark text-violet-600 text-base mb-1"></i><p class="font-extrabold text-xs">Reservations</p><p class="text-[10px] text-slate-500">Advance Hold Stock</p></button>
         <button onclick="showMoreSubView('attendance')" id="more-btn-attendance" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-calendar-check text-rose-600 text-base mb-1"></i><p class="font-extrabold text-xs">Attendance</p><p class="text-[10px] text-slate-500">Visual Calendar</p></button>
@@ -583,7 +603,7 @@
         <button onclick="showMoreSubView('returns')" id="more-btn-returns" class="p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-undo-alt text-amber-600 text-base mb-1"></i><p class="font-extrabold text-xs">Supplier Returns</p><p class="text-[10px] text-slate-500">Warranty & Credit Note</p></button>
         <button onclick="showMoreSubView('suppay')" id="more-btn-suppay" class="admin-only-el p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-calendar-day text-teal-600 text-base mb-1"></i><p class="font-extrabold text-xs">Supplier Pay Cal</p><p class="text-[10px] text-slate-500">Due Dates & Balance</p></button>
         <button onclick="showMoreSubView('transfer')" id="more-btn-transfer" class="admin-only-el p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-exchange-alt text-indigo-600 text-base mb-1"></i><p class="font-extrabold text-xs">Stock Transfer</p><p class="text-[10px] text-slate-500">Main ↔ Branch 2</p></button>
-        <button onclick="showMoreSubView('pbills')" id="more-btn-pbills" class="admin-only-el p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-file-invoice text-violet-600 text-base mb-1"></i><p class="font-extrabold text-xs">Purchase Bills (<span id="saved-pb-count">0</span>)</p><p class="text-[10px] text-slate-500">Open & Edit</p></button>
+        <button onclick="showMoreSubView('pbills')" id="more-btn-pbills" class="admin-only-el p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-truck-loading text-violet-600 text-base mb-1"></i><p class="font-extrabold text-xs">Suppliers & Bills (<span id="saved-pb-count">0</span>)</p><p class="text-[10px] text-slate-500">8-Tab Hub & Ledger</p></button>
         <button onclick="showMoreSubView('staff')" id="more-btn-staff" class="admin-only-el p-3 bg-white text-slate-800 border border-slate-200 rounded-2xl text-left shadow-sm"><i class="fas fa-users-cog text-slate-700 text-base mb-1"></i><p class="font-extrabold text-xs">Staff & PIN</p><p class="text-[10px] text-slate-500">Name, PIN & Salary</p></button>
       </div>
 
@@ -717,16 +737,16 @@
         <div id="feedbacks-list" class="divide-y divide-slate-100 text-xs max-h-72 overflow-y-auto"></div>
       </div>
 
-      <!-- SUBVIEW 4: CUSTOMER COMPLAINT TICKETS (COUNTER + DIRECT CUSTOMER LINK) -->
+      <!-- SUBVIEW 4: CUSTOMER COMPLAINT TICKETS (COUNTER + DIRECT CUSTOMER LINK + SHOP QR) -->
       <div id="more-sub-complaints" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-rose-200 space-y-3">
         <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
           <div>
             <h3 class="font-extrabold text-sm text-rose-900"><i class="fas fa-headset text-rose-600 mr-1.5"></i>Customer Complaint Tickets</h3>
-            <p class="text-[11px] text-slate-500">Customer link se direct complain sheet mein aati hai—staff chhupa nahi sakta</p>
+            <p class="text-[11px] text-slate-500">Customer link & shop QR se direct complain sheet mein aati hai—staff chhupa nahi sakta</p>
           </div>
-          <div class="flex gap-1.5">
-            <button onclick="copyCustomerComplaintLink()" class="px-3 py-1.5 bg-indigo-600 text-white rounded-xl text-[11px] font-bold"><i class="fas fa-link mr-1"></i>Copy Customer Link</button>
-            <button onclick="openPublicComplaintPortal()" class="px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-[11px] font-bold">Open Form</button>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="copyComplaintLinkWithQR()" class="px-3 py-1.5 bg-slate-900 text-amber-300 rounded-xl text-[11px] font-extrabold"><i class="fas fa-qrcode mr-1"></i>Shop QR & Link</button>
+            <button onclick="copyCustomerComplaintLink()" class="px-3 py-1.5 bg-indigo-600 text-white rounded-xl text-[11px] font-bold"><i class="fas fa-link mr-1"></i>Copy Link</button>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs">
@@ -955,7 +975,242 @@
       </div>
 
       <div id="more-sub-transfer" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-indigo-200 space-y-3"><h3 class="font-extrabold text-sm text-indigo-900"><i class="fas fa-exchange-alt text-indigo-600 mr-1.5"></i>Stock Transfer (<span class="active-branch-label">Main Branch</span> Se Doosri Branch)</h3><div class="grid grid-cols-1 sm:grid-cols-4 gap-2"><select id="trf-prod-select" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-semibold sm:col-span-2"></select><select id="trf-to-branch" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-bold text-indigo-700"></select><div class="flex gap-1.5"><input type="number" id="trf-qty" placeholder="Qty" class="w-full p-2.5 bg-slate-50 border rounded-xl text-xs font-bold"><button onclick="executeBranchTransfer(this)" class="px-4 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-xs">Transfer</button></div></div></div>
-      <div id="more-sub-pbills" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-3"><h3 class="font-extrabold text-sm text-slate-800"><i class="fas fa-file-invoice text-violet-600 mr-1.5"></i>Saved Supplier Purchase Bills</h3><div id="purchase-bills-list" class="space-y-2.5 text-xs"></div></div>
+
+      <!-- SUBVIEW 10: ADVANCE 8-TAB SUPPLIER & PURCHASE HUB -->
+      <div id="more-sub-pbills" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-indigo-200 space-y-4 text-xs">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2.5">
+          <div>
+            <h3 class="font-extrabold text-sm text-indigo-950"><i class="fas fa-truck-loading text-indigo-600 mr-1.5"></i>Advance Supplier & Purchase Hub</h3>
+            <p class="text-[11px] text-slate-500">8-tab profile (Overview, Purchase, Ledger, Payments, Returns, Products, Documents, Notes) + Due Alerts</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="toggleSupplierSectionView('directory')" id="sup-tab-btn-directory" class="px-3 py-1.5 bg-indigo-600 text-white rounded-xl font-extrabold text-[11px]">Suppliers & Profile</button>
+            <button onclick="toggleSupplierSectionView('newbill')" id="sup-tab-btn-newbill" class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl font-bold text-[11px]">+ Purchase Bill</button>
+            <button onclick="toggleSupplierSectionView('returns')" id="sup-tab-btn-returns" class="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl font-bold text-[11px]">Defective / Returns</button>
+          </div>
+        </div>
+
+        <div id="supplier-due-alert-box" class="hidden p-3 rounded-2xl border border-amber-300 bg-amber-50 space-y-1.5"></div>
+
+        <!-- VIEW A: SUPPLIER DIRECTORY + 8-TAB PROFILE -->
+        <div id="sup-view-directory" class="space-y-4">
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+            <p class="font-extrabold text-slate-800">+ Naya Supplier / Firm Save Karein:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+              <input type="text" id="sp-prof-firm" placeholder="Firm Name (e.g. ABC Mobile Parts) *" class="p-2 bg-white border rounded-xl font-bold">
+              <input type="text" id="sp-prof-name" placeholder="Supplier / Owner Name *" class="p-2 bg-white border rounded-xl">
+              <input type="tel" id="sp-prof-phone" placeholder="Supplier Mobile No." class="p-2 bg-white border rounded-xl font-mono">
+              <input type="text" id="sp-prof-gst" placeholder="GSTIN" class="p-2 bg-white border rounded-xl font-mono uppercase">
+              <input type="text" id="sp-prof-cp" placeholder="Sales / Contact Person Name" class="p-2 bg-white border rounded-xl">
+              <input type="tel" id="sp-prof-cpphone" placeholder="Contact Person Mobile" class="p-2 bg-white border rounded-xl font-mono">
+              <input type="text" id="sp-prof-addr" placeholder="Complete Address" class="p-2 bg-white border rounded-xl">
+              <input type="number" id="sp-prof-opbal" placeholder="Opening Balance (₹ Cr)" class="p-2 bg-white border rounded-xl font-bold text-indigo-700">
+            </div>
+            <div class="flex flex-wrap gap-2 items-center">
+              <input type="text" id="sp-prof-notes" placeholder="Default Notes / Terms" class="flex-1 min-w-[200px] p-2 bg-white border rounded-xl">
+              <button onclick="saveNewSupplierProfile(this)" class="px-4 py-2 bg-slate-900 text-amber-300 font-extrabold rounded-xl">+ Save Supplier</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/60 p-2.5 rounded-2xl border border-indigo-100">
+            <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+              <span class="font-extrabold text-indigo-950 shrink-0">Active Supplier:</span>
+              <select id="active-supplier-select" onchange="selectSupplierProfile(this.value)" class="w-full p-2 bg-white border border-indigo-200 rounded-xl font-extrabold text-slate-900"></select>
+            </div>
+            <div id="supplier-chips-bar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div id="supplier-profile-workspace" class="border border-slate-200 rounded-2xl p-3.5 bg-white space-y-3">
+            <div class="flex flex-wrap justify-between items-start gap-2 border-b pb-2.5">
+              <div>
+                <h4 id="sup-active-title" class="font-black text-base text-slate-900">ABC Mobile Parts</h4>
+                <p id="sup-active-meta" class="text-[11px] text-slate-500"></p>
+              </div>
+              <button onclick="openQuickSupplierPaymentPrompt()" class="px-3.5 py-2 bg-emerald-600 text-white font-extrabold rounded-xl shadow text-[11px]">+ Payment (Cash / UPI)</button>
+            </div>
+
+            <div class="flex gap-1.5 overflow-x-auto pb-1 border-b">
+              <button onclick="switchSupplierDetailTab('overview')" id="sdt-overview" class="px-3 py-1.5 rounded-xl font-extrabold text-[11px] bg-slate-900 text-white whitespace-nowrap">Overview</button>
+              <button onclick="switchSupplierDetailTab('purchase')" id="sdt-purchase" class="px-3 py-1.5 rounded-xl font-bold text-[11px] bg-slate-100 text-slate-700 whitespace-nowrap">Purchase</button>
+              <button onclick="switchSupplierDetailTab('ledger')" id="sdt-ledger" class="px-3 py-1.5 rounded-xl font-bold text-[11px] bg-slate-100 text-slate-700 whitespace-nowrap">Ledger</button>
+              <button onclick="switchSupplierDetailTab('payments')" id="sdt-payments" class="px-3 py-1.5 rounded-xl font-bold text-[11px] bg-slate-100 text-slate-700 whitespace-nowrap">Payments</button>
+              <button onclick="switchSupplierDetailTab('returns')" id="sdt-returns" class="px-3 py-1.5 rounded-xl font-bold text-[11px] bg-slate-100 text-slate-700 whitespace-nowrap">Returns</button>
+              <button onclick="switchSupplierDetailTab('products')" id="sdt-products" class="px-3 py-1.5 rounded-xl font-bold text-[11px] bg-slate-100 text-slate-700 whitespace-nowrap">Products</button>
+              <button onclick="switchSupplierDetailTab('documents')" id="sdt-documents" class="px-3 py-1.5 rounded-xl font-bold text-[11px] bg-slate-100 text-slate-700 whitespace-nowrap">Documents</button>
+              <button onclick="switchSupplierDetailTab('notes')" id="sdt-notes" class="px-3 py-1.5 rounded-xl font-bold text-[11px] bg-slate-100 text-slate-700 whitespace-nowrap">Notes</button>
+            </div>
+
+            <div id="sdp-overview" class="space-y-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="p-3 bg-indigo-50 border border-indigo-100 rounded-2xl">
+                  <p class="text-[10px] font-bold text-indigo-700 uppercase">Total Purchase</p>
+                  <p id="sup-ov-purchase" class="text-base font-black text-indigo-950 mt-0.5">₹0</p>
+                </div>
+                <div class="p-3 bg-emerald-50 border border-emerald-100 rounded-2xl">
+                  <p class="text-[10px] font-bold text-emerald-700 uppercase">Total Paid</p>
+                  <p id="sup-ov-paid" class="text-base font-black text-emerald-950 mt-0.5">₹0</p>
+                </div>
+                <div class="p-3 bg-rose-50 border border-rose-100 rounded-2xl">
+                  <p class="text-[10px] font-bold text-rose-700 uppercase">Outstanding</p>
+                  <p id="sup-ov-due" class="text-base font-black text-rose-900 mt-0.5">₹0</p>
+                </div>
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-2xl">
+                  <p class="text-[10px] font-bold text-slate-600 uppercase">Last Purchase</p>
+                  <p id="sup-ov-last" class="text-sm font-black text-slate-900 mt-1">--</p>
+                </div>
+              </div>
+              <div class="border rounded-xl overflow-hidden">
+                <p class="px-3 py-2 bg-slate-50 font-extrabold text-slate-700 border-b">Recent Transactions</p>
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-100/70 text-[11px] text-slate-600">
+                    <tr><th class="p-2">Date</th><th class="p-2">Particular</th><th class="p-2 text-right">Amount</th></tr>
+                  </thead>
+                  <tbody id="sup-ov-recent-tbody" class="divide-y"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="sdp-purchase" class="hidden space-y-2"><div id="sup-tab-purchase-list" class="space-y-2"></div></div>
+            <div id="sdp-ledger" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 bg-slate-50 p-2.5 rounded-xl border">
+                <select id="sup-led-type" class="p-2 bg-white border rounded-xl font-bold">
+                  <option value="Opening Balance">Opening Balance (Cr)</option>
+                  <option value="Purchase">Purchase Bill (Cr)</option>
+                  <option value="Payment">Payment (Dr)</option>
+                  <option value="Purchase Return">Purchase Return (Dr)</option>
+                  <option value="Credit Note">Credit Note (Dr)</option>
+                  <option value="Debit Note">Debit Note (Dr)</option>
+                </select>
+                <input type="number" id="sup-led-amt" placeholder="Amount (₹) *" class="p-2 bg-white border rounded-xl font-black text-indigo-700">
+                <input type="text" id="sup-led-ref" placeholder="Bill / Note No." class="p-2 bg-white border rounded-xl font-mono">
+                <input type="text" id="sup-led-note" placeholder="Remark" class="p-2 bg-white border rounded-xl">
+                <button onclick="addActiveSupplierLedgerEntry(this)" class="px-3 py-2 bg-indigo-600 text-white font-extrabold rounded-xl">+ Add Entry</button>
+              </div>
+              <div class="overflow-x-auto border rounded-xl">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-slate-100 text-slate-700 text-[11px]">
+                    <tr><th class="p-2">Transaction</th><th class="p-2 text-right">Debit</th><th class="p-2 text-right">Credit</th><th class="p-2 text-right">Balance</th></tr>
+                  </thead>
+                  <tbody id="sup-tab-ledger-tbody" class="divide-y"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="sdp-payments" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-emerald-50/60 p-2.5 rounded-xl border border-emerald-200">
+                <input type="number" id="sup-pay-amt" placeholder="Pay Amount (₹) *" class="p-2 bg-white border rounded-xl font-black text-emerald-800">
+                <select id="sup-pay-mode" class="p-2 bg-white border rounded-xl font-bold">
+                  <option value="Cash">Cash</option>
+                  <option value="UPI">UPI</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="Cheque">Cheque</option>
+                </select>
+                <input type="text" id="sup-pay-ref" placeholder="UTR / Bill Ref / Note" class="p-2 bg-white border rounded-xl">
+                <button onclick="recordActiveSupplierPayment(this)" class="px-3 py-2 bg-emerald-600 text-white font-extrabold rounded-xl">Pay & Reduce Due</button>
+              </div>
+              <div id="sup-tab-payments-list" class="space-y-2"></div>
+            </div>
+
+            <div id="sdp-returns" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200">
+                <input type="text" id="sup-ret-prod" placeholder="Defective Item Name *" class="p-2 bg-white border rounded-xl font-bold">
+                <select id="sup-ret-action" class="p-2 bg-white border rounded-xl font-bold">
+                  <option value="Exchanged / Replaced">Exchanged / Replaced</option>
+                  <option value="Credit Note">Credit Note (Less in Payable)</option>
+                  <option value="Pending Replacement">Pending Replacement</option>
+                </select>
+                <input type="number" id="sup-ret-amt" placeholder="Credit / Value (₹)" class="p-2 bg-white border rounded-xl font-bold">
+                <button onclick="addActiveSupplierReturn(this)" class="px-3 py-2 bg-amber-500 text-slate-950 font-extrabold rounded-xl">+ Save Return</button>
+              </div>
+              <div id="sup-tab-returns-list" class="space-y-2"></div>
+            </div>
+
+            <div id="sdp-products" class="hidden space-y-2"><div id="sup-tab-products-list" class="divide-y border rounded-xl px-3 bg-slate-50/50"></div></div>
+            <div id="sdp-documents" class="hidden space-y-2"><div id="sup-tab-docs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div></div>
+            <div id="sdp-notes" class="hidden space-y-2"><div id="sup-tab-notes-box" class="p-3 bg-slate-50 border rounded-xl space-y-1.5 text-slate-700"></div></div>
+          </div>
+
+          <div class="pt-2 border-t space-y-2">
+            <p class="font-extrabold text-slate-700">All Saved Purchase Bills:</p>
+            <div id="purchase-bills-list" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- VIEW B: NEW PURCHASE BILL FORM (MANUAL + AI + HD PHOTO + DUE SCHEDULE) -->
+        <div id="sup-view-newbill" class="hidden p-3.5 bg-indigo-50/60 border border-indigo-200 rounded-2xl space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <p class="font-extrabold text-indigo-950">+ Naya Purchase Bill (Full Details + AI + HD Photo)</p>
+            <div class="flex flex-wrap gap-1.5">
+              <label class="px-3 py-1.5 bg-indigo-600 text-white rounded-xl font-bold text-[11px] cursor-pointer">
+                <i class="fas fa-magic mr-1"></i>AI Bill Scan
+                <input type="file" accept="image/*" onchange="handleSupplierAIBillScan(event)" class="hidden">
+              </label>
+              <label class="px-3 py-1.5 bg-white border border-indigo-300 text-indigo-900 rounded-xl font-bold text-[11px] cursor-pointer">
+                <i class="fas fa-camera mr-1"></i><span id="mpb-hd-photo-lbl">HD Bill Photo</span>
+                <input type="file" accept="image/*" capture="environment" onchange="captureHDPurchaseBillPhoto(event)" class="hidden">
+              </label>
+            </div>
+          </div>
+          <input type="hidden" id="mpb-hd-photo-data">
+          <img id="mpb-hd-photo-preview" class="hidden max-h-40 rounded-xl border object-contain bg-white p-1">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+            <input type="text" id="mpb-supplier" placeholder="Supplier / Firm Name *" class="p-2.5 bg-white border rounded-xl font-bold">
+            <input type="tel" id="mpb-supphone" placeholder="Supplier Mobile" class="p-2.5 bg-white border rounded-xl font-mono">
+            <input type="text" id="mpb-cp" placeholder="Sales / Contact Person" class="p-2.5 bg-white border rounded-xl">
+            <input type="tel" id="mpb-cpphone" placeholder="Contact Mobile" class="p-2.5 bg-white border rounded-xl font-mono">
+            <input type="text" id="mpb-billno" placeholder="Supplier Bill No. *" class="p-2.5 bg-white border rounded-xl font-mono font-bold">
+            <div class="flex items-center gap-1 bg-white border rounded-xl px-2">
+              <input type="text" id="mpb-date" placeholder="dd/mm/yyyy" class="w-full py-2 bg-transparent focus:outline-none">
+              <input type="date" onchange="syncPickerToText(this.value, 'mpb-date')" class="w-6 text-[10px] bg-transparent">
+            </div>
+            <input type="text" id="mpb-gst" placeholder="GSTIN" class="p-2.5 bg-white border rounded-xl font-mono uppercase">
+            <input type="text" id="mpb-address" placeholder="Address" class="p-2.5 bg-white border rounded-xl">
+            <input type="text" id="mpb-details" placeholder="Items / Maal Details *" class="p-2.5 bg-white border rounded-xl sm:col-span-2">
+            <input type="number" id="mpb-total" placeholder="Total Bill Amount (₹) *" class="p-2.5 bg-white border rounded-xl font-black text-indigo-700">
+            <input type="number" id="mpb-paid" placeholder="Paid Now (₹)" class="p-2.5 bg-white border rounded-xl font-bold text-emerald-700">
+          </div>
+
+          <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-amber-950 text-[11px]">Payment Mode & Due Alert Schedule:</span>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="applySupplierDueCycle(7, 'Weekly (7 Days)')" class="px-2 py-1 bg-amber-500 text-slate-950 rounded-lg text-[10px] font-black">Weekly (7d)</button>
+                <button type="button" onclick="applySupplierDueCycle(10, '10 Days')" class="px-2 py-1 bg-white border border-amber-300 rounded-lg text-[10px] font-bold">10 Days</button>
+                <button type="button" onclick="applySupplierDueCycle(15, '15 Days')" class="px-2 py-1 bg-white border border-amber-300 rounded-lg text-[10px] font-bold">15 Days</button>
+                <button type="button" onclick="applySupplierDueCycle(30, 'Monthly (30d)')" class="px-2 py-1 bg-white border border-amber-300 rounded-lg text-[10px] font-bold">Monthly (30d)</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="mpb-paymode" class="p-2 bg-white border border-amber-300 rounded-xl font-bold">
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cheque">Cheque</option>
+              </select>
+              <div class="flex items-center gap-1 bg-white border border-amber-300 rounded-xl px-2">
+                <input type="text" id="mpb-duedate" placeholder="Due Date dd/mm/yyyy" class="w-full py-2 bg-transparent font-bold focus:outline-none">
+                <input type="date" onchange="syncPickerToText(this.value, 'mpb-duedate')" class="w-6 text-[10px] bg-transparent">
+              </div>
+              <select id="mpb-cycle" class="p-2 bg-white border border-amber-300 rounded-xl font-bold">
+                <option value="Custom Date">Custom Date</option>
+                <option value="Weekly (7 Days)">Weekly (7 Days)</option>
+                <option value="10 Days">10 Days</option>
+                <option value="15 Days">15 Days</option>
+                <option value="Monthly (30d)">Monthly (30d)</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="saveManualPurchaseBillEntry(this)" class="px-5 py-2.5 bg-indigo-600 text-white font-extrabold rounded-xl shadow">+ Purchase Bill Save Karein</button>
+        </div>
+
+        <!-- VIEW C: DEFECTIVE / RETURNS QUICK ENTRY -->
+        <div id="sup-view-returns" class="hidden p-3.5 bg-amber-50/50 border border-amber-200 rounded-2xl space-y-2">
+          <p class="font-extrabold text-amber-950">Defective / Return Items ke liye upar "Supplier Returns" ya active supplier ke "Returns" tab ka upyog karein.</p>
+        </div>
+      </div>
+
       <div id="more-sub-staff" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-3"><div id="admin-staff-panel" class="space-y-3"><h3 class="font-extrabold text-sm">Staff & Admin Name, PIN & Salary</h3><div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5"><input type="text" id="stf-name" placeholder="Staff / Admin Name *" class="p-2.5 bg-slate-50 border rounded-xl text-xs"><input type="tel" id="stf-pin" maxlength="4" placeholder="4-Digit PIN *" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-mono"><select id="stf-role" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-semibold"><option value="Staff">Staff</option><option value="Manager">Manager</option><option value="Admin">Admin</option></select><input type="number" id="stf-salary" placeholder="Monthly Salary (₹)" class="p-2.5 bg-slate-50 border rounded-xl text-xs"></div><button onclick="addStaffMember(this)" class="px-5 py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-xs">+ Naya Staff Save Karein</button><div id="staff-list-box" class="divide-y divide-slate-100 text-xs"></div></div></div>
     </section>
   </main>
@@ -1034,31 +1289,7 @@
       <button id="claim-gift-btn" onclick="claimCustomerLoyaltyGift(this)" class="hidden w-full py-2.5 bg-amber-500 text-slate-950 font-black rounded-xl text-xs">🎁 Gift Given (Reset Card)</button>
     </div>
   </div>
-
-  <!-- ADD STOCK INWARD MODAL -->
-  <div id="add-stock-inward-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3">
-      <div class="flex justify-between items-center border-b pb-2">
-        <h3 class="font-extrabold text-sm text-emerald-800"><i class="fas fa-plus-square mr-1.5"></i>Add New Stock Inward</h3>
-        <button onclick="closeModalById('add-stock-inward-modal')" class="text-slate-400 font-bold">✕</button>
-      </div>
-      <input type="hidden" id="inward-prod-id">
-      <div class="p-2.5 bg-slate-50 rounded-xl border text-xs">
-        <p class="font-extrabold text-slate-800" id="inward-prod-title">Product</p>
-        <p class="text-[11px] text-slate-500">Current Stock: <b id="inward-curr-stock">0</b></p>
-      </div>
-      <input type="number" id="inward-add-qty" placeholder="Naya Stock Qty Kitna Aaya? *" class="w-full p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-sm font-black text-emerald-900">
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <div><span class="text-[10px] font-bold text-slate-500">Cost Price (₹)</span><input type="number" id="inward-cost" class="w-full p-2 bg-slate-50 border rounded-xl"></div>
-        <div><span class="text-[10px] font-bold text-slate-500">MRP (₹)</span><input type="number" id="inward-mrp" class="w-full p-2 bg-slate-50 border rounded-xl"></div>
-        <div><span class="text-[10px] font-bold text-slate-500">Retail Price (₹)</span><input type="number" id="inward-price" class="w-full p-2 bg-slate-50 border rounded-xl font-bold"></div>
-        <div><span class="text-[10px] font-bold text-slate-500">Wholesale (₹)</span><input type="number" id="inward-whl" class="w-full p-2 bg-slate-50 border rounded-xl"></div>
-      </div>
-      <input type="text" id="inward-note" placeholder="Supplier / Bill Note (Optional)" class="w-full p-2 bg-slate-50 border rounded-xl text-xs">
-      <button onclick="submitStockInward(this)" class="w-full py-3 bg-emerald-600 text-white font-extrabold rounded-xl text-xs shadow">+ Stock Add Karein</button>
-    </div>
-  </div>
-
+  <div id="add-stock-inward-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3"><div class="flex justify-between items-center border-b pb-2"><h3 class="font-extrabold text-sm text-emerald-800"><i class="fas fa-plus-square mr-1.5"></i>Add New Stock Inward</h3><button onclick="closeModalById('add-stock-inward-modal')" class="text-slate-400 font-bold">✕</button></div><input type="hidden" id="inward-prod-id"><div class="p-2.5 bg-slate-50 rounded-xl border text-xs"><p class="font-extrabold text-slate-800" id="inward-prod-title">Product</p><p class="text-[11px] text-slate-500">Current Stock: <b id="inward-curr-stock">0</b></p></div><input type="number" id="inward-add-qty" placeholder="Naya Stock Qty Kitna Aaya? *" class="w-full p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-sm font-black text-emerald-900"><div class="grid grid-cols-2 gap-2 text-xs"><div><span class="text-[10px] font-bold text-slate-500">Cost Price (₹)</span><input type="number" id="inward-cost" class="w-full p-2 bg-slate-50 border rounded-xl"></div><div><span class="text-[10px] font-bold text-slate-500">MRP (₹)</span><input type="number" id="inward-mrp" class="w-full p-2 bg-slate-50 border rounded-xl"></div><div><span class="text-[10px] font-bold text-slate-500">Retail Price (₹)</span><input type="number" id="inward-price" class="w-full p-2 bg-slate-50 border rounded-xl font-bold"></div><div><span class="text-[10px] font-bold text-slate-500">Wholesale (₹)</span><input type="number" id="inward-whl" class="w-full p-2 bg-slate-50 border rounded-xl"></div></div><input type="text" id="inward-note" placeholder="Supplier / Bill Note (Optional)" class="w-full p-2 bg-slate-50 border rounded-xl text-xs"><button onclick="submitStockInward(this)" class="w-full py-3 bg-emerald-600 text-white font-extrabold rounded-xl text-xs shadow">+ Stock Add Karein</button></div></div>
   <div id="udhar-jama-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3"><div class="flex justify-between items-center border-b pb-2"><h3 class="font-extrabold text-sm text-emerald-800"><i class="fas fa-hand-holding-usd mr-1.5"></i>Udhar Jama / Adjust</h3><button onclick="closeModalById('udhar-jama-modal')" class="text-slate-400 font-bold">✕</button></div><input type="hidden" id="jama-inv-id"><div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs"><p class="font-bold text-slate-800" id="jama-cust-label">Customer</p><p class="text-red-700 font-black text-sm mt-0.5">Baaki Udhar: ₹<span id="jama-due-amount">0</span></p></div><input type="number" id="jama-recv-input" placeholder="Kitne Rupaye Jama Kiye? (₹)" class="w-full p-2.5 bg-slate-50 border rounded-xl text-sm font-black text-emerald-700"><select id="jama-mode-select" class="w-full p-2.5 bg-slate-50 border rounded-xl text-xs font-bold"><option value="Cash">Cash Mein Aaye</option><option value="UPI">UPI / Online Aaye</option></select><button onclick="submitUdharJama(this)" id="jama-submit-btn" class="w-full py-3 bg-emerald-600 text-white font-extrabold rounded-xl text-xs shadow">✅ Jama Save Karein</button></div></div>
   <div id="view-pb-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3"><div class="flex justify-between items-center border-b pb-2"><h3 class="font-extrabold text-sm text-slate-800" id="vpb-title">Purchase Bill</h3><button onclick="closeModalById('view-pb-modal')" class="text-slate-400 font-bold">✕</button></div><div id="vpb-content" class="max-h-[70vh] overflow-y-auto space-y-3 text-xs"></div></div></div>
   <div id="edit-pb-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3"><div class="flex justify-between items-center border-b pb-2"><h3 class="font-extrabold text-sm text-slate-800">✏️ Purchase Bill Edit</h3><button onclick="closeModalById('edit-pb-modal')" class="text-slate-400 font-bold">✕</button></div><input type="hidden" id="edit-pb-id"><input type="text" id="edit-pb-supplier" placeholder="Supplier Name" class="w-full p-2.5 bg-slate-50 border rounded-xl text-xs font-bold"><input type="text" id="edit-pb-billno" placeholder="Supplier Bill No." class="w-full p-2.5 bg-slate-50 border rounded-xl text-xs font-mono"><input type="number" id="edit-pb-total" placeholder="Total Amount (₹)" class="w-full p-2.5 bg-slate-50 border rounded-xl text-xs font-black"><button onclick="saveEditedPurchaseBill(this)" class="w-full py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-xs">Update</button></div></div>
@@ -1138,7 +1369,7 @@
     <button onclick="switchTab('expenses')" id="nav-expenses" class="flex flex-col items-center text-slate-400 font-bold text-[11px]"><i class="fas fa-wallet text-base mb-0.5"></i><span>Expense</span></button>
     <button onclick="switchTab('more')" id="nav-more" class="flex flex-col items-center text-slate-400 font-bold text-[11px]"><i class="fas fa-th-large text-base mb-0.5"></i><span>More</span></button>
   </nav>
-  <script>
+ <script>
     const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbxj07TNFJlzVDNP-0X3LqOIU7mX8mTqA2EzYiOztIZda_dUmJcxfDtFkOvZVWZMvtor/exec";
     const LOCAL_CACHE_KEY = "KM_STORE_CACHE_V4";
     const OFFLINE_QUEUE_KEY = "KM_OFFLINE_QUEUE_V1";
@@ -1148,9 +1379,9 @@
     let storeData = {
       staff: [], attendance: [], branches: [], products: [], stockLogs: [], invoices: [],
       counterServices: [], onlineOrders: [], repairs: [], usedPhones: [], expenses: [],
-      cashTransfers: [], returnsBox: [], purchaseBills: [], purchaseReceipts: [],
-      supplierPayments: [], manualCustomers: [], feedbacks: [], complaints: [],
-      followUps: [], reservations: [], loyaltyRules: [], loyaltyClaims: []
+      cashTransfers: [], supplierProfiles: [], supplierLedger: [], returnsBox: [],
+      purchaseBills: [], purchaseReceipts: [], supplierPayments: [], manualCustomers: [],
+      feedbacks: [], complaints: [], followUps: [], reservations: [], loyaltyRules: [], loyaltyClaims: []
     };
     let currentUser = null, activeBranch = "Main Branch", cart = [], heldBills = [], currentPriceMode = 'Retail', selectedCategory = 'All';
     let showLowStockOnly = false, stockViewMode = 'list', deadStockDays = 90, salesPeriodFilter = 'all', exactSalesDate = '', analyticsWindow = '3m', staffSalesFilter = 'All', lastReceipt = null, currentBillTheme = 'thermal', currentBarcodeProd = null;
@@ -1162,6 +1393,7 @@
     let showRepairCostToStaff = localStorage.getItem('km_rep_cost_staff') === 'true';
     let selectedAttStaffId = null, deferredPWAPrompt = null, isFlushingOffline = false;
     let phoneSuggestMatches = [], phoneSuggestIndex = -1;
+    let activeSupplierKey = "", activeSupplierDetailTab = "overview";
 
     let hwPrefs = JSON.parse(localStorage.getItem('km_hw_prefs') || '{"receiptSize":"80mm","barcodeSize":"thermal_50x25"}');
     let scanTargetField = null, zxingCodeReader = null, activeVideoStream = null, nativeDetectorLoop = false, iosScanTimer = null, torchOn = false;
@@ -1244,19 +1476,19 @@
       return true;
     }
 
+    // STRICT PUBLIC COMPLAINT PORTAL LOCK (NO STAFF/ADMIN BYPASS)
     function openPublicComplaintPortal() {
+      currentUser = null;
+      const loginEl = document.getElementById('login-screen');
+      if (loginEl) loginEl.classList.add('hidden');
       const brSel = document.getElementById('pub-cmp-branch');
       const list = storeData.branches.length ? storeData.branches : [{ name: "Main Branch" }];
       brSel.innerHTML = list.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
-      brSel.value = activeBranch;
+      const urlBr = new URLSearchParams(window.location.search).get('branch');
+      brSel.value = (urlBr && list.some(b => b.name === urlBr)) ? urlBr : activeBranch;
       document.getElementById('pub-cmp-success').classList.add('hidden');
       document.getElementById('public-complaint-screen').classList.remove('hidden');
       document.getElementById('public-complaint-screen').classList.add('flex');
-    }
-
-    function closePublicComplaintPortal() {
-      document.getElementById('public-complaint-screen').classList.add('hidden');
-      document.getElementById('public-complaint-screen').classList.remove('flex');
     }
 
     async function submitPublicCustomerComplaint(btn) {
@@ -1266,7 +1498,7 @@
       const branch = document.getElementById('pub-cmp-branch').value || "Main Branch";
       const issue = document.getElementById('pub-cmp-issue').value.trim();
       if (!customer || !phone || !issue) { alert("Naam, Mobile Number aur Problem zaroori hai!"); return; }
-      const res = await callSheetAPI("saveComplaint", { customer, phone, refId, issue, source: "Customer Link", assignedStaff: "Unassigned", branch }, "Submitting Complaint...", btn);
+      const res = await callSheetAPI("saveComplaint", { customer, phone, refId, issue, source: "Customer Link / QR", assignedStaff: "Unassigned", branch }, "Submitting Complaint...", btn);
       if (!res) return;
       if (res.updatedData) { storeData = res.updatedData; saveLocalStoreCache(storeData); }
       ['pub-cmp-name', 'pub-cmp-phone', 'pub-cmp-ref', 'pub-cmp-issue'].forEach(id => document.getElementById(id).value = '');
@@ -1275,11 +1507,42 @@
       box.classList.remove('hidden');
     }
 
-    function copyCustomerComplaintLink() {
+    function getCustomerComplaintUrl() {
       const baseUrl = window.location.href.split('?')[0];
-      const link = `${baseUrl}?complaint=1`;
+      return `${baseUrl}?complaint=1&branch=${encodeURIComponent(activeBranch || "Main Branch")}`;
+    }
+
+    function copyCustomerComplaintLink() {
+      const link = getCustomerComplaintUrl();
       if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
-      alert("Customer Complaint Link:\n" + link);
+      alert("Customer Complaint Link Copied:\n" + link);
+    }
+
+    function copyComplaintLinkWithQR() {
+      const link = getCustomerComplaintUrl();
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      const linkTxt = document.getElementById('shop-qr-link-text');
+      if (linkTxt) linkTxt.innerText = link;
+      const box = document.getElementById('shop-qr-canvas-box');
+      if (box) {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(link)}`;
+        box.innerHTML = `<img id="shop-qr-img" src="${qrSrc}" alt="Shop Complaint QR" crossorigin="anonymous" class="w-44 h-44 rounded-xl border p-1 bg-white">`;
+      }
+      const m = document.getElementById('shop-qr-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+
+    function downloadShopQRImage(btn) {
+      const img = document.getElementById('shop-qr-img');
+      if (!img || !img.src) return;
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.download = `Kirtika-Mobile-Complaint-QR-${(activeBranch || 'Main').replace(/\s+/g, '-')}.png`;
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (btn) { const orig = btn.innerHTML; btn.innerText = "✓ Downloaded"; setTimeout(() => { btn.innerHTML = orig; }, 1200); }
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -1365,7 +1628,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        ['selfie-viewer-modal', 'edit-repair-modal', 'exchange-bill-modal', 'loyalty-card-modal', 'add-stock-inward-modal', 'udhar-jama-modal', 'view-pb-modal', 'edit-pb-modal', 'edit-staff-modal', 'quick-photo-cart-modal', 'view-bill-photos-modal', 'edit-inv-modal', 'edit-prod-modal', 'hardware-modal', 'ai-copilot-modal', 'add-branch-modal', 'held-bills-modal', 'backup-modal', 'cust-history-modal', 'receipt-modal'].forEach(closeModalById);
+        ['shop-qr-modal', 'selfie-viewer-modal', 'edit-repair-modal', 'exchange-bill-modal', 'loyalty-card-modal', 'add-stock-inward-modal', 'udhar-jama-modal', 'view-pb-modal', 'edit-pb-modal', 'edit-staff-modal', 'quick-photo-cart-modal', 'view-bill-photos-modal', 'edit-inv-modal', 'edit-prod-modal', 'hardware-modal', 'ai-copilot-modal', 'add-branch-modal', 'held-bills-modal', 'backup-modal', 'cust-history-modal', 'receipt-modal'].forEach(closeModalById);
         return;
       }
       if (e.key === "F2") {
@@ -1470,13 +1733,12 @@
           if (cached && Array.isArray(cached.staff) && cached.staff.length) {
             storeData = { ...storeData, ...cached };
             hydrateLoginOptions();
-            renderAllViews();
+            if (!isPublicComplaintLink) renderAllViews();
           }
         }
       } catch (e) {}
 
       if (isPublicComplaintLink) {
-        document.getElementById('login-screen').classList.add('hidden');
         openPublicComplaintPortal();
       }
 
@@ -1532,7 +1794,11 @@
         storeData = { ...storeData, ...data };
         saveLocalStoreCache(storeData);
         hydrateLoginOptions();
-        renderAllViews();
+        if (new URLSearchParams(window.location.search).get("complaint") === "1") {
+          openPublicComplaintPortal();
+        } else {
+          renderAllViews();
+        }
         flushOfflineQueue(false);
       } catch (err) {
         if (!storeData.staff.length) alert("Google Sheet API connect nahi hui: " + err.message);
@@ -1560,7 +1826,7 @@
     function branchFollowUps() { return (storeData.followUps || []).filter(fu => (fu.branch || "Main Branch") === activeBranch); }
     function branchReservations() { return (storeData.reservations || []).filter(rsv => (rsv.branch || "Main Branch") === activeBranch); }
 
-    function switchActiveBranch(brName) { activeBranch = brName; cart = []; posPageLimit = 30; invPageLimit = 30; repPageLimit = 30; document.querySelectorAll('.active-branch-label').forEach(el => el.innerText = activeBranch); renderCart(); renderAllViews(); }
+    function switchActiveBranch(brName) { activeBranch = brName; cart = []; posPageLimit = 30; invPageLimit = 30; repPageLimit = 30; activeSupplierKey = ""; document.querySelectorAll('.active-branch-label').forEach(el => el.innerText = activeBranch); renderCart(); renderAllViews(); }
     function openAddBranchModal() { document.getElementById('add-branch-modal').classList.remove('hidden'); document.getElementById('add-branch-modal').classList.add('flex'); }
     async function createNewBranch(btn) {
       const name = document.getElementById('br-name').value.trim(); if (!name) return;
@@ -1579,11 +1845,10 @@
       renderInvoicesList(); renderReturnsAndExchangesTracker(); renderAnalyticsReport(); renderUdharKhataList(); renderCashTransfersList(); renderCounterServicesList(); renderOnlineOrdersList(); renderUniqueCustomersView();
       renderFeedbacksView(); renderComplaintsView(); renderFollowUpsView(); renderReservationsView(); renderSupplierPaymentsView();
       renderRepairsList(); renderReturnsBoxList(); renderUsedPhonesList();
-      renderPurchaseBillsList(); renderExpensesList(); renderStaffList(); renderAttendanceView(); renderLoyaltyView();
+      renderAdvanceSupplierHub(); renderPurchaseBillsList(); renderExpensesList(); renderStaffList(); renderAttendanceView(); renderLoyaltyView();
       updateMobileFloatingCartBar();
     }
-
-    function getAllExpenseCategories() {
+  function getAllExpenseCategories() {
       let saved = [];
       try { saved = JSON.parse(localStorage.getItem(CUSTOM_EXP_CAT_KEY) || "[]"); } catch (e) {}
       const fromSheet = (storeData.expenses || []).map(e => String(e.category || "").trim()).filter(Boolean);
@@ -1950,6 +2215,7 @@
           if (wasHidden) btn.classList.add('hidden');
         }
       });
+      if (sub === 'pbills') renderAdvanceSupplierHub();
     }
 
     function renderTransferDropdowns() { const prods = branchProducts(); document.getElementById('trf-prod-select').innerHTML = prods.length ? prods.map(p => `<option value="${p.id}">${p.name} (Qty: ${p.stock})</option>`).join('') : `<option value="">No Stock</option>`; const otherBranches = storeData.branches.filter(b => b.name !== activeBranch); document.getElementById('trf-to-branch').innerHTML = otherBranches.length ? otherBranches.map(b => `<option value="${b.name}">To: ${b.name}</option>`).join('') : `<option value="">Pehle +Shop se 2nd Branch banayein</option>`; }
@@ -2030,7 +2296,339 @@
     function closeAIExtractedBox() { document.getElementById('ai-extracted-box').classList.add('hidden'); }
     async function saveSelectedAIItems() { if (isSavingAIItems) return; const selected = []; aiParsedData.items.forEach((_, idx) => { if (document.getElementById(`ai-chk-${idx}`)?.checked) selected.push({ name: document.getElementById(`ai-name-${idx}`).value.trim(), category: document.getElementById(`ai-cat-${idx}`).value.trim() || "General", costPrice: Number(document.getElementById(`ai-cost-${idx}`).value || 0), mrp: Number(document.getElementById(`ai-mrp-${idx}`).value || 0), price: Number(document.getElementById(`ai-price-${idx}`).value || 0), wholesalePrice: Number(document.getElementById(`ai-whl-${idx}`).value || 0), stock: Number(document.getElementById(`ai-qty-${idx}`).value || 1) }); }); if (!selected.length) return; isSavingAIItems = true; const btn = document.getElementById('ai-save-btn'); btn.disabled = true; btn.innerText = "Saving..."; try { storeData = await callSheetAPI("bulkSaveAIProductsAndPurchaseBill", { items: selected, supplierName: document.getElementById('ai-pb-supplier').value.trim(), supplierBillNo: document.getElementById('ai-pb-billno').value.trim(), savePurchaseBill: document.getElementById('ai-save-pb-chk').checked, billImage: document.getElementById('ai-save-pb-photo-chk')?.checked ? aiParsedData.billImage : "", branch: activeBranch, staff: currentUser ? currentUser.name : "Admin" }, `Saving ${selected.length} Items...`); saveLocalStoreCache(storeData); closeAIExtractedBox(); renderAllViews(); alert(`✅ ${selected.length} items added!`); } finally { isSavingAIItems = false; } }
 
-    function openPurchaseBillFull(pbId) { const pb = branchPurchaseBills().find(x => String(x.id) === String(pbId)); if (!pb) return; document.getElementById('vpb-title').innerText = `${pb.supplierName} (${pb.id})`; document.getElementById('vpb-content').innerHTML = `<div class="p-3 bg-slate-50 rounded-xl border"><div class="flex justify-between"><span>Date: <b>${pb.date}</b></span><span>Bill No: <b>${pb.supplierBillNo || '--'}</b></span></div><div class="text-sm font-black text-indigo-700 mt-1">Total: ₹${pb.totalAmount}</div></div>${pb.billImage ? `<img loading="lazy" src="${pb.billImage}" class="w-full rounded-lg border">` : ''}<table class="w-full text-left text-[11px] border"><thead class="bg-slate-100"><tr><th class="p-2">Item</th><th class="p-2">Qty</th><th class="p-2">Cost</th><th class="p-2">Sell</th></tr></thead><tbody class="divide-y">${pb.items.map(i => `<tr><td class="p-2 font-bold">${i.name}</td><td class="p-2">${i.stock}</td><td class="p-2">₹${i.costPrice}</td><td class="p-2">₹${i.price}</td></tr>`).join('')}</tbody></table>`; document.getElementById('view-pb-modal').classList.remove('hidden'); document.getElementById('view-pb-modal').classList.add('flex'); }
+    // ADVANCE 8-TAB SUPPLIER HUB + HD PHOTO + DUE ALERTS
+    function compressBillPhotoHD(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 1400;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.88));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function captureHDPurchaseBillPhoto(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      compressBillPhotoHD(file, (dataUrl) => {
+        const hid = document.getElementById('mpb-hd-photo-data');
+        const prev = document.getElementById('mpb-hd-photo-preview');
+        const lbl = document.getElementById('mpb-hd-photo-lbl');
+        if (hid) hid.value = dataUrl;
+        if (prev) { prev.src = dataUrl; prev.classList.remove('hidden'); }
+        if (lbl) lbl.innerText = "HD Photo Ready ✓";
+      });
+    }
+
+    function handleSupplierAIBillScan(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      compressBillPhotoHD(file, async (dataUrl) => {
+        const hid = document.getElementById('mpb-hd-photo-data');
+        const prev = document.getElementById('mpb-hd-photo-preview');
+        const lbl = document.getElementById('mpb-hd-photo-lbl');
+        if (hid) hid.value = dataUrl;
+        if (prev) { prev.src = dataUrl; prev.classList.remove('hidden'); }
+        if (lbl) lbl.innerText = "HD Photo Ready ✓";
+        const res = await callSheetAPI("parseBillImageWithAI", dataUrl, "AI Reading Bill...", null);
+        if (!res) return;
+        if (res.supplierName && document.getElementById('mpb-supplier')) document.getElementById('mpb-supplier').value = res.supplierName;
+        if (res.supplierBillNo && document.getElementById('mpb-billno')) document.getElementById('mpb-billno').value = res.supplierBillNo;
+        if (Array.isArray(res.items) && res.items.length) {
+          if (document.getElementById('mpb-details')) document.getElementById('mpb-details').value = res.items.map(it => `${it.name} (x${it.stock || 1})`).join(", ");
+          const calcTotal = res.items.reduce((s, it) => s + (Number(it.costPrice || it.price || 0) * Number(it.stock || 1)), 0);
+          if (calcTotal > 0 && document.getElementById('mpb-total')) document.getElementById('mpb-total').value = calcTotal;
+        }
+      });
+    }
+
+    function toggleSupplierSectionView(mode) {
+      ['directory', 'newbill', 'returns'].forEach(v => {
+        const viewEl = document.getElementById(`sup-view-${v}`);
+        const btnEl = document.getElementById(`sup-tab-btn-${v}`);
+        if (viewEl) viewEl.classList.toggle('hidden', v !== mode);
+        if (btnEl) btnEl.className = v === mode ? "px-3 py-1.5 bg-indigo-600 text-white rounded-xl font-extrabold text-[11px]" : "px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl font-bold text-[11px]";
+      });
+      renderAdvanceSupplierHub();
+    }
+
+    function switchSupplierDetailTab(tabName) {
+      activeSupplierDetailTab = tabName;
+      ['overview', 'purchase', 'ledger', 'payments', 'returns', 'products', 'documents', 'notes'].forEach(t => {
+        const pane = document.getElementById(`sdp-${t}`);
+        const btn = document.getElementById(`sdt-${t}`);
+        if (pane) pane.classList.toggle('hidden', t !== tabName);
+        if (btn) btn.className = t === tabName ? "px-3 py-1.5 rounded-xl font-extrabold text-[11px] bg-slate-900 text-white whitespace-nowrap" : "px-3 py-1.5 rounded-xl font-bold text-[11px] bg-slate-100 text-slate-700 whitespace-nowrap";
+      });
+      renderActiveSupplierWorkspace();
+    }
+
+    function applySupplierDueCycle(days, label) {
+      const start = parseIndianInvoiceDate(document.getElementById('mpb-date')?.value.trim()) || new Date();
+      const next = new Date(start.getFullYear(), start.getMonth(), start.getDate() + Number(days || 7));
+      const dueEl = document.getElementById('mpb-duedate');
+      if (dueEl) dueEl.value = `${String(next.getDate()).padStart(2, '0')}/${String(next.getMonth() + 1).padStart(2, '0')}/${next.getFullYear()}`;
+      const cycEl = document.getElementById('mpb-cycle');
+      if (cycEl && label) cycEl.value = label;
+    }
+
+    function getAllSupplierNamesInBranch() {
+      const set = new Map();
+      const add = raw => { const c = String(raw || "").trim(); if (c && !set.has(c.toLowerCase())) set.set(c.toLowerCase(), c); };
+      (storeData.supplierProfiles || []).filter(s => (s.branch || "Main Branch") === activeBranch).forEach(s => { add(s.firmName || s.supplierName); add(s.supplierName); });
+      branchPurchaseBills().forEach(b => add(b.supplierName));
+      branchSupplierPayments().forEach(p => add(p.supplierName));
+      (storeData.supplierLedger || []).filter(l => (l.branch || "Main Branch") === activeBranch).forEach(l => add(l.supplierName));
+      return Array.from(set.values());
+    }
+
+    function selectSupplierProfile(name) { activeSupplierKey = String(name || "").trim(); renderActiveSupplierWorkspace(); }
+
+    async function saveNewSupplierProfile(btn) {
+      const firmName = (document.getElementById('sp-prof-firm')?.value || '').trim();
+      const supplierName = (document.getElementById('sp-prof-name')?.value || firmName).trim();
+      if (!firmName && !supplierName) { alert("Firm ya Supplier ka naam zaroori hai!"); return; }
+      const chosenKey = firmName || supplierName;
+      const res = await callSheetAPI("saveSupplierProfile", {
+        firmName: chosenKey, supplierName,
+        supplierPhone: (document.getElementById('sp-prof-phone')?.value || '').trim(),
+        gst: (document.getElementById('sp-prof-gst')?.value || '').trim().toUpperCase(),
+        contactPerson: (document.getElementById('sp-prof-cp')?.value || '').trim(),
+        contactPhone: (document.getElementById('sp-prof-cpphone')?.value || '').trim(),
+        address: (document.getElementById('sp-prof-addr')?.value || '').trim(),
+        openingBalance: Number(document.getElementById('sp-prof-opbal')?.value || 0),
+        notes: (document.getElementById('sp-prof-notes')?.value || '').trim(),
+        branch: activeBranch
+      }, "Saving Supplier Profile...", btn);
+      if (!res) return;
+      storeData = res; saveLocalStoreCache(storeData);
+      activeSupplierKey = chosenKey;
+      ['sp-prof-firm', 'sp-prof-name', 'sp-prof-phone', 'sp-prof-gst', 'sp-prof-cp', 'sp-prof-cpphone', 'sp-prof-addr', 'sp-prof-opbal', 'sp-prof-notes'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      renderAllViews();
+    }
+
+    async function saveManualPurchaseBillEntry(btn) {
+      const supplierName = (document.getElementById('mpb-supplier')?.value || '').trim();
+      const details = (document.getElementById('mpb-details')?.value || '').trim();
+      const totalAmount = Number(document.getElementById('mpb-total')?.value || 0);
+      if (!supplierName || !details || totalAmount <= 0) { alert("Supplier Name, Details aur Amount zaroori hai!"); return; }
+      const billDate = (document.getElementById('mpb-date')?.value || '').trim() || normalizeClientDate(new Date().toISOString());
+      const res = await callSheetAPI("saveManualPurchaseBill", {
+        supplierName,
+        supplierPhone: (document.getElementById('mpb-supphone')?.value || '').trim(),
+        contactPerson: (document.getElementById('mpb-cp')?.value || '').trim(),
+        contactPhone: (document.getElementById('mpb-cpphone')?.value || '').trim(),
+        supplierBillNo: (document.getElementById('mpb-billno')?.value || '').trim(),
+        billDate,
+        gst: (document.getElementById('mpb-gst')?.value || '').trim().toUpperCase(),
+        supplierAddress: (document.getElementById('mpb-address')?.value || '').trim(),
+        details, totalAmount,
+        paidAmount: Number(document.getElementById('mpb-paid')?.value || 0),
+        payMode: document.getElementById('mpb-paymode')?.value || "UPI",
+        dueDate: (document.getElementById('mpb-duedate')?.value || '').trim() || billDate,
+        scheduleCycle: document.getElementById('mpb-cycle')?.value || "Custom Date",
+        billImage: document.getElementById('mpb-hd-photo-data')?.value || "",
+        branch: activeBranch
+      }, "Saving Purchase Bill...", btn);
+      if (!res) return;
+      storeData = res; saveLocalStoreCache(storeData);
+      activeSupplierKey = supplierName;
+      ['mpb-supplier', 'mpb-supphone', 'mpb-cp', 'mpb-cpphone', 'mpb-billno', 'mpb-date', 'mpb-gst', 'mpb-address', 'mpb-details', 'mpb-total', 'mpb-paid', 'mpb-duedate', 'mpb-hd-photo-data'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      const prev = document.getElementById('mpb-hd-photo-preview'); if (prev) { prev.src = ''; prev.classList.add('hidden'); }
+      toggleSupplierSectionView('directory');
+      switchSupplierDetailTab('overview');
+      renderAllViews();
+    }
+
+    async function addActiveSupplierLedgerEntry(btn) {
+      if (!activeSupplierKey) { alert("Pehle supplier chunein!"); return; }
+      const amount = Number(document.getElementById('sup-led-amt')?.value || 0);
+      if (amount <= 0) { alert("Amount daalein!"); return; }
+      const res = await callSheetAPI("saveSupplierLedgerEntry", {
+        supplierName: activeSupplierKey,
+        entryType: document.getElementById('sup-led-type')?.value || "Purchase",
+        amount,
+        refNo: (document.getElementById('sup-led-ref')?.value || '').trim(),
+        note: (document.getElementById('sup-led-note')?.value || '').trim(),
+        branch: activeBranch
+      }, "Updating Ledger...", btn);
+      if (!res) return;
+      if (res.updatedData) { storeData = res.updatedData; saveLocalStoreCache(storeData); }
+      ['sup-led-amt', 'sup-led-ref', 'sup-led-note'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      renderAdvanceSupplierHub();
+    }
+
+    async function recordActiveSupplierPayment(btn) {
+      if (!activeSupplierKey) { alert("Pehle supplier chunein!"); return; }
+      const addAmount = Number(document.getElementById('sup-pay-amt')?.value || 0);
+      if (addAmount <= 0) { alert("Payment amount daalein!"); return; }
+      const res = await callSheetAPI("saveSupplierPayment", {
+        supplierName: activeSupplierKey, totalDue: 0, paidAmount: addAmount,
+        payMode: document.getElementById('sup-pay-mode')?.value || "Cash",
+        note: (document.getElementById('sup-pay-ref')?.value || '').trim(),
+        branch: activeBranch
+      }, "Recording Payment...", btn);
+      if (!res) return;
+      storeData = res; saveLocalStoreCache(storeData);
+      ['sup-pay-amt', 'sup-pay-ref'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      renderAllViews();
+    }
+
+    function openQuickSupplierPaymentPrompt() {
+      if (!activeSupplierKey) { alert("Pehle supplier chunein!"); return; }
+      const amt = Number(prompt(`${activeSupplierKey} ko kitna payment diya (₹)?`) || 0);
+      if (amt <= 0) return;
+      const mode = (prompt("Payment mode (Cash / UPI / Bank Transfer):", "UPI") || "UPI").trim();
+      callSheetAPI("saveSupplierPayment", { supplierName: activeSupplierKey, totalDue: 0, paidAmount: amt, payMode: mode, note: "Quick Payment", branch: activeBranch }, "Saving Payment...").then(res => {
+        if (!res) return;
+        storeData = res; saveLocalStoreCache(storeData);
+        renderAllViews();
+      });
+    }
+
+    async function addActiveSupplierReturn(btn) {
+      if (!activeSupplierKey) { alert("Pehle supplier chunein!"); return; }
+      const productName = (document.getElementById('sup-ret-prod')?.value || '').trim();
+      if (!productName) { alert("Defective item ka naam daalein!"); return; }
+      const actionChoice = document.getElementById('sup-ret-action')?.value || "Exchanged / Replaced";
+      const creditNoteAmt = Number(document.getElementById('sup-ret-amt')?.value || 0);
+      const isCredit = actionChoice.includes("Credit Note");
+      const res = await callSheetAPI("saveSupplierReturn", {
+        supplier: activeSupplierKey, productName,
+        trackingStage: isCredit ? "Credit Note Pending" : actionChoice,
+        ledgerType: isCredit ? "Credit Note" : "Exchange",
+        creditNoteAmt: isCredit ? creditNoteAmt : 0,
+        issue: actionChoice, status: isCredit ? "Credit Note" : "Replaced", branch: activeBranch
+      }, "Saving Return...", btn);
+      if (!res) return;
+      storeData = res; saveLocalStoreCache(storeData);
+      document.getElementById('sup-ret-prod').value = '';
+      document.getElementById('sup-ret-amt').value = '';
+      renderAllViews();
+    }
+
+    function renderSupplierDueAlerts() {
+      const box = document.getElementById('supplier-due-alert-box');
+      if (!box) return;
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const alerts = [];
+      branchSupplierPayments().filter(p => Number(p.balanceDue || 0) > 0 && p.status !== "Paid").forEach(p => {
+        const dueD = parseIndianInvoiceDate(p.dueDate);
+        if (!dueD) return;
+        dueD.setHours(0, 0, 0, 0);
+        const diffDays = Math.round((dueD - today) / (1000 * 60 * 60 * 24));
+        if (diffDays <= 2) alerts.push({ supplierName: p.supplierName, dueDate: p.dueDate, balanceDue: Number(p.balanceDue || 0), diffDays, cycle: p.scheduleCycle || "" });
+      });
+      if (!alerts.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+      box.classList.remove('hidden');
+      box.innerHTML = `<p class="font-black text-amber-950 text-xs"><i class="fas fa-bell text-rose-600 mr-1"></i>Payment Due Alerts (${alerts.length}):</p>` +
+        alerts.map(a => {
+          const tag = a.diffDays < 0
+            ? `<span class="px-2 py-0.5 bg-rose-600 text-white rounded-lg text-[10px] font-black">Overdue (${Math.abs(a.diffDays)}d)</span>`
+            : `<span class="px-2 py-0.5 bg-amber-500 text-slate-950 rounded-lg text-[10px] font-black">${a.diffDays === 0 ? 'Due Today' : 'Due in ' + a.diffDays + 'd'}</span>`;
+          return `<div class="flex flex-wrap justify-between items-center gap-2 bg-white px-3 py-2 rounded-xl border border-amber-200">
+            <div><span class="font-extrabold text-slate-900">${a.supplierName}</span><span class="text-[11px] text-slate-500 ml-1">Due: ${a.dueDate}${a.cycle ? ' • ' + a.cycle : ''}</span></div>
+            <div class="flex items-center gap-2"><span class="font-mono font-black text-rose-700">₹${a.balanceDue.toLocaleString('en-IN')}</span>${tag}</div>
+          </div>`;
+        }).join('');
+    }
+
+    function renderAdvanceSupplierHub() {
+      renderSupplierDueAlerts();
+      const names = getAllSupplierNamesInBranch();
+      if (!activeSupplierKey && names.length) activeSupplierKey = names[0];
+      const sel = document.getElementById('active-supplier-select');
+      const chips = document.getElementById('supplier-chips-bar');
+      if (sel) sel.innerHTML = names.length ? names.map(n => `<option value="${n}" ${n.toLowerCase() === activeSupplierKey.toLowerCase() ? 'selected' : ''}>${n}</option>`).join('') : `<option value="">-- Koi Supplier Nahi --</option>`;
+      if (chips) chips.innerHTML = names.slice(0, 6).map(n => `<button onclick="selectSupplierProfile('${n.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${n.toLowerCase() === activeSupplierKey.toLowerCase() ? 'bg-indigo-600 text-white' : 'bg-white border text-slate-700'}">${n}</button>`).join('');
+      renderActiveSupplierWorkspace();
+    }
+
+    function renderActiveSupplierWorkspace() {
+      const titleEl = document.getElementById('sup-active-title');
+      const metaEl = document.getElementById('sup-active-meta');
+      if (!activeSupplierKey) { if (titleEl) titleEl.innerText = "Koi Supplier Select Karein"; return; }
+      const keyLower = activeSupplierKey.toLowerCase();
+      const prof = (storeData.supplierProfiles || []).find(s => (s.branch || "Main Branch") === activeBranch && (String(s.firmName || "").toLowerCase() === keyLower || String(s.supplierName || "").toLowerCase() === keyLower)) || {};
+      const bills = branchPurchaseBills().filter(b => String(b.supplierName || "").toLowerCase() === keyLower);
+      const pays = branchSupplierPayments().filter(p => String(p.supplierName || "").toLowerCase() === keyLower);
+      const rets = branchReturns().filter(r => String(r.supplier || "").toLowerCase() === keyLower);
+      const led = (storeData.supplierLedger || []).filter(l => (l.branch || "Main Branch") === activeBranch && String(l.supplierName || "").toLowerCase() === keyLower);
+
+      if (titleEl) titleEl.innerText = prof.firmName || activeSupplierKey;
+      if (metaEl) metaEl.innerText = [prof.supplierName ? `Owner: ${prof.supplierName}` : "", prof.supplierPhone ? `Ph: ${prof.supplierPhone}` : "", prof.contactPerson ? `Contact: ${prof.contactPerson} (${prof.contactPhone || ''})` : "", prof.gst ? `GST: ${prof.gst}` : "", prof.address || ""].filter(Boolean).join(" • ") || "Supplier Account";
+
+      const totalPurchase = bills.reduce((s, b) => s + Number(b.totalAmount || 0), 0);
+      const ledgerDebit = led.reduce((s, l) => s + Number(l.debit || 0), 0);
+      const ledgerCredit = led.reduce((s, l) => s + Number(l.credit || 0), 0);
+      const totalPaid = led.length ? led.filter(l => l.type === "Payment").reduce((s, l) => s + Number(l.debit || 0), 0) : pays.reduce((s, p) => s + Number(p.paidAmount || 0), 0);
+      const outstanding = led.length ? Math.max(0, ledgerCredit - ledgerDebit) : Math.max(0, Number(prof.openingBalance || 0) + totalPurchase - totalPaid);
+
+      if (document.getElementById('sup-ov-purchase')) document.getElementById('sup-ov-purchase').innerText = `₹${totalPurchase.toLocaleString('en-IN')}`;
+      if (document.getElementById('sup-ov-paid')) document.getElementById('sup-ov-paid').innerText = `₹${totalPaid.toLocaleString('en-IN')}`;
+      if (document.getElementById('sup-ov-due')) document.getElementById('sup-ov-due').innerText = `₹${outstanding.toLocaleString('en-IN')}`;
+      if (document.getElementById('sup-ov-last')) document.getElementById('sup-ov-last').innerText = bills.length ? bills[0].date : "--";
+
+      const recBody = document.getElementById('sup-ov-recent-tbody');
+      if (recBody) {
+        const combined = [
+          ...bills.map(b => ({ date: b.date, particular: `Purchase Bill${b.supplierBillNo ? ' #' + b.supplierBillNo : ''}`, amt: Number(b.totalAmount || 0), sign: '+' })),
+          ...pays.filter(p => Number(p.paidAmount || 0) > 0).map(p => ({ date: p.date, particular: `Payment (${p.payMode || 'Cash'})`, amt: Number(p.paidAmount || 0), sign: '-' }))
+        ].slice(0, 8);
+        recBody.innerHTML = combined.length ? combined.map(c => `<tr><td class="p-2 text-slate-600">${c.date}</td><td class="p-2 font-bold text-slate-800">${c.particular}</td><td class="p-2 text-right font-mono font-extrabold ${c.sign === '-' ? 'text-emerald-700' : 'text-slate-900'}">${c.sign === '-' ? '-₹' : '₹'}${c.amt.toLocaleString('en-IN')}</td></tr>`).join('') : `<tr><td colspan="3" class="p-3 text-center text-slate-400">Koi recent transaction nahi hai.</td></tr>`;
+      }
+
+      const pList = document.getElementById('sup-tab-purchase-list');
+      if (pList) pList.innerHTML = bills.length ? bills.map(b => `<div class="p-3 bg-slate-50 border rounded-xl flex flex-wrap justify-between items-center gap-2"><div><p class="font-extrabold text-slate-900">Bill #${b.supplierBillNo || b.id} <span class="text-[10px] text-slate-500">(${b.date})</span></p><p class="text-[11px] text-slate-600">${b.detailsNote || ''}</p>${b.dueDate ? `<p class="text-[10px] font-bold text-amber-800">Due: ${b.dueDate} ${b.scheduleCycle ? '(' + b.scheduleCycle + ')' : ''}</p>` : ''}</div><div class="text-right"><p class="font-mono font-black text-indigo-700">₹${Number(b.totalAmount || 0).toLocaleString('en-IN')}</p>${b.billImage ? `<button onclick="openPurchaseBillFull('${b.id}')" class="text-[10px] font-bold text-indigo-600 underline">View HD Photo</button>` : ''}</div></div>`).join('') : `<p class="text-slate-400 text-center py-3">Koi purchase bill nahi hai.</p>`;
+
+      const ledBody = document.getElementById('sup-tab-ledger-tbody');
+      if (ledBody) {
+        let runBal = 0;
+        ledBody.innerHTML = led.length ? led.map(l => {
+          const dr = Number(l.debit || 0), cr = Number(l.credit || 0);
+          runBal = runBal + cr - dr;
+          return `<tr><td class="p-2 font-bold text-slate-800">${l.type} <span class="text-[10px] text-slate-400">${l.date}</span></td><td class="p-2 text-right font-mono font-bold text-emerald-700">${dr > 0 ? '₹' + dr.toLocaleString('en-IN') : '—'}</td><td class="p-2 text-right font-mono font-bold text-rose-700">${cr > 0 ? '₹' + cr.toLocaleString('en-IN') : '—'}</td><td class="p-2 text-right font-mono font-black text-slate-900">₹${runBal.toLocaleString('en-IN')}</td></tr>`;
+        }).join('') : `<tr><td colspan="4" class="p-3 text-center text-slate-400">Koi ledger entry nahi hai.</td></tr>`;
+      }
+
+      const payList = document.getElementById('sup-tab-payments-list');
+      if (payList) payList.innerHTML = pays.length ? pays.map(p => `<div class="p-2.5 bg-slate-50 border rounded-xl flex justify-between items-center"><div><p class="font-bold text-slate-800">${p.date} • <span class="text-emerald-700">${p.payMode || 'Cash'}</span></p><p class="text-[10px] text-slate-500">${p.note || ''}</p></div><span class="font-mono font-black text-emerald-700">Paid: ₹${Number(p.paidAmount || 0).toLocaleString('en-IN')}</span></div>`).join('') : `<p class="text-slate-400 text-center py-3">Koi payment nahi hai.</p>`;
+
+      const retList = document.getElementById('sup-tab-returns-list');
+      if (retList) retList.innerHTML = rets.length ? rets.map(r => `<div class="p-2.5 bg-amber-50/50 border border-amber-200 rounded-xl flex justify-between items-center"><div><p class="font-bold text-slate-800">${r.productName}</p><p class="text-[10px] font-bold text-amber-900">${r.trackingStage || r.status}</p></div><span class="font-mono font-black text-slate-900">${Number(r.creditNoteAmt || 0) > 0 ? '₹' + Number(r.creditNoteAmt).toLocaleString('en-IN') : 'Replaced'}</span></div>`).join('') : `<p class="text-slate-400 text-center py-3">Koi return nahi hai.</p>`;
+
+      const prodList = document.getElementById('sup-tab-products-list');
+      if (prodList) {
+        const map = new Map();
+        bills.forEach(b => (b.items || []).forEach(it => { if (it && it.name) map.set(it.name, Number(it.costPrice || it.price || 0)); }));
+        const arr = Array.from(map.entries());
+        prodList.innerHTML = arr.length ? arr.map(([nm, rt]) => `<div class="py-2 flex justify-between"><span class="font-bold text-slate-800">${nm}</span><span class="font-mono font-bold text-indigo-700">₹${rt.toLocaleString('en-IN')}</span></div>`).join('') : `<p class="text-slate-400 text-center py-3">Bill items se products yahan dikhenge.</p>`;
+      }
+
+      const docsGrid = document.getElementById('sup-tab-docs-grid');
+      if (docsGrid) {
+        const imgBills = bills.filter(b => b.billImage);
+        docsGrid.innerHTML = imgBills.length ? imgBills.map(b => `<div onclick="openPurchaseBillFull('${b.id}')" class="cursor-pointer border rounded-xl overflow-hidden bg-slate-50 p-1.5"><img src="${b.billImage}" class="w-full h-28 object-cover rounded-lg"><p class="text-[10px] font-bold text-slate-700 mt-1 truncate">Bill #${b.supplierBillNo || b.id}</p></div>`).join('') : `<p class="col-span-2 text-slate-400 text-center py-3">Koi bill photo nahi hai.</p>`;
+      }
+
+      const notesBox = document.getElementById('sup-tab-notes-box');
+      if (notesBox) notesBox.innerHTML = `<p class="font-bold text-slate-900">Supplier Notes:</p><p>${prof.notes || 'Koi note save nahi hai.'}</p>`;
+    }
+
+    function openPurchaseBillFull(pbId) { const pb = branchPurchaseBills().find(x => String(x.id) === String(pbId)); if (!pb) return; document.getElementById('vpb-title').innerText = `${pb.supplierName} (${pb.id})`; document.getElementById('vpb-content').innerHTML = `<div class="p-3 bg-slate-50 rounded-xl border"><div class="flex justify-between"><span>Date: <b>${pb.date}</b></span><span>Bill No: <b>${pb.supplierBillNo || '--'}</b></span></div><div class="text-sm font-black text-indigo-700 mt-1">Total: ₹${pb.totalAmount}</div></div>${pb.billImage ? `<img loading="lazy" src="${pb.billImage}" class="w-full rounded-lg border">` : ''}<table class="w-full text-left text-[11px] border"><thead class="bg-slate-100"><tr><th class="p-2">Item</th><th class="p-2">Qty</th><th class="p-2">Cost</th><th class="p-2">Sell</th></tr></thead><tbody class="divide-y">${(pb.items || []).map(i => `<tr><td class="p-2 font-bold">${i.name}</td><td class="p-2">${i.stock || i.qty || 1}</td><td class="p-2">₹${i.costPrice || 0}</td><td class="p-2">₹${i.price || 0}</td></tr>`).join('')}</tbody></table>`; document.getElementById('view-pb-modal').classList.remove('hidden'); document.getElementById('view-pb-modal').classList.add('flex'); }
     function openEditPBModal(pbId) { const pb = branchPurchaseBills().find(x => String(x.id) === String(pbId)); if (!pb) return; document.getElementById('edit-pb-id').value = pb.id; document.getElementById('edit-pb-supplier').value = pb.supplierName; document.getElementById('edit-pb-billno').value = pb.supplierBillNo; document.getElementById('edit-pb-total').value = pb.totalAmount; document.getElementById('edit-pb-modal').classList.remove('hidden'); document.getElementById('edit-pb-modal').classList.add('flex'); }
     async function saveEditedPurchaseBill(btn) { const res = await callSheetAPI("updatePurchaseBill", { id: document.getElementById('edit-pb-id').value, supplierName: document.getElementById('edit-pb-supplier').value.trim(), supplierBillNo: document.getElementById('edit-pb-billno').value.trim(), totalAmount: Number(document.getElementById('edit-pb-total').value || 0) }, "Updating Bill...", btn); if (!res) return; storeData = res; saveLocalStoreCache(storeData); closeModalById('edit-pb-modal'); renderAllViews(); }
     async function deleteSavedPurchaseBill(pbId) { if (confirm("Delete purchase bill?")) { storeData = await callSheetAPI("deletePurchaseBill", pbId, "Deleting Bill..."); saveLocalStoreCache(storeData); renderAllViews(); } }
@@ -2396,9 +2994,9 @@
       const res = await callSheetAPI("saveSupplierReturn", payload, "Saving Supplier Return...", btn); if (!res) return;
       if (res.queuedOffline) { storeData.returnsBox.unshift({ id: "OFF-RET", date: customDate || normalizeClientDate(new Date().toISOString()), status: "Pending", ...payload }); saveLocalStoreCache(storeData); } else { storeData = res; saveLocalStoreCache(storeData); }
       ['ret-cust', 'ret-phone', 'ret-prod', 'ret-supplier', 'ret-issue', 'ret-credit', 'ret-date'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-      renderReturnsBoxList();
+      renderReturnsBoxList(); renderAdvanceSupplierHub();
     }
-    async function changeReturnStage(id, trackingStage) { const status = trackingStage === "Settled / Replaced" ? "Replaced" : "Pending"; storeData = await callSheetAPI("updateSupplierReturnStatus", { id, status, trackingStage }, "Updating Stage..."); saveLocalStoreCache(storeData); renderReturnsBoxList(); }
+    async function changeReturnStage(id, trackingStage) { const status = trackingStage === "Settled / Replaced" ? "Replaced" : "Pending"; storeData = await callSheetAPI("updateSupplierReturnStatus", { id, status, trackingStage }, "Updating Stage..."); saveLocalStoreCache(storeData); renderReturnsBoxList(); renderAdvanceSupplierHub(); }
     function renderReturnsBoxList() { document.getElementById('returns-box-list').innerHTML = branchReturns().map(r => `<div class="p-2.5 bg-amber-50/60 border border-amber-200 rounded-xl flex flex-wrap justify-between items-center gap-2"><div><p class="font-bold">${r.productName} <span class="text-amber-800">(Supplier: ${r.supplier || '--'})</span> ${r.creditNoteAmt ? `<span class="text-emerald-700 font-black">• Credit: ₹${r.creditNoteAmt}</span>` : ''}</p><p class="text-[11px] text-slate-500">${r.customer} • ${r.issue || '--'} • ${r.date}</p></div><select onchange="changeReturnStage('${r.id}', this.value)" class="p-1.5 rounded-lg text-[11px] font-bold border bg-white"><option value="Sent to Supplier" ${r.trackingStage === 'Sent to Supplier' ? 'selected' : ''}>Sent to Supplier</option><option value="Replacement Pending" ${r.trackingStage === 'Replacement Pending' ? 'selected' : ''}>Replacement Pending</option><option value="Credit Note Pending" ${r.trackingStage === 'Credit Note Pending' ? 'selected' : ''}>Credit Note Pending</option><option value="Settled / Replaced" ${r.trackingStage === 'Settled / Replaced' ? 'selected' : ''}>Settled / Replaced</option></select></div>`).join(''); }
 
     async function addUsedPhone(btn) { const model = document.getElementById('used-model').value.trim(), imei1 = document.getElementById('used-imei1').value.trim(), buyPrice = Number(document.getElementById('used-buy-price').value || 0), customDate = document.getElementById('used-date')?.value.trim() || ""; if (!model || !imei1 || !buyPrice) return; const payload = { model, imei1, imei2: document.getElementById('used-imei2').value.trim(), buyPrice, sellerName: document.getElementById('used-seller').value.trim(), sellerPhone: document.getElementById('used-seller-phone').value.trim(), sellerIDProof: document.getElementById('used-id-proof').value.trim(), customDate, branch: activeBranch }; const res = await callSheetAPI("saveUsedPhone", payload, "Saving Used Phone...", btn); if (!res) return; if (res.queuedOffline) { storeData.usedPhones.unshift({ id: "OFF-USED", buyDate: customDate || normalizeClientDate(new Date().toISOString()), status: "In Stock", ...payload }); saveLocalStoreCache(storeData); } else { storeData = res; saveLocalStoreCache(storeData); } ['used-model', 'used-imei1', 'used-imei2', 'used-buy-price', 'used-seller', 'used-seller-phone', 'used-id-proof', 'used-date'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); renderUsedPhonesList(); }
@@ -2921,6 +3519,7 @@
       const res = await callSheetAPI("saveComplaint", { customer, phone, refId, issue, source: "Counter", assignedStaff, branch: activeBranch }, "Creating Ticket...", btn);
       if (!res) return;
       if (res.queuedOffline) { storeData.complaints.unshift({ id: "OFF-CMP", date: normalizeClientDate(new Date().toISOString()), customer, phone, refId, issue, source: "Counter", assignedStaff, status: "Open", branch: activeBranch }); saveLocalStoreCache(storeData); }
+      else if (res.updatedData) { storeData = res.updatedData; saveLocalStoreCache(storeData); }
       else { storeData = res; saveLocalStoreCache(storeData); }
       ['cmp-cust', 'cmp-phone', 'cmp-ref', 'cmp-issue'].forEach(id => document.getElementById(id).value = '');
       renderComplaintsView();
@@ -3074,7 +3673,7 @@
       if (res.queuedOffline) { storeData.supplierPayments.unshift({ id: "OFF-SPAY", date: normalizeClientDate(new Date().toISOString()), balanceDue: Math.max(0, totalDue - paidAmount), status: paidAmount >= totalDue ? "Paid" : "Pending", ...payload }); saveLocalStoreCache(storeData); }
       else { storeData = res; saveLocalStoreCache(storeData); }
       ['sp-supplier', 'sp-billref', 'sp-total', 'sp-paid', 'sp-due', 'sp-note'].forEach(id => document.getElementById(id).value = '');
-      renderSupplierPaymentsView();
+      renderSupplierPaymentsView(); renderAdvanceSupplierHub();
     }
 
     async function paySupplierDueAmount(id, currentBal) {
@@ -3083,7 +3682,7 @@
       if (addAmount <= 0) return;
       storeData = await callSheetAPI("recordSupplierPayment", { id, addAmount }, "Recording Payment...");
       saveLocalStoreCache(storeData);
-      renderSupplierPaymentsView();
+      renderSupplierPaymentsView(); renderAdvanceSupplierHub();
     }
 
     function renderSupplierPaymentsView() {
@@ -3238,3 +3837,5 @@
   </script>
 </body>
 </html>
+
+ 
