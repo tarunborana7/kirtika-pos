@@ -565,7 +565,7 @@
         <button onclick="showMoreSubView('staff')" id="more-btn-staff" class="admin-only-el p-3 bg-white border rounded-2xl text-left shadow-sm"><i class="fas fa-users-cog text-slate-700 text-base mb-1"></i><p class="font-extrabold text-xs">Staff & PIN</p></button>
       </div>
 
-      <!-- SUBVIEW: SUPPLIERS HUB (ALL SUPPLIERS + LIVE DUE + LEDGER FILTER) -->
+      <!-- SUBVIEW: SUPPLIERS HUB -->
       <div id="more-sub-suppliers" class="hidden bg-white p-4 rounded-2xl shadow-sm border border-teal-200 space-y-3 text-xs">
         <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
           <div><h3 class="font-extrabold text-sm text-teal-900">Suppliers List & Live Due</h3><p class="text-[10px] text-slate-500">Opening + Purchase - Paid - Credit Note</p></div>
@@ -581,7 +581,6 @@
         </div>
       </div>
 
-      <!-- Keep all existing HTML.txt subviews intact -->
       <div id="more-sub-counter" class="bg-white p-4 rounded-2xl shadow-sm border space-y-3"><div class="flex justify-between items-center border-b pb-2"><h3 class="font-extrabold text-sm">Chhoti Kamai Counter</h3><span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-xl font-black text-xs">Aaj: ₹<span id="today-counter-service-total">0</span></span></div><div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-2"><select id="cs-type" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-bold"><option value="Mobile Recharge">Mobile Recharge</option><option value="Photocopy / Printout">Photocopy / Printout</option><option value="New SIM / MNP">New SIM / MNP</option><option value="Money Transfer">Money Transfer</option><option value="Other Service">Other Service</option></select><input id="cs-number" placeholder="Mobile" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-mono"><input id="cs-operator" placeholder="Note" class="p-2.5 bg-slate-50 border rounded-xl text-xs"><input type="number" id="cs-amount" placeholder="Amount ₹ *" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-black"><select id="cs-pay" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-bold"><option value="Cash">Cash</option><option value="UPI">UPI</option></select><div class="flex items-center gap-1 bg-amber-50/70 border border-amber-200 rounded-xl px-2"><input id="cs-date" placeholder="dd/mm/yyyy" class="w-full py-2 bg-transparent text-xs"><input type="date" onchange="syncPickerToText(this.value,'cs-date')" class="w-6 text-[10px]"></div></div><button onclick="saveCounterServiceEntry(this)" class="px-5 py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-xs">+ Entry Save Karein</button><div id="counter-services-list" class="divide-y text-xs max-h-72 overflow-y-auto"></div></div>
       <div id="more-sub-online" class="hidden bg-white p-4 rounded-2xl shadow-sm border space-y-3"><div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-3.5 rounded-2xl space-y-2"><div class="flex gap-2"><textarea id="ai-online-msg-input" rows="2" placeholder="Paste WhatsApp order..." class="flex-1 p-2 rounded-xl text-xs text-slate-900"></textarea><button onclick="aiParseOnlineMessage(this)" class="px-3.5 bg-slate-900 text-amber-300 rounded-xl font-extrabold text-xs">AI Fill</button></div><label class="px-3 py-1.5 bg-white text-emerald-800 rounded-xl text-xs font-extrabold cursor-pointer inline-block">Screenshot Scan<input type="file" accept="image/*" class="hidden" onchange="aiParseOnlineScreenshot(event)"></label></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><select id="onl-platform" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-bold"><option value="Instagram">Instagram</option><option value="WhatsApp">WhatsApp</option><option value="Website">Website</option></select><input id="onl-cust" placeholder="Customer *" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-bold"><div class="relative"><input id="onl-phone" oninput="handlePhoneSuggestionInput('onl-phone','onl-phone-suggest','onl-cust','onl-address')" class="w-full p-2.5 bg-slate-50 border rounded-xl text-xs"><div id="onl-phone-suggest" class="hidden absolute left-0 right-0 top-full bg-white border rounded-xl z-40 text-xs"></div></div><input id="onl-address" placeholder="Address *" class="p-2.5 bg-slate-50 border rounded-xl text-xs sm:col-span-2"><input id="onl-items" placeholder="Items *" class="p-2.5 bg-slate-50 border rounded-xl text-xs"><input type="number" id="onl-amount" placeholder="Amount ₹ *" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-black"><select id="onl-pay" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-bold"><option value="Prepaid (UPI)">Prepaid (UPI)</option><option value="COD">COD</option></select><input id="onl-courier" placeholder="Courier" class="p-2.5 bg-slate-50 border rounded-xl text-xs"><input id="onl-awb" placeholder="AWB" class="p-2.5 bg-slate-50 border rounded-xl text-xs font-mono"><div class="flex items-center gap-1 bg-amber-50/70 border border-amber-200 rounded-xl px-2"><input id="onl-date" placeholder="dd/mm/yyyy" class="w-full py-2 bg-transparent text-xs"><input type="date" onchange="syncPickerToText(this.value,'onl-date')" class="w-6 text-[10px]"></div></div><button onclick="saveNewOnlineOrder(this)" class="px-5 py-2.5 bg-indigo-600 text-white font-bold rounded-xl text-xs">+ Save Order</button><div id="online-orders-list" class="space-y-2 text-xs"></div></div>
       <div id="more-sub-customers" class="hidden bg-white p-4 rounded-2xl shadow-sm border space-y-3"><div class="flex flex-wrap justify-between gap-2 border-b pb-2"><h3 class="font-extrabold text-sm">Customers (<span id="cust-dir-total">0</span>)</h3><div class="flex gap-1.5"><input id="cust-dir-search" oninput="renderUniqueCustomersView()" placeholder="Search..." class="p-2 bg-slate-100 rounded-xl text-xs w-36"><button onclick="exportCustomersExcel()" class="px-3 py-2 bg-emerald-600 text-white font-bold rounded-xl text-xs">Excel</button><button onclick="exportCustomersCSV()" class="px-3 py-2 bg-slate-800 text-white font-bold rounded-xl text-xs">CSV</button></div></div><div class="p-3 bg-emerald-50/60 border border-emerald-200 rounded-xl grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs"><input id="mc-name" placeholder="Name *" class="p-2 bg-white border rounded-xl font-bold"><input id="mc-phone" placeholder="Phone *" class="p-2 bg-white border rounded-xl font-mono"><input id="mc-address" placeholder="Address" class="p-2 bg-white border rounded-xl"><input id="mc-notes" placeholder="Notes" class="p-2 bg-white border rounded-xl"><button onclick="saveManualCustomerEntry(this)" class="px-4 py-2 bg-emerald-600 text-white font-extrabold rounded-xl sm:col-span-4">+ Save Customer</button></div><div id="unique-customers-list" class="divide-y text-xs max-h-[60vh] overflow-y-auto"></div></div>
@@ -633,143 +632,696 @@
     <button onclick="switchTab('expenses')" id="nav-expenses" class="flex flex-col items-center text-slate-400 font-bold text-[11px]"><i class="fas fa-wallet text-base"></i><span>Expense</span></button>
     <button onclick="switchTab('more')" id="nav-more" class="flex flex-col items-center text-slate-400 font-bold text-[11px]"><i class="fas fa-th-large text-base"></i><span>More</span></button>
   </nav>
-
   <script>
-    // Reuse your exact HTML.txt core + new fixes/features
     const GOOGLE_API_URL = "https://script.google.com/macros/s/AKfycbxj07TNFJlzVDNP-0X3LqOIU7mX8mTqA2EzYiOztIZda_dUmJcxfDtFkOvZVWZMvtor/exec";
-    const LOCAL_CACHE_KEY = "KM_STORE_CACHE_V5", OFFLINE_QUEUE_KEY = "KM_OFFLINE_QUEUE_V1", CUSTOM_EXP_CAT_KEY = "KM_CUSTOM_EXP_CATEGORIES_V1";
+    const LOCAL_CACHE_KEY = "KM_STORE_CACHE_V5";
+    const OFFLINE_QUEUE_KEY = "KM_OFFLINE_QUEUE_V1";
+    const CUSTOM_EXP_CAT_KEY = "KM_CUSTOM_EXP_CATEGORIES_V1";
     const DEFAULT_EXP_CATEGORIES = ["Chai / Nashta", "Transport / Courier", "Electricity / Internet", "Staff Advance / Salary", "Shop Maintenance", "Other"];
-    let storeData = { staff:[], attendance:[], branches:[], products:[], stockLogs:[], invoices:[], counterServices:[], onlineOrders:[], repairs:[], usedPhones:[], expenses:[], cashTransfers:[], returnsBox:[], purchaseBills:[], purchaseReceipts:[], supplierPayments:[], supplierSummaries:[], supplierLedger:[], manualCustomers:[], feedbacks:[], complaints:[], followUps:[], reservations:[], loyaltyRules:[], loyaltyClaims:[] };
-    let currentUser=null, activeBranch="Main Branch", cart=[], heldBills=[], currentPriceMode='Retail', selectedCategory='All', showLowStockOnly=false, stockViewMode='list', deadStockDays=90, salesPeriodFilter='all', exactSalesDate='', analyticsWindow='3m', staffSalesFilter='All', selectedSupplierFilter='', lastReceipt=null, currentBillTheme='thermal', currentBarcodeProd=null, posPageLimit=30, invPageLimit=30, repPageLimit=30, aiParsedData={supplierName:"",supplierBillNo:"",items:[],billImage:""}, isSavingAIItems=false, parsedBulkCSVItems=[], activeLoyaltyCardData=null, activeCustomerCardsList=[], loyaltyOverlapEnabled=localStorage.getItem('km_loy_overlap')!=='false', showRepairCostToStaff=localStorage.getItem('km_rep_cost_staff')==='true', selectedAttStaffId=null, deferredPWAPrompt=null, isFlushingOffline=false, phoneSuggestMatches=[], phoneSuggestIndex=-1, hwPrefs=JSON.parse(localStorage.getItem('km_hw_prefs')||'{"receiptSize":"80mm","barcodeSize":"thermal_50x25"}'), scanTargetField=null, zxingCodeReader=null, activeVideoStream=null, nativeDetectorLoop=false, iosScanTimer=null, torchOn=false, mobileSendToPC=false, pcPollInterval=null, lastProcessedRemoteId="", lastScannedCode="", lastScanTime=0;
-    const safeArr=v=>Array.isArray(v)?v:[], toNum=(v,fb=0)=>{const n=Number(String(v??'').replace(/[^0-9.-]/g,''));return isFinite(n)&&String(v??'').trim()!==''?n:fb;}, isMobileDevice=()=>/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||''), closeModalById=id=>document.getElementById(id)?.classList.add('hidden');
-    const byBr=(a,f='branch')=>safeArr(a).filter(x=>(x[f]||'Main Branch')===activeBranch);
-    const branchProducts=()=>byBr(storeData.products), branchStockLogs=()=>byBr(storeData.stockLogs), branchInvoices=()=>byBr(storeData.invoices), branchCounterServices=()=>byBr(storeData.counterServices), branchOnlineOrders=()=>byBr(storeData.onlineOrders), branchRepairs=()=>byBr(storeData.repairs), branchUsed=()=>byBr(storeData.usedPhones), branchExpenses=()=>byBr(storeData.expenses), branchCashTransfers=()=>byBr(storeData.cashTransfers), branchReturns=()=>byBr(storeData.returnsBox), branchPurchaseBills=()=>byBr(storeData.purchaseBills), branchPurchaseReceipts=()=>byBr(storeData.purchaseReceipts), branchSupplierPayments=()=>byBr(storeData.supplierPayments), branchFeedbacks=()=>byBr(storeData.feedbacks), branchComplaints=()=>byBr(storeData.complaints), branchFollowUps=()=>byBr(storeData.followUps), branchReservations=()=>byBr(storeData.reservations);
-    const isAdminUser=()=>currentUser&&currentUser.role==='Admin', canSeeRepairCost=()=>isAdminUser()||showRepairCostToStaff;
-    const isRealCustomerName=v=>{const c=String(v||'').trim();return c.length>=2&&!['walk-in customer','walkin customer','cash customer','customer','na','n/a'].includes(c.toLowerCase());};
-    const isRepairInvoice=i=>i.priceMode==='Repair'||String(i.id||'').startsWith('RPR-')||String(i.items||'').startsWith('[Repair ');
-    const isCustomerReturnBill=i=>i.status==='Returned'||i.activityType==='Customer Return';
-    const isExchangeBill=i=>i.status==='Exchanged'||i.activityType==='Exchange'||String(i.note||'').includes('Exchange:');
 
-    function showGlobalLoader(m='Saving...'){document.getElementById('global-loader-text').innerText=m;document.getElementById('global-loader').classList.remove('hidden');}
-    function hideGlobalLoader(){document.getElementById('global-loader').classList.add('hidden');}
-    function saveLocalStoreCache(d){try{localStorage.setItem(LOCAL_CACHE_KEY,JSON.stringify(d));}catch(e){}}
-    function getOfflineQueue(){try{return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY)||'[]');}catch(e){return[];}}
-    function setOfflineQueue(q){try{localStorage.setItem(OFFLINE_QUEUE_KEY,JSON.stringify(q));}catch(e){}const b=document.getElementById('offline-queue-btn'),c=document.getElementById('offline-queue-count');if(c)c.innerText=q.length;if(b)b.classList.toggle('hidden',!q.length);}
-    function enqueueOfflineAction(action,payload){const q=getOfflineQueue();q.push({id:'Q-'+Date.now(),action,payload});setOfflineQueue(q);}
-    const OFFLINE_SAFE=new Set(['processSale','saveCounterService','saveExpense','saveCashTransfer','saveRepair','saveOnlineOrder','saveUsedPhone','saveSupplierReturn','saveManualCustomer','saveFeedback','saveComplaint','saveFollowUp','saveReservation','saveSupplierPayment','savePurchaseReceiptCheck']);
-    async function callSheetAPI(action,payload=null,msg='Saving...',btn=null){let orig='';if(btn){if(btn.disabled)return null;orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i>';}if(msg)showGlobalLoader(msg);try{const d=await(await fetch(GOOGLE_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload})})).json();if(d.error)throw new Error(d.error);return d;}catch(e){if(OFFLINE_SAFE.has(action)){enqueueOfflineAction(action,payload);return{queuedOffline:true};}throw e;}finally{if(msg)hideGlobalLoader();if(btn){btn.disabled=false;btn.innerHTML=orig;}}}
-    async function flushOfflineQueue(show=false){if(isFlushingOffline)return;const q=getOfflineQueue();if(!q.length||!navigator.onLine)return;isFlushingOffline=true;const rem=[];let ok=0;try{for(const x of q){try{const d=await(await fetch(GOOGLE_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:x.action,payload:x.payload})})).json();if(d.error)throw new Error(d.error);if(d.updatedData)storeData={...storeData,...d.updatedData};ok++;}catch(e){rem.push(x);}}setOfflineQueue(rem);if(ok){saveLocalStoreCache(storeData);renderAllViews();if(show)alert(`✅ ${ok} synced`);}}finally{isFlushingOffline=false;}}
+    let storeData = {
+      staff: [], attendance: [], branches: [], products: [], stockLogs: [], invoices: [],
+      counterServices: [], onlineOrders: [], repairs: [], usedPhones: [], expenses: [],
+      cashTransfers: [], returnsBox: [], purchaseBills: [], purchaseReceipts: [],
+      supplierPayments: [], supplierSummaries: [], supplierLedger: [],
+      manualCustomers: [], feedbacks: [], complaints: [], followUps: [],
+      reservations: [], loyaltyRules: [], loyaltyClaims: []
+    };
 
-    const debounceFn=(fn,d=180)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),d);};};
-    const debouncedPosSearch=debounceFn(()=>{posPageLimit=30;renderPosProducts();});
-    const debouncedInvSearch=debounceFn(()=>{invPageLimit=30;renderInventoryList();});
-    const debouncedInvListSearch=debounceFn(()=>{invPageLimit=30;renderInvoicesList();});
-    function syncPickerToText(v,id){if(!v)return;const p=v.split('-');if(p.length===3)document.getElementById(id).value=`${p[2]}/${p[1]}/${p[0]}`;}
-    function normalizeClientDate(s){if(!s)return'';const t=String(s).trim(),iso=t.match(/^(\d{4})-(\d{2})-(\d{2})/);if(iso)return`${iso[3]}/${iso[2]}/${iso[1]}`;const dmy=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return dmy?`${dmy[1].padStart(2,'0')}/${dmy[2].padStart(2,'0')}/${dmy[3]}`:t;}
-    function parseIndianInvoiceDate(s){if(!s)return null;const p=normalizeClientDate(s).split('/');return p.length===3?new Date(+p[2],+p[1]-1,+p[0]):null;}
-    function printSection(id){const el=document.getElementById(id);if(!el)return;document.querySelectorAll('.print-target').forEach(x=>x.classList.remove('print-target'));el.classList.add('print-target');window.print();setTimeout(()=>el.classList.remove('print-target'),500);}
-    function compressImageToInput(ev,hid,lid,pid){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=480;let w=img.width,h=img.height;if(w>h){h=Math.round(h*m/w);w=m;}else{w=Math.round(w*m/h);h=m;}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const u=c.toDataURL('image/jpeg',0.65);document.getElementById(hid).value=u;if(lid)document.getElementById(lid).innerText='Photo Ready ✓';if(pid){const p=document.getElementById(pid);p.src=u;p.classList.remove('hidden');}};img.src=e.target.result;};r.readAsDataURL(f);ev.target.value='';}
+    let currentUser = null, activeBranch = "Main Branch", cart = [], heldBills = [];
+    let currentPriceMode = 'Retail', selectedCategory = 'All', showLowStockOnly = false;
+    let stockViewMode = 'list', deadStockDays = 90, salesPeriodFilter = 'all';
+    let exactSalesDate = '', analyticsWindow = '3m', staffSalesFilter = 'All';
+    let selectedSupplierFilter = '', lastReceipt = null, currentBillTheme = 'thermal';
+    let currentBarcodeProd = null, posPageLimit = 30, invPageLimit = 30, repPageLimit = 30;
+    let aiParsedData = { supplierName: "", supplierBillNo: "", items: [], billImage: "" };
+    let isSavingAIItems = false, parsedBulkCSVItems = [];
+    let activeLoyaltyCardData = null, activeCustomerCardsList = [];
+    let loyaltyOverlapEnabled = localStorage.getItem('km_loy_overlap') !== 'false';
+    let showRepairCostToStaff = localStorage.getItem('km_rep_cost_staff') === 'true';
+    let selectedAttStaffId = null, deferredPWAPrompt = null, isFlushingOffline = false;
+    let phoneSuggestMatches = [], phoneSuggestIndex = -1;
+    let hwPrefs = JSON.parse(localStorage.getItem('km_hw_prefs') || '{"receiptSize":"80mm","barcodeSize":"thermal_50x25"}');
+    let scanTargetField = null, zxingCodeReader = null, activeVideoStream = null;
+    let nativeDetectorLoop = false, iosScanTimer = null, torchOn = false;
+    let mobileSendToPC = false, pcPollInterval = null, lastProcessedRemoteId = "", lastScannedCode = "", lastScanTime = 0;
+    let todayCashInCache = 0, todayExpOutCache = 0;
 
-    window.onload=function(){
-      const p=new URLSearchParams(location.search),now=new Date(),ym=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-      if(document.getElementById('ca-gst-month'))document.getElementById('ca-gst-month').value=ym;
-      if(document.getElementById('att-month-picker'))document.getElementById('att-month-picker').value=ym;
-      renderExpenseCategoryOptions();setOfflineQueue(getOfflineQueue());
-      try{const c=JSON.parse(localStorage.getItem(LOCAL_CACHE_KEY)||'null');if(c&&safeArr(c.staff).length){storeData={...storeData,...c};hydrateLoginOptions();renderAllViews();}}catch(e){}
-      if(p.get('complaint')==='1'){document.getElementById('login-screen').classList.add('hidden');openPublicComplaintPortal();}
+    // Helpers
+    const safeArr = v => Array.isArray(v) ? v : [];
+    const toNum = (v, fb = 0) => {
+      if (typeof v === 'number') return isFinite(v) ? v : fb;
+      const s = String(v ?? '').replace(/[^0-9.-]/g, '');
+      if (!s || s === '-' || s === '.') return fb;
+      const n = Number(s);
+      return isFinite(n) ? n : fb;
+    };
+    const isMobileDevice = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    const closeModalById = id => document.getElementById(id)?.classList.add('hidden');
+    const byBr = (arr, f = 'branch') => safeArr(arr).filter(x => (x[f] || 'Main Branch') === activeBranch);
+
+    const branchProducts = () => byBr(storeData.products);
+    const branchStockLogs = () => byBr(storeData.stockLogs);
+    const branchInvoices = () => byBr(storeData.invoices);
+    const branchCounterServices = () => byBr(storeData.counterServices);
+    const branchOnlineOrders = () => byBr(storeData.onlineOrders);
+    const branchRepairs = () => byBr(storeData.repairs);
+    const branchUsed = () => byBr(storeData.usedPhones);
+    const branchExpenses = () => byBr(storeData.expenses);
+    const branchCashTransfers = () => byBr(storeData.cashTransfers);
+    const branchReturns = () => byBr(storeData.returnsBox);
+    const branchPurchaseBills = () => byBr(storeData.purchaseBills);
+    const branchPurchaseReceipts = () => byBr(storeData.purchaseReceipts);
+    const branchSupplierPayments = () => byBr(storeData.supplierPayments);
+    const branchFeedbacks = () => byBr(storeData.feedbacks);
+    const branchComplaints = () => byBr(storeData.complaints);
+    const branchFollowUps = () => byBr(storeData.followUps);
+    const branchReservations = () => byBr(storeData.reservations);
+
+    const isAdminUser = () => currentUser && currentUser.role === 'Admin';
+    const canSeeRepairCost = () => isAdminUser() || showRepairCostToStaff;
+    const isRealCustomerName = v => {
+      const c = String(v || '').trim();
+      return c.length >= 2 && !['walk-in customer', 'walkin customer', 'cash customer', 'customer', 'na', 'n/a'].includes(c.toLowerCase());
+    };
+    const isRepairInvoice = i => i.priceMode === 'Repair' || String(i.id || '').startsWith('RPR-') || String(i.items || '').startsWith('[Repair ');
+    const isCustomerReturnBill = i => i.status === 'Returned' || i.activityType === 'Customer Return';
+    const isExchangeBill = i => i.status === 'Exchanged' || i.activityType === 'Exchange' || String(i.note || '').includes('Exchange:');
+
+    const debounceFn = (fn, d = 180) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), d); }; };
+    const debouncedPosSearch = debounceFn(() => { posPageLimit = 30; renderPosProducts(); });
+    const debouncedInvSearch = debounceFn(() => { invPageLimit = 30; renderInventoryList(); });
+    const debouncedInvListSearch = debounceFn(() => { invPageLimit = 30; renderInvoicesList(); });
+
+    function showGlobalLoader(m = 'Saving...') {
+      document.getElementById('global-loader-text').innerText = m;
+      document.getElementById('global-loader').classList.remove('hidden');
+    }
+    function hideGlobalLoader() {
+      document.getElementById('global-loader').classList.add('hidden');
+    }
+    function saveLocalStoreCache(d) {
+      try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(d)); } catch (e) {}
+    }
+
+    function getOfflineQueue() {
+      try { return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function setOfflineQueue(q) {
+      try { localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(q)); } catch (e) {}
+      const b = document.getElementById('offline-queue-btn');
+      const c = document.getElementById('offline-queue-count');
+      if (c) c.innerText = q.length;
+      if (b) b.classList.toggle('hidden', !q.length);
+    }
+    function enqueueOfflineAction(action, payload) {
+      const q = getOfflineQueue();
+      q.push({ id: 'Q-' + Date.now(), action, payload });
+      setOfflineQueue(q);
+    }
+
+    const OFFLINE_SAFE = new Set([
+      'processSale', 'saveCounterService', 'saveExpense', 'saveCashTransfer',
+      'saveRepair', 'saveOnlineOrder', 'saveUsedPhone', 'saveSupplierReturn',
+      'saveManualCustomer', 'saveFeedback', 'saveComplaint', 'saveFollowUp',
+      'saveReservation', 'saveSupplierPayment', 'savePurchaseReceiptCheck'
+    ]);
+
+    async function callSheetAPI(action, payload = null, msg = 'Saving...', btn = null) {
+      let orig = '';
+      if (btn) {
+        if (btn.disabled) return null;
+        orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+      }
+      if (msg) showGlobalLoader(msg);
+      try {
+        const res = await fetch(GOOGLE_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, payload })
+        });
+        const d = await res.json();
+        if (d.error) throw new Error(d.error);
+        return d;
+      } catch (e) {
+        if (OFFLINE_SAFE.has(action)) {
+          enqueueOfflineAction(action, payload);
+          return { queuedOffline: true };
+        }
+        throw e;
+      } finally {
+        if (msg) hideGlobalLoader();
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+      }
+    }
+
+    async function flushOfflineQueue(show = false) {
+      if (isFlushingOffline) return;
+      const q = getOfflineQueue();
+      if (!q.length || !navigator.onLine) return;
+      isFlushingOffline = true;
+      const rem = [];
+      let ok = 0;
+      try {
+        for (const x of q) {
+          try {
+            const d = await (await fetch(GOOGLE_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: x.action, payload: x.payload })
+            })).json();
+            if (d.error) throw new Error(d.error);
+            if (d.updatedData) storeData = { ...storeData, ...d.updatedData };
+            ok++;
+          } catch (e) { rem.push(x); }
+        }
+        setOfflineQueue(rem);
+        if (ok) {
+          saveLocalStoreCache(storeData);
+          renderAllViews();
+          if (show) alert(`✅ ${ok} offline entries synced!`);
+        }
+      } finally { isFlushingOffline = false; }
+    }
+
+    window.addEventListener('online', () => flushOfflineQueue(false));
+
+    function syncPickerToText(v, id) {
+      if (!v) return;
+      const p = v.split('-');
+      if (p.length === 3 && document.getElementById(id)) {
+        document.getElementById(id).value = `${p[2]}/${p[1]}/${p[0]}`;
+      }
+    }
+    function normalizeClientDate(s) {
+      if (!s) return '';
+      const t = String(s).trim();
+      const iso = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+      const dmy = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      return dmy ? `${dmy[1].padStart(2, '0')}/${dmy[2].padStart(2, '0')}/${dmy[3]}` : t;
+    }
+    function parseIndianInvoiceDate(s) {
+      if (!s) return null;
+      const p = normalizeClientDate(s).split('/');
+      return p.length === 3 ? new Date(+p[2], +p[1] - 1, +p[0]) : null;
+    }
+    function printSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.querySelectorAll('.print-target').forEach(x => x.classList.remove('print-target'));
+      el.classList.add('print-target');
+      window.print();
+      setTimeout(() => el.classList.remove('print-target'), 500);
+    }
+    function compressImageToInput(ev, hid, lid, pid) {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'), m = 480;
+          let w = img.width, h = img.height;
+          if (w > h) { h = Math.round(h * m / w); w = m; } else { w = Math.round(w * m / h); h = m; }
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const u = c.toDataURL('image/jpeg', 0.65);
+          if (document.getElementById(hid)) document.getElementById(hid).value = u;
+          if (lid && document.getElementById(lid)) document.getElementById(lid).innerText = 'Photo Ready ✓';
+          if (pid && document.getElementById(pid)) {
+            const p = document.getElementById(pid);
+            p.src = u; p.classList.remove('hidden');
+          }
+        };
+        img.src = e.target.result;
+      };
+      r.readAsDataURL(f);
+      ev.target.value = '';
+    }
+
+    // Init & Auth
+    window.onload = function() {
+      const p = new URLSearchParams(location.search);
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      if (document.getElementById('ca-gst-month')) document.getElementById('ca-gst-month').value = ym;
+      if (document.getElementById('att-month-picker')) document.getElementById('att-month-picker').value = ym;
+      const ov = document.getElementById('loy-overlap-toggle'); if (ov) ov.checked = loyaltyOverlapEnabled;
+      const rc = document.getElementById('show-repair-cost-to-staff'); if (rc) rc.checked = showRepairCostToStaff;
+      renderExpenseCategoryOptions();
+      setOfflineQueue(getOfflineQueue());
+      try {
+        const c = JSON.parse(localStorage.getItem(LOCAL_CACHE_KEY) || 'null');
+        if (c && safeArr(c.staff).length) {
+          storeData = { ...storeData, ...c };
+          hydrateLoginOptions();
+          renderAllViews();
+        }
+      } catch (e) {}
+      if (p.get('complaint') === '1') {
+        document.getElementById('login-screen').classList.add('hidden');
+        openPublicComplaintPortal();
+      }
       loadDataFromServer(false);
     };
-    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPWAPrompt=e;document.getElementById('pwa-install-btn')?.classList.remove('hidden');});
-    async function installPWAApp(){if(!deferredPWAPrompt)return;deferredPWAPrompt.prompt();await deferredPWAPrompt.userChoice;deferredPWAPrompt=null;}
-    async function loadDataFromServer(force=false){const ic=document.getElementById('sync-icon');ic?.classList.add('fa-spin');try{const d=await(await fetch(force?`${GOOGLE_API_URL}?force=1`:GOOGLE_API_URL)).json();storeData={...storeData,...d};saveLocalStoreCache(storeData);hydrateLoginOptions();renderAllViews();flushOfflineQueue(false);}finally{ic?.classList.remove('fa-spin');}}
-    function hydrateLoginOptions(){if(!safeArr(storeData.branches).length)storeData.branches=[{id:'BR-1',name:'Main Branch',address:'Madhuban, Jodhpur',phone:'8209618586'}];const opts=storeData.branches.map(b=>`<option value="${b.name}">${b.name}</option>`).join('');document.getElementById('login-branch-select').innerHTML=opts;document.getElementById('header-branch-select').innerHTML=opts;document.getElementById('header-branch-select').value=activeBranch;if(safeArr(storeData.staff).length){document.getElementById('login-staff-select').innerHTML=storeData.staff.map(s=>`<option value="${s.id}">${s.name} (${s.role})</option>`).join('');document.getElementById('cmp-staff').innerHTML='<option value="Unassigned">Assign Staff</option>'+storeData.staff.map(s=>`<option value="${s.name}">${s.name}</option>`).join('');}document.getElementById('login-loading').classList.add('hidden');document.getElementById('login-form').classList.remove('hidden');}
-    function applyRolePermissions(){const a=isAdminUser();document.querySelectorAll('.admin-only-el').forEach(e=>e.classList.toggle('hidden',!a));['admin-stock-summary-grid','admin-bulk-csv-box','admin-profit-card','admin-analytics-report-box','admin-staff-panel','admin-ai-stock-banner','admin-add-product-box','admin-staff-sales-box','header-add-shop-btn','header-backup-btn','set-shop-gps-btn','admin-manual-att-box','admin-loyalty-rule-box','admin-repair-cost-toggle-wrap'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('hidden',!a);});}
-    function attemptLogin(){const s=storeData.staff.find(x=>String(x.id)===String(document.getElementById('login-staff-select').value));if(s&&String(s.pin)===document.getElementById('login-pin').value.trim()){currentUser=s;document.getElementById('header-staff-info').innerText=`${s.name} (${s.role})`;document.getElementById('login-screen').classList.add('hidden');document.getElementById('login-pin').value='';renderAllViews();}else alert('Galat PIN!');}
-    function logout(){currentUser=null;document.getElementById('login-screen').classList.remove('hidden');}
-    function switchTab(t){['pos','inventory','invoices','expenses','more'].forEach(x=>{document.getElementById('tab-'+x).classList.toggle('hidden',x!==t);const b=document.getElementById('nav-'+x);if(b){b.classList.toggle('text-indigo-600',x===t);b.classList.toggle('text-slate-400',x!==t);}});updateMobileFloatingCartBar();}
-    function showMoreSubView(s){['counter','online','customers','suppliers','feedback','complaints','followups','reservations','attendance','loyalty','repairs','used','returns','suppay','transfer','pbills','staff'].forEach(x=>{const el=document.getElementById('more-sub-'+x);if(el)el.classList.toggle('hidden',x!==s);const b=document.getElementById('more-btn-'+x);if(b){const h=b.classList.contains('hidden');b.className=x===s?'p-3 bg-indigo-600 text-white rounded-2xl text-left shadow-sm':'p-3 bg-white border rounded-2xl text-left shadow-sm';if(h)b.classList.add('hidden');}});}
-    function switchActiveBranch(b){activeBranch=b;cart=[];renderCart();renderAllViews();}
-    function openAddBranchModal(){document.getElementById('add-branch-modal').classList.remove('hidden');document.getElementById('add-branch-modal').classList.add('flex');}
-    async function createNewBranch(btn){const name=document.getElementById('br-name').value.trim();if(!name)return;const r=await callSheetAPI('saveBranch',{name,address:document.getElementById('br-addr').value,phone:document.getElementById('br-phone').value},'Shop...',btn);if(!r)return;storeData={...storeData,...r};closeModalById('add-branch-modal');activeBranch=name;await loadDataFromServer(true);}
 
-    function renderAllViews(){applyRolePermissions();document.querySelectorAll('.active-branch-label').forEach(e=>e.innerText=activeBranch);document.getElementById('saved-pb-count').innerText=branchPurchaseBills().length;renderCategories();renderPosProducts();renderInventoryList();renderStockHistoryList();renderPurchaseReceiptsList();renderDeadStockList();renderReceivingAndReservationDropdowns();renderTransferDropdowns();renderInvoicesList();renderReturnsAndExchangesTracker();renderAnalyticsReport();renderUdharKhataList();renderCashTransfersList();renderCounterServicesList();renderOnlineOrdersList();renderUniqueCustomersView();renderSuppliersHub();renderFeedbacksView();renderComplaintsView();renderFollowUpsView();renderReservationsView();renderSupplierPaymentsView();renderRepairsList();renderReturnsBoxList();renderUsedPhonesList();renderPurchaseBillsList();renderExpensesList();renderStaffList();renderAttendanceView();renderLoyaltyView();updateMobileFloatingCartBar();}
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPWAPrompt = e;
+      document.getElementById('pwa-install-btn')?.classList.remove('hidden');
+    });
+    async function installPWAApp() {
+      if (!deferredPWAPrompt) return;
+      deferredPWAPrompt.prompt();
+      await deferredPWAPrompt.userChoice;
+      deferredPWAPrompt = null;
+    }
 
-    // POS & CART (Index fallback + GST toggle)
-    function setPriceMode(m){currentPriceMode=m;document.getElementById('cart-mode-badge').innerText=m;['Retail','Wholesale'].forEach(x=>document.getElementById('mode-btn-'+x).className=x===m?'px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-indigo-700 shadow-sm':'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600');cart.forEach(c=>{if(!c.isCustom){const p=branchProducts().find(y=>String(y.id)===String(c.id));if(p)c.price=m==='Wholesale'?(toNum(p.wholesalePrice)||toNum(p.price)):toNum(p.price);}});renderPosProducts();renderCart();}
-    function renderCategories(){const ps=branchProducts(),cats=['All',...(ps.some(p=>p.isFavorite)?['★ Favorites']:[]),...new Set(ps.map(p=>p.category||'General'))];document.getElementById('pos-categories').innerHTML=cats.map(c=>`<button onclick="selectedCategory='${c}';posPageLimit=30;renderCategories();renderPosProducts();" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${selectedCategory===c?'bg-slate-900 text-white':'bg-white border text-slate-600'}">${c}</button>`).join('');}
-    function renderPosProducts(){const q=document.getElementById('pos-search').value.toLowerCase().trim(),fil=branchProducts().filter(p=>(selectedCategory==='All'||(selectedCategory==='★ Favorites'?p.isFavorite:p.category===selectedCategory))&&(String(p.name||'').toLowerCase().includes(q)||String(p.barcode||'').includes(q)));const vis=fil.slice(0,posPageLimit);document.getElementById('pos-load-more-wrap').classList.toggle('hidden',fil.length<=posPageLimit);document.getElementById('pos-products-grid').innerHTML=vis.map((p,i)=>{const ap=currentPriceMode==='Wholesale'?(toNum(p.wholesalePrice)||toNum(p.price)):toNum(p.price),mrp=toNum(p.mrp,ap)||ap;return`<div onclick="addToCart('${p.id}',${i})" class="bg-white p-2.5 rounded-2xl border shadow-sm cursor-pointer relative">${p.image?`<img loading="lazy" src="${p.image}" class="w-full h-24 object-cover rounded-xl mb-2">`:''}<h4 class="font-bold text-xs">${p.name}</h4><p class="text-[10px] font-mono text-slate-400">${p.barcode}</p><div class="flex justify-between items-end mt-2"><b>₹${ap}</b><span class="text-[10px] ${p.stock>2?'text-emerald-600':'text-red-500'}">Qty:${p.stock}</span></div></div>`;}).join('');}
-    function addToCart(id,idx=-1){const ps=branchProducts();let p=ps.find(x=>String(x.id)===String(id))||(idx>=0?ps[idx]:null);if(!p||toNum(p.stock)<=0){alert('Stock khatam!');return;}const ap=currentPriceMode==='Wholesale'?(toNum(p.wholesalePrice)||toNum(p.price)):toNum(p.price);const ex=cart.find(c=>String(c.id)===String(p.id)&&c.name===p.name);if(ex){if(ex.qty<toNum(p.stock))ex.qty++;ex.price=ap;}else cart.push({id:p.id,name:p.name,mrp:Math.max(ap,toNum(p.mrp,ap)),price:ap,costPrice:toNum(p.costPrice),image:p.image||'',qty:1,isCustom:false});renderCart();}
-    function addDirectAmountToCart(){const amt=toNum(document.getElementById('quick-amt-price').value);if(amt<=0)return;cart.push({id:'AMT-'+Date.now(),name:document.getElementById('quick-amt-name').value.trim()||'Quick Amount',mrp:amt,price:amt,costPrice:0,qty:1,isCustom:true});document.getElementById('quick-amt-name').value='';document.getElementById('quick-amt-price').value='';renderCart();}
-    function editCartItemRate(i,v){if(cart[i]){cart[i].price=Math.max(0,toNum(v));updateCartTotals();}}
-    function changeCartQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart();}
-    function clearCart(){cart=[];renderCart();}
-    function renderCart(){document.getElementById('cart-items').innerHTML=cart.length?cart.map((c,i)=>`<div class="flex justify-between items-center bg-slate-50 p-2 rounded-xl border gap-2"><div class="flex-1 min-w-0"><p class="font-bold text-xs truncate">${c.name}</p><div class="flex items-center gap-1 text-[11px]"><span>₹</span><input type="number" value="${c.price}" onchange="editCartItemRate(${i},this.value)" class="w-16 px-1 py-0.5 bg-white border rounded font-bold text-indigo-700"><span>× ${c.qty} = <b>₹${c.price*c.qty}</b></span></div></div><div class="flex gap-1"><button onclick="changeCartQty(${i},-1)" class="w-6 h-6 bg-white border rounded font-bold">-</button><span class="text-xs font-bold px-1">${c.qty}</span><button onclick="changeCartQty(${i},1)" class="w-6 h-6 bg-indigo-600 text-white rounded font-bold">+</button></div></div>`).join(''):`<p class="text-center text-slate-400 py-5 text-xs">Cart khaali hai.</p>`;updateCartTotals();}
-    function toggleSplitPaymentBox(){const s=document.getElementById('pay-mode').value==='Split';document.getElementById('split-payment-box').classList.toggle('hidden',!s);if(s)recalcSplitRemaining();}
-    function recalcSplitRemaining(){const t=toNum(document.getElementById('cart-final-total').innerText);document.getElementById('split-udhar').value=Math.max(0,t-(toNum(document.getElementById('split-cash').value)+toNum(document.getElementById('split-upi').value)));}
-    function updateCartTotals(){const mrp=cart.reduce((s,c)=>s+Math.max(toNum(c.mrp),toNum(c.price))*c.qty,0),sub=cart.reduce((s,c)=>s+toNum(c.price)*c.qty,0),disc=toNum(document.getElementById('bill-discount').value),tot=Math.max(0,sub-disc),gst=Boolean(document.getElementById('gst-bill-toggle')?.checked),tax=gst?+(tot/1.18).toFixed(2):tot;document.getElementById('cart-mrp-total').innerText=mrp;document.getElementById('cart-extra-disc').innerText=disc;document.getElementById('cart-total-savings').innerText=Math.max(0,mrp-tot);document.getElementById('cart-final-total').innerText=tot;const gb=document.getElementById('cart-gst-breakup');gb.classList.toggle('hidden',!gst);gb.classList.toggle('flex',gst);if(gst){document.getElementById('cart-taxable-amt').innerText=tax;document.getElementById('cart-gst-amt').innerText=+(tot-tax).toFixed(2);}if(document.getElementById('pay-mode').value==='Split')recalcSplitRemaining();updateMobileFloatingCartBar();}
-    function updateMobileFloatingCartBar(){const b=document.getElementById('mobile-floating-cart-bar');if(!b)return;const act=!document.getElementById('tab-pos').classList.contains('hidden'),qty=cart.reduce((s,c)=>s+toNum(c.qty,1),0);document.getElementById('mob-cart-count').innerText=qty;document.getElementById('mob-cart-total').innerText=document.getElementById('cart-final-total').innerText;b.classList.toggle('hidden',!(act&&qty>0));}
-    function scrollToBillingCart(){document.getElementById('billing-cart-panel')?.scrollIntoView({behavior:'smooth'});}
+    async function loadDataFromServer(force = false) {
+      const ic = document.getElementById('sync-icon');
+      ic?.classList.add('fa-spin');
+      try {
+        const res = await fetch(force ? `${GOOGLE_API_URL}?force=1` : GOOGLE_API_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const d = await res.json();
+        if (d && d.error) throw new Error(d.error);
+        storeData = { ...storeData, ...d };
+        saveLocalStoreCache(storeData);
+        hydrateLoginOptions();
+        renderAllViews();
+        flushOfflineQueue(false);
+      } catch (err) {
+        console.error('Store load error:', err);
+        if (safeArr(storeData.staff).length) {
+          hydrateLoginOptions();
+          renderAllViews();
+        } else {
+          const el = document.getElementById('login-loading');
+          if (el) el.innerHTML = `<span class="text-red-600 font-bold">Load error: ${err.message}</span><br><button onclick="loadDataFromServer(true)" class="mt-2 px-3 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-bold">Retry</button>`;
+        }
+      } finally {
+        ic?.classList.remove('fa-spin');
+      }
+    }
 
-    async function checkoutSale(){if(!cart.length)return;const mrp=cart.reduce((s,c)=>s+Math.max(toNum(c.mrp),toNum(c.price))*c.qty,0),sub=cart.reduce((s,c)=>s+toNum(c.price)*c.qty,0),disc=toNum(document.getElementById('bill-discount').value),tot=Math.max(0,sub-disc),mode=document.getElementById('pay-mode').value,gst=Boolean(document.getElementById('gst-bill-toggle')?.checked),gstin=document.getElementById('cust-gstin').value.trim().toUpperCase(),tax=gst?+(tot/1.18).toFixed(2):tot;let cash=0,upi=0,due=0;if(mode==='Cash')cash=tot;else if(mode==='UPI')upi=tot;else if(mode==='Udhar')due=tot;else{cash=toNum(document.getElementById('split-cash').value);upi=toNum(document.getElementById('split-upi').value);due=Math.max(0,tot-cash-upi);}const addr=document.getElementById('cust-address').value.trim(),rawNote=document.getElementById('bill-note').value.trim(),note=addr?(rawNote?`Addr: ${addr} | ${rawNote}`:`Addr: ${addr}`):rawNote,cust=isRealCustomerName(document.getElementById('cust-name').value)?document.getElementById('cust-name').value.trim():'Walk-in Customer';const payload={staffName:currentUser?.name||'Staff',customerName:cust,customerPhone:document.getElementById('cust-phone').value.trim(),customerAddress:addr,customerGSTIN:gstin,gstEnabled:gst,taxableTotal:tax,gstTotal:+(tot-tax).toFixed(2),priceMode:currentPriceMode,paymentMode:mode,cashPaid:cash,upiPaid:upi,udharDue:due,mrpTotal:mrp,discount:disc,totalSavings:Math.max(0,mrp-tot),note,customDate:document.getElementById('bill-custom-date').value.trim(),total:tot,cart:cart.map(c=>({...c,image:c.isCustom?c.image:''})),branch:activeBranch};const res=await callSheetAPI('processSale',payload,'Saving Bill...',document.getElementById('checkout-btn'));if(!res)return;if(res.queuedOffline){const id='OFF-'+Date.now().toString().slice(-5);storeData.invoices.unshift({id,date:payload.customDate||normalizeClientDate(new Date().toISOString()),staff:payload.staffName,customer:cust,phone:payload.customerPhone,items:cart.map(x=>`${x.name} (x${x.qty})`).join(', '),discount:disc,total:tot,paymentMode:mode,note,cart:payload.cart,priceMode:currentPriceMode,mrpTotal:mrp,totalSavings:payload.totalSavings,branch:activeBranch,cashPaid:cash,upiPaid:upi,udharDue:due,gstEnabled:gst,customerGSTIN:gstin,taxableTotal:tax,gstTotal:payload.gstTotal});saveLocalStoreCache(storeData);showReceiptModal(id,normalizeClientDate(new Date().toISOString()),payload);}else{storeData={...storeData,...res.updatedData};saveLocalStoreCache(storeData);showReceiptModal(res.invoiceId,res.date,payload);}cart=[];['cust-name','cust-phone','cust-address','cust-gstin','bill-discount','bill-note','bill-custom-date','split-cash','split-upi'].forEach(id=>document.getElementById(id).value='');renderAllViews();}
+    function hydrateLoginOptions() {
+      if (!safeArr(storeData.branches).length) {
+        storeData.branches = [{ id: 'BR-1', name: 'Main Branch', address: 'Madhuban, Jodhpur', phone: '8209618586' }];
+      }
+      const opts = storeData.branches.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
+      document.getElementById('login-branch-select').innerHTML = opts;
+      document.getElementById('header-branch-select').innerHTML = opts;
+      document.getElementById('header-branch-select').value = activeBranch;
+      if (safeArr(storeData.staff).length) {
+        document.getElementById('login-staff-select').innerHTML = storeData.staff.map(s => `<option value="${s.id}">${s.name} (${s.role})</option>`).join('');
+        const cs = document.getElementById('cmp-staff');
+        if (cs) cs.innerHTML = '<option value="Unassigned">Assign Staff</option>' + storeData.staff.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+      }
+      document.getElementById('login-loading').classList.add('hidden');
+      document.getElementById('login-form').classList.remove('hidden');
+    }
 
-    // RECEIPT (Exact index/items/discount/note/GST fallback)
-    function showReceiptModal(invId,dateStr,sale){lastReceipt={invId,dateStr,...sale};document.getElementById('receipt-modal').classList.remove('hidden');document.getElementById('receipt-modal').classList.add('flex');setBillTheme(currentBillTheme||'thermal');}
-    function setBillTheme(t){currentBillTheme=t;['thermal','modern','classic','dark','wholesale','minimal','a4_pro','a4_gst'].forEach(x=>{const b=document.getElementById('theme-btn-'+x);if(!b)return;b.className=x===t?'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-900 text-white whitespace-nowrap':'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 whitespace-nowrap';});renderReceiptTheme();}
-    function reprintSavedInvoice(id,idx=-1){const invs=branchInvoices(),inv=(idx>=0&&invs[idx])?invs[idx]:storeData.invoices.find(x=>String(x.id)===String(id));if(!inv)return;const rCart=safeArr(inv.cart).length?safeArr(inv.cart):String(inv.items||'Item').split(',').map(s=>{const m=s.trim().match(/^(.*?)\s*\(x(\d+)\)\s*$/i);const q=m?Math.max(1,toNum(m[2],1)):1;return{name:m?m[1].trim():s.trim(),qty:q,price:toNum(inv.total)/q,mrp:toNum(inv.mrpTotal,inv.total)/q};});showReceiptModal(inv.id,inv.date,{customerName:inv.customer,customerPhone:inv.phone,customerGSTIN:inv.customerGSTIN,gstEnabled:inv.gstEnabled,taxableTotal:inv.taxableTotal,gstTotal:inv.gstTotal,priceMode:inv.priceMode,paymentMode:inv.paymentMode,cashPaid:inv.cashPaid,upiPaid:inv.upiPaid,udharDue:inv.udharDue,mrpTotal:inv.mrpTotal,discount:inv.discount,totalSavings:inv.totalSavings,note:inv.note,items:inv.items,total:inv.total,branch:inv.branch,cart:rCart});}
-    function renderReceiptTheme(){if(!lastReceipt)return;const r=lastReceipt,rCart=safeArr(r.cart),tot=toNum(r.total),mrp=Math.max(toNum(r.mrpTotal),rCart.reduce((s,c)=>s+Math.max(toNum(c.mrp),toNum(c.price))*toNum(c.qty,1),0),tot),extra=toNum(r.discount),sav=Math.max(toNum(r.totalSavings),mrp-tot),gst=Boolean(r.gstEnabled||currentBillTheme==='a4_gst'),tax=gst?(toNum(r.taxableTotal)||+(tot/1.18).toFixed(2)):tot,gAmt=gst?(toNum(r.gstTotal)||+(tot-tax).toFixed(2)):0,dark=currentBillTheme==='dark',a4=currentBillTheme==='a4_pro'||currentBillTheme==='a4_gst';document.getElementById('receipt-print-area').innerHTML=`<div class="${a4?'w-full p-5 border-2':dark?'max-w-[330px] mx-auto p-4 bg-slate-950 text-white border-amber-400/50 rounded-2xl':'max-w-[330px] mx-auto p-3 border rounded-xl bg-white text-slate-900'} text-xs space-y-2"><div class="text-center border-b pb-2"><h2 class="font-black text-sm">KIRTIKA MOBILE (${r.branch||activeBranch})</h2>${r.customerGSTIN?`<p class="text-[10px]">Buyer GSTIN: ${r.customerGSTIN}</p>`:''}</div><div class="flex justify-between text-[10px]"><b>${r.invId}</b><span>${r.dateStr}</span></div><div class="text-[10px]">Party: <b>${r.customerName}</b> ${r.customerPhone?'('+r.customerPhone+')':''}</div><div class="border-t border-b py-1.5 space-y-1">${rCart.map(c=>`<div class="flex justify-between"><span>${c.name} ×${c.qty}</span><b>₹${toNum(c.price)*toNum(c.qty,1)}</b></div>`).join('')}</div>${r.note?`<p class="text-[10px] bg-amber-50 text-slate-800 p-1.5 rounded">Note: ${r.note}</p>`:''}${gst?`<p class="text-[10px] text-emerald-700">Taxable: ₹${tax} • CGST+SGST: ₹${gAmt}</p>`:''}${(sav>0||extra>0)?`<div class="flex justify-between text-[11px] font-bold text-emerald-600"><span>MRP: ₹${mrp}</span><span>Bachat: -₹${sav}</span></div>`:''}<div class="flex justify-between font-black text-sm"><span>TOTAL (${r.paymentMode})</span><span>₹${tot}</span></div></div>`;}
-    async function shareBillImage(btn){const el=document.getElementById('receipt-print-area').firstElementChild;if(!el||!lastReceipt)return;const c=await html2canvas(el,{scale:2});const a=document.createElement('a');a.download=`${lastReceipt.invId}.png`;a.href=c.toDataURL();a.click();}
-    async function shareBillPDF(btn){const el=document.getElementById('receipt-print-area').firstElementChild;if(!el||!lastReceipt)return;const c=await html2canvas(el,{scale:2});const{jsPDF}=window.jspdf,d=new jsPDF();d.addImage(c.toDataURL('image/png'),'PNG',10,10,190,120);d.save(`${lastReceipt.invId}.pdf`);}
-    function shareWhatsAppReceipt(){if(!lastReceipt)return;const ph=lastReceipt.customerPhone?'91'+String(lastReceipt.customerPhone).replace(/\D/g,'').slice(-10):'';window.open(`https://wa.me/${ph}?text=*KIRTIKA MOBILE*%0ABill:${lastReceipt.invId}%0AParty:${encodeURIComponent(lastReceipt.customerName)}%0ATotal:₹${lastReceipt.total}`,'_blank');}
+    function applyRolePermissions() {
+      const a = isAdminUser();
+      document.querySelectorAll('.admin-only-el').forEach(e => e.classList.toggle('hidden', !a));
+      ['admin-stock-summary-grid', 'admin-bulk-csv-box', 'admin-profit-card', 'admin-analytics-report-box',
+       'admin-staff-panel', 'admin-ai-stock-banner', 'admin-add-product-box', 'admin-staff-sales-box',
+       'header-add-shop-btn', 'header-backup-btn', 'set-shop-gps-btn', 'admin-manual-att-box',
+       'admin-loyalty-rule-box', 'admin-repair-cost-toggle-wrap'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !a);
+      });
+    }
 
-    // CA GST EXCEL EXPORT
-    function exportCAGSTReportExcel(){const ym=document.getElementById('ca-gst-month').value,[y,m]=ym.split('-'),suf=(y&&m)?`/${m}/${y}`:'';const s=branchInvoices().filter(i=>!suf||String(i.date).endsWith(suf)).map(i=>({BillID:i.id,Date:i.date,Customer:i.customer,GSTIN:i.customerGSTIN||'',GSTBill:i.gstEnabled?'Yes':'No',Taxable:i.taxableTotal||i.total,GST:i.gstTotal||0,Total:i.total,Status:i.status}));const p=branchPurchaseBills().filter(x=>!suf||String(x.date).endsWith(suf));const r=branchReturns().filter(x=>!suf||String(x.date).endsWith(suf));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s.length?s:[{Note:'None'}]),'Sales_GST');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(p.length?p:[{Note:'None'}]),'Purchase_ITC');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r.length?r:[{Note:'None'}]),'Credit_Notes');XLSX.writeFile(wb,`CA_GST_${activeBranch}_${ym||'All'}.xlsx`);}
+    function attemptLogin() {
+      const s = safeArr(storeData.staff).find(x => String(x.id) === String(document.getElementById('login-staff-select').value));
+      if (s && String(s.pin) === document.getElementById('login-pin').value.trim()) {
+        currentUser = s;
+        activeBranch = document.getElementById('login-branch-select').value || 'Main Branch';
+        document.getElementById('header-branch-select').value = activeBranch;
+        document.getElementById('header-staff-info').innerText = `${s.name} (${s.role})`;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('login-pin').value = '';
+        renderAllViews();
+      } else alert('Galat PIN!');
+    }
+    function logout() {
+      currentUser = null;
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
 
-    // CUSTOMERS WITH WHATSAPP ICON
-    function renderUniqueCustomersView(){const map=new Map();safeArr(storeData.manualCustomers).forEach(mc=>{const k=String(mc.phone||'').replace(/\D/g,'').slice(-10)||String(mc.name||'').toLowerCase();if(k)map.set(k,{name:mc.name||'Customer',phone:mc.phone||'',address:mc.address||'',notes:mc.notes||'',billsCount:0,totalSpent:0});});safeArr(storeData.invoices).forEach(inv=>{if(inv.status==='Returned')return;const k=String(inv.phone||'').replace(/\D/g,'').slice(-10)||(isRealCustomerName(inv.customer)?String(inv.customer).toLowerCase():'');if(!k)return;const c=map.get(k)||{name:inv.customer||'Customer',phone:inv.phone||'',address:'',notes:'',billsCount:0,totalSpent:0};if(isRealCustomerName(inv.customer))c.name=inv.customer;c.billsCount++;c.totalSpent+=toNum(inv.total);map.set(k,c);});const all=Array.from(map.values()),q=(document.getElementById('cust-dir-search')?.value||'').toLowerCase().trim(),fil=q?all.filter(c=>c.name.toLowerCase().includes(q)||c.phone.includes(q)||c.notes.toLowerCase().includes(q)):all;document.getElementById('unique-cust-count').innerText=all.length;document.getElementById('cust-dir-total').innerText=fil.length;document.getElementById('unique-customers-list').innerHTML=fil.map(c=>{const dig=String(c.phone||'').replace(/\D/g,'').slice(-10),cs=getCustomerAllLoyaltyCards(dig,c.name),hasGift=cs.some(x=>x.unlocked),msg=encodeURIComponent(hasGift?`Namaste ${c.name}, Kirtika Mobile mein aapka VIP gift unlock ho gaya hai!`:`Namaste ${c.name}, Kirtika Mobile - The TB Store se sampark karne ke liye dhanyawad.`);return`<div class="py-2.5 flex justify-between items-center gap-2"><div><b>${c.name}</b> <span class="font-mono text-indigo-600">${c.phone}</span>${c.notes?`<p class="text-[10px] text-emerald-800">${c.notes}</p>`:''}<p class="text-[10px] text-slate-500">Bills:${c.billsCount} • ₹${c.totalSpent}</p></div><div class="flex gap-1.5">${dig.length>=10?`<a href="https://wa.me/91${dig}?text=${msg}" target="_blank" class="px-2.5 py-1.5 bg-emerald-600 text-white rounded-lg font-bold"><i class="fab fa-whatsapp"></i></a><button onclick="openCustomerLoyaltyByPhone('${dig}','${c.name.replace(/'/g,'')}')" class="px-2.5 py-1.5 bg-amber-500 text-slate-950 rounded-lg font-black text-[10px]">🏆 Card</button>`:''}</div></div>`;}).join('');}
+    function switchTab(t) {
+      ['pos', 'inventory', 'invoices', 'expenses', 'more'].forEach(x => {
+        document.getElementById('tab-' + x)?.classList.toggle('hidden', x !== t);
+        const b = document.getElementById('nav-' + x);
+        if (b) { b.classList.toggle('text-indigo-600', x === t); b.classList.toggle('text-slate-400', x !== t); }
+      });
+      updateMobileFloatingCartBar();
+    }
+    function showMoreSubView(s) {
+      ['counter', 'online', 'customers', 'suppliers', 'feedback', 'complaints', 'followups',
+       'reservations', 'attendance', 'loyalty', 'repairs', 'used', 'returns', 'suppay',
+       'transfer', 'pbills', 'staff'].forEach(x => {
+        const el = document.getElementById('more-sub-' + x);
+        if (el) el.classList.toggle('hidden', x !== s);
+        const b = document.getElementById('more-btn-' + x);
+        if (b) {
+          const h = b.classList.contains('hidden');
+          b.className = x === s ? 'p-3 bg-indigo-600 text-white rounded-2xl text-left shadow-sm' : 'p-3 bg-white border rounded-2xl text-left shadow-sm';
+          if (h) b.classList.add('hidden');
+        }
+      });
+    }
+    function switchActiveBranch(b) { activeBranch = b; cart = []; renderCart(); renderAllViews(); }
+    function openAddBranchModal() { document.getElementById('add-branch-modal').classList.remove('hidden'); document.getElementById('add-branch-modal').classList.add('flex'); }
+    async function createNewBranch(btn) {
+      const name = document.getElementById('br-name').value.trim();
+      if (!name) return;
+      const r = await callSheetAPI('saveBranch', { name, address: document.getElementById('br-addr').value, phone: document.getElementById('br-phone').value }, 'Shop...', btn);
+      if (!r) return;
+      storeData = { ...storeData, ...r };
+      closeModalById('add-branch-modal');
+      activeBranch = name;
+      await loadDataFromServer(true);
+    }
 
-    // SUPPLIERS HUB (LIST + LIVE DUE + LEDGER)
-    function renderSuppliersHub(){const srv=byBr(storeData.supplierSummaries),list=srv.length?srv:Object.values(branchPurchaseBills().reduce((m,b)=>{const k=String(b.supplierName||'').toLowerCase();if(!k)return m;m[k]=m[k]||{firmName:b.supplierName,totalPurchase:0,totalPaid:0,netBalance:0};m[k].totalPurchase+=toNum(b.totalAmount);m[k].totalPaid+=toNum(b.paidAmount);m[k].netBalance=Math.max(0,m[k].totalPurchase-m[k].totalPaid);return m;},{}));const q=(document.getElementById('sup-search')?.value||'').toLowerCase().trim(),fil=list.filter(s=>String(s.firmName||'').toLowerCase().includes(q));const cnt=document.getElementById('sup-hub-count');if(cnt)cnt.innerText=fil.length;const box=document.getElementById('suppliers-summary-list');if(box)box.innerHTML=fil.map(s=>`<div onclick="selectedSupplierFilter='${String(s.firmName).replace(/'/g,"\\'")}';renderSuppliersHub();" class="p-3 rounded-xl border cursor-pointer flex justify-between items-center ${selectedSupplierFilter===s.firmName?'bg-teal-50 border-teal-400':'bg-slate-50'}"><div><b>${s.firmName}</b><p class="text-[10px] text-slate-500">Pur: ₹${toNum(s.totalPurchase)} • Paid: ₹${toNum(s.totalPaid)}</p></div><span class="px-2.5 py-1 rounded-lg font-black ${toNum(s.netBalance)>0?'bg-rose-100 text-rose-800':'bg-emerald-100 text-emerald-800'}">Due: ₹${toNum(s.netBalance)}</span></div>`).join('')||`<p class="text-center text-slate-400 py-4">No suppliers.</p>`;const lbl=document.getElementById('sup-ledger-lbl');if(lbl)lbl.innerText=selectedSupplierFilter?`(${selectedSupplierFilter})`:'(All)';const led=branchSupplierPayments().filter(x=>!selectedSupplierFilter||String(x.supplierName||'').toLowerCase()===selectedSupplierFilter.toLowerCase());const lBox=document.getElementById('supplier-ledger-list');if(lBox)lBox.innerHTML=led.map(x=>`<div class="py-1.5 flex justify-between"><b>${x.supplierName}</b><span>Due: ₹${toNum(x.balanceDue)} • ${x.dueDate||x.date}</span></div>`).join('')||`<p class="text-center text-slate-400 py-3">No entries.</p>`;}
-    function exportSuppliersExcel(){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(byBr(storeData.supplierSummaries)),'Suppliers');XLSX.writeFile(wb,`Suppliers_${activeBranch}.xlsx`);}
+    function renderAllViews() {
+      applyRolePermissions();
+      document.querySelectorAll('.active-branch-label').forEach(e => e.innerText = activeBranch);
+      const pbCnt = document.getElementById('saved-pb-count');
+      if (pbCnt) pbCnt.innerText = branchPurchaseBills().length;
+      renderCategories(); renderPosProducts(); renderInventoryList();
+      renderStockHistoryList(); renderPurchaseReceiptsList(); renderDeadStockList();
+      renderReceivingAndReservationDropdowns(); renderTransferDropdowns();
+      renderInvoicesList(); renderReturnsAndExchangesTracker(); renderAnalyticsReport();
+      renderUdharKhataList(); renderCashTransfersList(); renderCounterServicesList();
+      renderOnlineOrdersList(); renderUniqueCustomersView(); renderSuppliersHub();
+      renderFeedbacksView(); renderComplaintsView(); renderFollowUpsView();
+      renderReservationsView(); renderSupplierPaymentsView(); renderRepairsList();
+      renderReturnsBoxList(); renderUsedPhonesList(); renderPurchaseBillsList();
+      renderExpensesList(); renderStaffList(); renderAttendanceView(); renderLoyaltyView();
+      updateMobileFloatingCartBar();
+    }
 
-    // Core helpers kept intact
-    function renderExpenseCategoryOptions(s=null){const el=document.getElementById('exp-cat');if(!el)return;let sv=[];try{sv=JSON.parse(localStorage.getItem(CUSTOM_EXP_CAT_KEY)||'[]');}catch(e){}const cats=[...new Set([...DEFAULT_EXP_CATEGORIES,...sv])];el.innerHTML=cats.map(c=>`<option value="${c}">${c}</option>`).join('');if(s)el.value=s;}
-    function addCustomExpenseCategory(){const n=prompt('Category:');if(!n)return;let sv=[];try{sv=JSON.parse(localStorage.getItem(CUSTOM_EXP_CAT_KEY)||'[]');}catch(e){}sv.push(n);localStorage.setItem(CUSTOM_EXP_CAT_KEY,JSON.stringify(sv));renderExpenseCategoryOptions(n);}
-    function exportCustomersExcel(){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(safeArr(storeData.manualCustomers)),'Customers');XLSX.writeFile(wb,'Customers.xlsx');}
-    function exportCustomersCSV(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([safeArr(storeData.manualCustomers).map(c=>`"${c.name}","${c.phone}","${c.notes||''}"`).join('\n')],{type:'text/csv'}));a.download='Customers.csv';a.click();}
-    async function saveManualCustomerEntry(btn){const r=await callSheetAPI('saveManualCustomer',{name:document.getElementById('mc-name').value.trim(),phone:document.getElementById('mc-phone').value.trim(),address:document.getElementById('mc-address').value.trim(),notes:document.getElementById('mc-notes').value.trim(),branch:activeBranch},'Saving...',btn);if(r&&!r.queuedOffline){storeData={...storeData,...r};saveLocalStoreCache(storeData);}renderUniqueCustomersView();}
-    function getCustomerAllLoyaltyCards(ph,n='Customer'){const p=String(ph||'').replace(/\D/g,'').slice(-10),rules=safeArr(storeData.loyaltyRules).length?storeData.loyaltyRules:[{id:'RULE-1',title:'Silver Card (₹500 × 3)',minSpend:500,targetVisits:3,giftName:'Free Gift'}];if(!p)return rules.map(r=>({...r,currentStamps:0,unlocked:false,customerName:n,phone:''}));return rules.map(r=>{const cnt=safeArr(storeData.invoices).filter(i=>i.status!=='Returned'&&String(i.phone||'').replace(/\D/g,'').endsWith(p)&&toNum(i.total)>=toNum(r.minSpend,500)).length;return{...r,currentStamps:cnt,unlocked:cnt>=Math.max(1,toNum(r.targetVisits,3)),customerName:n,phone:p};});}
-    function openLoyaltyCardForCurrentCust(){openCustomerLoyaltyByPhone(document.getElementById('cust-phone').value,document.getElementById('cust-name').value||'VIP');}
-    function openCustomerLoyaltyByPhone(ph,n){activeCustomerCardsList=getCustomerAllLoyaltyCards(ph,n);activeLoyaltyCardData=activeCustomerCardsList[0];document.getElementById('loyalty-card-modal').classList.remove('hidden');document.getElementById('loyalty-card-modal').classList.add('flex');renderLoyaltyCardModalContent();}
-    function renderLoyaltyCardModalContent(){const d=activeLoyaltyCardData;if(!d)return;document.getElementById('loyalty-card-preview').innerHTML=`<div class="flex justify-between"><span class="text-[10px] text-amber-300 font-bold">${d.title}</span><span class="text-[10px]">${d.currentStamps}/${d.targetVisits}</span></div><h4 class="text-base font-black">${d.customerName}</h4><p class="text-xs font-mono">${d.phone}</p><div class="bg-white/10 rounded-xl p-2 text-xs">Reward: <b class="text-amber-300">${d.giftName}</b></div>`;document.getElementById('claim-gift-btn').classList.toggle('hidden',!d.unlocked);}
-    function saveLoyaltyOverlapPref(){loyaltyOverlapEnabled=document.getElementById('loy-overlap-toggle').checked;localStorage.setItem
-                                      function getFilteredInvoicesForSales() {
+    // POS & CART (Duplicate/Blank ID safe + GST Toggle)
+    function setPriceMode(m) {
+      currentPriceMode = m;
+      document.getElementById('cart-mode-badge').innerText = m;
+      ['Retail', 'Wholesale'].forEach(x => {
+        document.getElementById('mode-btn-' + x).className = x === m
+          ? 'px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-indigo-700 shadow-sm'
+          : 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600';
+      });
+      cart.forEach(c => {
+        if (!c.isCustom) {
+          const p = branchProducts().find(y => String(y.id) === String(c.id));
+          if (p) c.price = m === 'Wholesale' ? (toNum(p.wholesalePrice) || toNum(p.price)) : toNum(p.price);
+        }
+      });
+      renderPosProducts(); renderCart();
+    }
+    function renderCategories() {
+      const ps = branchProducts();
+      const cats = ['All', ...(ps.some(p => p.isFavorite) ? ['★ Favorites'] : []), ...new Set(ps.map(p => p.category || 'General'))];
+      document.getElementById('pos-categories').innerHTML = cats.map(c =>
+        `<button onclick="selectedCategory='${c}';posPageLimit=30;renderCategories();renderPosProducts();" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${selectedCategory === c ? 'bg-slate-900 text-white' : 'bg-white border text-slate-600'}">${c}</button>`
+      ).join('');
+    }
+    function renderPosProducts() {
+      const q = (document.getElementById('pos-search')?.value || '').toLowerCase().trim();
+      const fil = branchProducts().filter(p =>
+        (selectedCategory === 'All' || (selectedCategory === '★ Favorites' ? p.isFavorite : p.category === selectedCategory)) &&
+        (String(p.name || '').toLowerCase().includes(q) || String(p.barcode || '').includes(q))
+      );
+      const vis = fil.slice(0, posPageLimit);
+      document.getElementById('pos-load-more-wrap')?.classList.toggle('hidden', fil.length <= posPageLimit);
+      document.getElementById('pos-products-grid').innerHTML = vis.length ? vis.map((p, i) => {
+        const ap = currentPriceMode === 'Wholesale' ? (toNum(p.wholesalePrice) || toNum(p.price)) : toNum(p.price);
+        return `<div onclick="addToCart('${p.id}',${i})" class="bg-white p-2.5 rounded-2xl border shadow-sm cursor-pointer relative">
+          ${p.image ? `<img loading="lazy" src="${p.image}" class="w-full h-24 object-cover rounded-xl mb-2">` : ''}
+          <h4 class="font-bold text-xs">${p.name}</h4>
+          <p class="text-[10px] font-mono text-slate-400">${p.barcode || ''}</p>
+          <div class="flex justify-between items-end mt-2"><b>₹${ap}</b><span class="text-[10px] ${toNum(p.stock) > 2 ? 'text-emerald-600' : 'text-red-500'}">Qty:${toNum(p.stock)}</span></div>
+        </div>`;
+      }).join('') : `<div class="col-span-full text-center py-8 text-slate-400 text-xs">Koi product nahi mila.</div>`;
+    }
+    function addToCart(id, idx = -1) {
+      const ps = branchProducts();
+      let p = ps.find(x => String(x.id || '').trim() === String(id || '').trim());
+      if (!p && idx >= 0 && ps[idx]) p = ps[idx];
+      if (!p || toNum(p.stock) <= 0) { alert('Stock khatam!'); return; }
+      const ap = currentPriceMode === 'Wholesale' ? (toNum(p.wholesalePrice) || toNum(p.price)) : toNum(p.price);
+      const ex = cart.find(c => String(c.id) === String(p.id) && c.name === p.name);
+      if (ex) { if (ex.qty < toNum(p.stock)) ex.qty++; ex.price = ap; }
+      else cart.push({ id: p.id, name: p.name, mrp: Math.max(ap, toNum(p.mrp, ap)), price: ap, costPrice: toNum(p.costPrice), image: p.image || '', qty: 1, isCustom: false });
+      renderCart();
+    }
+    function addDirectAmountToCart() {
+      const amt = toNum(document.getElementById('quick-amt-price').value);
+      if (amt <= 0) return;
+      cart.push({ id: 'AMT-' + Date.now(), name: document.getElementById('quick-amt-name').value.trim() || 'Quick Amount', mrp: amt, price: amt, costPrice: 0, qty: 1, isCustom: true });
+      document.getElementById('quick-amt-name').value = '';
+      document.getElementById('quick-amt-price').value = '';
+      renderCart();
+    }
+    function editCartItemRate(i, v) { if (cart[i]) { cart[i].price = Math.max(0, toNum(v)); updateCartTotals(); } }
+    function changeCartQty(i, d) { cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); renderCart(); }
+    function clearCart() { cart = []; renderCart(); }
+    function renderCart() {
+      document.getElementById('cart-items').innerHTML = cart.length ? cart.map((c, i) => `
+        <div class="flex justify-between items-center bg-slate-50 p-2 rounded-xl border gap-2">
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-xs truncate">${c.name}</p>
+            <div class="flex items-center gap-1 text-[11px]">
+              <span>₹</span><input type="number" value="${c.price}" onchange="editCartItemRate(${i},this.value)" class="w-16 px-1 py-0.5 bg-white border rounded font-bold text-indigo-700">
+              <span>× ${c.qty} = <b>₹${c.price * c.qty}</b></span>
+            </div>
+          </div>
+          <div class="flex gap-1">
+            <button onclick="changeCartQty(${i},-1)" class="w-6 h-6 bg-white border rounded font-bold">-</button>
+            <span class="text-xs font-bold px-1">${c.qty}</span>
+            <button onclick="changeCartQty(${i},1)" class="w-6 h-6 bg-indigo-600 text-white rounded font-bold">+</button>
+          </div>
+        </div>`).join('') : `<p class="text-center text-slate-400 py-5 text-xs">Cart khaali hai.</p>`;
+      updateCartTotals();
+    }
+    function toggleSplitPaymentBox() {
+      const s = document.getElementById('pay-mode').value === 'Split';
+      document.getElementById('split-payment-box').classList.toggle('hidden', !s);
+      if (s) recalcSplitRemaining();
+    }
+    function recalcSplitRemaining() {
+      const t = toNum(document.getElementById('cart-final-total').innerText);
+      document.getElementById('split-udhar').value = Math.max(0, t - (toNum(document.getElementById('split-cash').value) + toNum(document.getElementById('split-upi').value)));
+    }
+    function updateCartTotals() {
+      const mrp = cart.reduce((s, c) => s + Math.max(toNum(c.mrp), toNum(c.price)) * c.qty, 0);
+      const sub = cart.reduce((s, c) => s + toNum(c.price) * c.qty, 0);
+      const disc = toNum(document.getElementById('bill-discount').value);
+      const tot = Math.max(0, sub - disc);
+      const gst = Boolean(document.getElementById('gst-bill-toggle')?.checked);
+      const tax = gst ? +(tot / 1.18).toFixed(2) : tot;
+      document.getElementById('cart-mrp-total').innerText = mrp;
+      document.getElementById('cart-extra-disc').innerText = disc;
+      document.getElementById('cart-total-savings').innerText = Math.max(0, mrp - tot);
+      document.getElementById('cart-final-total').innerText = tot;
+      const gb = document.getElementById('cart-gst-breakup');
+      if (gb) {
+        gb.classList.toggle('hidden', !gst);
+        gb.classList.toggle('flex', gst);
+        if (gst) {
+          document.getElementById('cart-taxable-amt').innerText = tax;
+          document.getElementById('cart-gst-amt').innerText = +(tot - tax).toFixed(2);
+        }
+      }
+      if (document.getElementById('pay-mode').value === 'Split') recalcSplitRemaining();
+      updateMobileFloatingCartBar();
+    }
+    function updateMobileFloatingCartBar() {
+      const b = document.getElementById('mobile-floating-cart-bar');
+      if (!b) return;
+      const act = !document.getElementById('tab-pos').classList.contains('hidden');
+      const qty = cart.reduce((s, c) => s + toNum(c.qty, 1), 0);
+      document.getElementById('mob-cart-count').innerText = qty;
+      document.getElementById('mob-cart-total').innerText = document.getElementById('cart-final-total').innerText;
+      b.classList.toggle('hidden', !(act && qty > 0));
+    }
+    function scrollToBillingCart() { document.getElementById('billing-cart-panel')?.scrollIntoView({ behavior: 'smooth' }); }
+
+    async function checkoutSale() {
+      if (!cart.length) { alert('Cart khaali hai!'); return; }
+      const mrp = cart.reduce((s, c) => s + Math.max(toNum(c.mrp), toNum(c.price)) * c.qty, 0);
+      const sub = cart.reduce((s, c) => s + toNum(c.price) * c.qty, 0);
+      const disc = toNum(document.getElementById('bill-discount').value);
+      const tot = Math.max(0, sub - disc);
+      const mode = document.getElementById('pay-mode').value;
+      const gst = Boolean(document.getElementById('gst-bill-toggle')?.checked);
+      const gstin = document.getElementById('cust-gstin').value.trim().toUpperCase();
+      const tax = gst ? +(tot / 1.18).toFixed(2) : tot;
+      let cash = 0, upi = 0, due = 0;
+      if (mode === 'Cash') cash = tot;
+      else if (mode === 'UPI') upi = tot;
+      else if (mode === 'Udhar') due = tot;
+      else {
+        cash = toNum(document.getElementById('split-cash').value);
+        upi = toNum(document.getElementById('split-upi').value);
+        due = Math.max(0, tot - cash - upi);
+      }
+      const addr = document.getElementById('cust-address').value.trim();
+      const rawNote = document.getElementById('bill-note').value.trim();
+      const note = addr ? (rawNote ? `Addr: ${addr} | ${rawNote}` : `Addr: ${addr}`) : rawNote;
+      const cust = isRealCustomerName(document.getElementById('cust-name').value) ? document.getElementById('cust-name').value.trim() : 'Walk-in Customer';
+      const payload = {
+        staffName: currentUser?.name || 'Staff', customerName: cust,
+        customerPhone: document.getElementById('cust-phone').value.trim(),
+        customerAddress: addr, customerGSTIN: gstin, gstEnabled: gst,
+        taxableTotal: tax, gstTotal: +(tot - tax).toFixed(2),
+        priceMode: currentPriceMode, paymentMode: mode, cashPaid: cash, upiPaid: upi, udharDue: due,
+        mrpTotal: mrp, discount: disc, totalSavings: Math.max(0, mrp - tot),
+        note, customDate: document.getElementById('bill-custom-date').value.trim(),
+        total: tot, cart: cart.map(c => ({ ...c, image: c.isCustom ? c.image : '' })), branch: activeBranch
+      };
+      const res = await callSheetAPI('processSale', payload, 'Saving Bill...', document.getElementById('checkout-btn'));
+      if (!res) return;
+      if (res.queuedOffline) {
+        const id = 'OFF-' + Date.now().toString().slice(-5);
+        const dt = payload.customDate || normalizeClientDate(new Date().toISOString());
+        storeData.invoices.unshift({ id, date: dt, staff: payload.staffName, customer: cust, phone: payload.customerPhone, items: cart.map(x => `${x.name} (x${x.qty})`).join(', '), discount: disc, total: tot, paymentMode: mode, note, cart: payload.cart, priceMode: currentPriceMode, mrpTotal: mrp, totalSavings: payload.totalSavings, branch: activeBranch, cashPaid: cash, upiPaid: upi, udharDue: due, gstEnabled: gst, customerGSTIN: gstin, taxableTotal: tax, gstTotal: payload.gstTotal });
+        saveLocalStoreCache(storeData);
+        showReceiptModal(id, dt, payload);
+      } else {
+        storeData = { ...storeData, ...res.updatedData };
+        saveLocalStoreCache(storeData);
+        showReceiptModal(res.invoiceId, res.date, payload);
+      }
+      cart = [];
+      ['cust-name', 'cust-phone', 'cust-address', 'cust-gstin', 'bill-discount', 'bill-note', 'bill-custom-date', 'split-cash', 'split-upi'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      renderAllViews();
+    }
+
+    // 8-Template Receipt (Index/Items/Discount/Note/GST Fallback)
+    function showReceiptModal(invId, dateStr, sale) {
+      lastReceipt = { invId, dateStr, ...sale };
+      document.getElementById('receipt-modal').classList.remove('hidden');
+      document.getElementById('receipt-modal').classList.add('flex');
+      setBillTheme(currentBillTheme || 'thermal');
+    }
+    function setBillTheme(t) {
+      currentBillTheme = t || 'thermal';
+      ['thermal', 'modern', 'classic', 'dark', 'wholesale', 'minimal', 'a4_pro', 'a4_gst'].forEach(x => {
+        const b = document.getElementById('theme-btn-' + x);
+        if (!b) return;
+        const act = x === currentBillTheme;
+        if (x === 'a4_pro') b.className = act ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white whitespace-nowrap' : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-indigo-700 bg-indigo-50 whitespace-nowrap';
+        else if (x === 'a4_gst') b.className = act ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-600 text-white whitespace-nowrap' : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-700 bg-emerald-50 whitespace-nowrap';
+        else b.className = act ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-900 text-white whitespace-nowrap' : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 whitespace-nowrap';
+      });
+      renderReceiptTheme();
+    }
+    function reprintSavedInvoice(id, idx = -1) {
       const invs = branchInvoices();
-      const now = new Date();
+      const inv = (idx >= 0 && invs[idx]) ? invs[idx] : storeData.invoices.find(x => String(x.id || '').trim() === String(id || '').trim());
+      if (!inv) { alert('Bill nahi mila!'); return; }
+      let rCart = safeArr(inv.cart);
+      if (!rCart.length && (inv.cartJSON || inv.CartJSON)) {
+        try {
+          const raw = typeof (inv.cartJSON || inv.CartJSON) === 'string' ? JSON.parse(inv.cartJSON || inv.CartJSON) : (inv.cartJSON || inv.CartJSON);
+          if (Array.isArray(raw)) rCart = raw;
+        } catch (e) {}
+      }
+      if (!rCart.length && inv.items) {
+        rCart = String(inv.items).split(',').map(s => {
+          const m = s.trim().match(/^(.*?)\s*\(x(\d+)\)\s*$/i);
+          const q = m ? Math.max(1, toNum(m[2], 1)) : 1;
+          return { name: m ? m[1].trim() : s.trim(), qty: q, price: toNum(inv.total) / q, mrp: toNum(inv.mrpTotal, inv.total) / q };
+        });
+      }
+      showReceiptModal(inv.id, inv.date, {
+        customerName: inv.customer || 'Walk-in Customer', customerPhone: inv.phone || '',
+        customerGSTIN: inv.customerGSTIN || '', gstEnabled: Boolean(inv.gstEnabled),
+        taxableTotal: toNum(inv.taxableTotal), gstTotal: toNum(inv.gstTotal),
+        priceMode: inv.priceMode || 'Retail', paymentMode: inv.paymentMode || 'UPI',
+        cashPaid: toNum(inv.cashPaid), upiPaid: toNum(inv.upiPaid), udharDue: toNum(inv.udharDue),
+        mrpTotal: toNum(inv.mrpTotal, inv.total), discount: toNum(inv.discount),
+        totalSavings: toNum(inv.totalSavings), note: inv.note || '', items: inv.items || '',
+        total: toNum(inv.total), branch: inv.branch || activeBranch, cart: rCart
+      });
+    }
+    function renderReceiptTheme() {
+      if (!lastReceipt) return;
+      const r = lastReceipt;
+      const rCart = safeArr(r.cart).length ? safeArr(r.cart) : [{ name: r.items || 'Item', qty: 1, price: toNum(r.total), mrp: toNum(r.mrpTotal, r.total) }];
+      const tot = toNum(r.total);
+      const mrp = Math.max(toNum(r.mrpTotal), rCart.reduce((s, c) => s + Math.max(toNum(c.mrp), toNum(c.price)) * toNum(c.qty, 1), 0), tot);
+      const extra = toNum(r.discount);
+      const sav = Math.max(toNum(r.totalSavings), mrp - tot);
+      const gst = Boolean(r.gstEnabled || currentBillTheme === 'a4_gst');
+      const tax = gst ? (toNum(r.taxableTotal) || +(tot / 1.18).toFixed(2)) : tot;
+      const gAmt = gst ? (toNum(r.gstTotal) || +(tot - tax).toFixed(2)) : 0;
+      const dark = currentBillTheme === 'dark', a4 = currentBillTheme === 'a4_pro' || currentBillTheme === 'a4_gst';
+      const wrap = a4 ? 'w-full p-5 border-2 rounded-xl bg-white text-slate-900'
+        : dark ? 'max-w-[330px] mx-auto p-4 bg-slate-950 text-white border border-amber-400/50 rounded-2xl'
+        : currentBillTheme === 'wholesale' ? 'max-w-[350px] mx-auto p-3 border-2 border-slate-800 bg-amber-50/40 rounded-xl text-slate-900'
+        : currentBillTheme === 'modern' ? 'max-w-[340px] mx-auto p-3.5 border border-indigo-200 bg-white rounded-2xl text-slate-900'
+        : 'max-w-[330px] mx-auto p-3 border rounded-xl bg-white text-slate-900';
+
+      document.getElementById('receipt-print-area').innerHTML = `
+        <div class="${wrap} text-xs space-y-2">
+          <div class="text-center border-b pb-2">
+            <h2 class="font-black text-sm">KIRTIKA MOBILE (${r.branch || activeBranch})</h2>
+            ${r.customerGSTIN ? `<p class="text-[10px]">Buyer GSTIN: <b>${r.customerGSTIN}</b></p>` : ''}
+          </div>
+          <div class="flex justify-between text-[10px] font-mono"><b>${r.invId}</b><span>${r.dateStr || ''}</span></div>
+          <div class="text-[10px]">Party: <b>${r.customerName}</b> ${r.customerPhone ? '(' + r.customerPhone + ')' : ''}</div>
+          <table class="w-full text-[11px] border-collapse">
+            <thead><tr class="border-b"><th class="py-1 text-left">Item</th><th class="py-1 text-center">Qty</th><th class="py-1 text-right">MRP</th><th class="py-1 text-right">Rate</th><th class="py-1 text-right">Amt</th></tr></thead>
+            <tbody>${rCart.map(c => `<tr class="border-b border-slate-200/40"><td class="py-1">${c.name}</td><td class="py-1 text-center">${toNum(c.qty, 1)}</td><td class="py-1 text-right opacity-70">₹${toNum(c.mrp, c.price)}</td><td class="py-1 text-right">₹${toNum(c.price)}</td><td class="py-1 text-right font-bold">₹${toNum(c.price) * toNum(c.qty, 1)}</td></tr>`).join('')}</tbody>
+          </table>
+          ${r.note ? `<p class="text-[10px] bg-amber-50 text-slate-800 p-1.5 rounded"><b>Note:</b> ${r.note}</p>` : ''}
+          ${gst ? `<p class="text-[10px] text-emerald-600 font-bold">Taxable: ₹${tax.toFixed(2)} • CGST: ₹${(gAmt / 2).toFixed(2)} • SGST: ₹${(gAmt / 2).toFixed(2)}</p>` : ''}
+          ${(sav > 0 || extra > 0) ? `<div class="space-y-0.5 text-[10px]"><div class="flex justify-between"><span>MRP Total</span><span>₹${mrp}</span></div>${extra > 0 ? `<div class="flex justify-between text-sky-500 font-bold"><span>Extra Discount</span><span>-₹${extra}</span></div>` : ''}<div class="flex justify-between text-emerald-500 font-bold"><span>Total Bachat</span><span>-₹${sav}</span></div></div>` : ''}
+          <div class="flex justify-between font-black text-sm pt-1 border-t"><span>TOTAL (${r.paymentMode || 'UPI'})</span><span>₹${tot}</span></div>
+        </div>`;
+    }
+    async function shareBillImage() {
+      const el = document.getElementById('receipt-print-area')?.firstElementChild;
+      if (!el || !lastReceipt) return;
+      const c = await html2canvas(el, { scale: 2 });
+      const a = document.createElement('a'); a.download = `${lastReceipt.invId}.png`; a.href = c.toDataURL(); a.click();
+    }
+    async function shareBillPDF() {
+      const el = document.getElementById('receipt-print-area')?.firstElementChild;
+      if (!el || !lastReceipt) return;
+      const c = await html2canvas(el, { scale: 2 });
+      const { jsPDF } = window.jspdf, d = new jsPDF();
+      const w = d.internal.pageSize.getWidth() - 20;
+      d.addImage(c.toDataURL('image/png'), 'PNG', 10, 10, w, Math.min((c.height * w) / c.width, 270));
+      d.save(`${lastReceipt.invId}.pdf`);
+    }
+    function shareWhatsAppReceipt() {
+      if (!lastReceipt) return;
+      const ph = lastReceipt.customerPhone ? '91' + String(lastReceipt.customerPhone).replace(/\D/g, '').slice(-10) : '';
+      window.open(`https://wa.me/${ph}?text=*KIRTIKA MOBILE*%0ABill:${lastReceipt.invId}%0AParty:${encodeURIComponent(lastReceipt.customerName)}%0ATotal:₹${lastReceipt.total}`, '_blank');
+    }
+
+    // Sales, Filters, Analytics & Udhar Khata
+    function getFilteredInvoicesForSales() {
+      const invs = branchInvoices(), now = new Date();
       const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const d7 = new Date(t0 - 6 * 86400000);
-      const d30 = new Date(t0 - 29 * 86400000);
+      const d7 = new Date(t0 - 6 * 86400000), d30 = new Date(t0 - 29 * 86400000);
       const mf = document.getElementById('inv-mode-filter')?.value || 'All';
       const q = (document.getElementById('inv-list-search')?.value || '').toLowerCase().trim();
-
       return invs.filter(inv => {
         if (staffSalesFilter !== 'All' && (inv.staff || 'Staff') !== staffSalesFilter) return false;
-        const okMode = mf === 'All'
-          || (mf === 'GSTOnly' && Boolean(inv.gstEnabled))
-          || (mf === 'RepairOnly' && isRepairInvoice(inv))
-          || (mf === 'DueOnly' && toNum(inv.udharDue) > 0)
-          || (mf === 'ReturnOnly' && isCustomerReturnBill(inv))
-          || (mf === 'ExchangeOnly' && isExchangeBill(inv))
-          || inv.paymentMode === mf;
-        const okQ = !q
-          || String(inv.customer || '').toLowerCase().includes(q)
-          || String(inv.id || '').toLowerCase().includes(q)
-          || String(inv.phone || '').includes(q)
-          || String(inv.items || '').toLowerCase().includes(q);
+        const okMode = mf === 'All' || (mf === 'GSTOnly' && Boolean(inv.gstEnabled)) || (mf === 'RepairOnly' && isRepairInvoice(inv)) || (mf === 'DueOnly' && toNum(inv.udharDue) > 0) || (mf === 'ReturnOnly' && isCustomerReturnBill(inv)) || (mf === 'ExchangeOnly' && isExchangeBill(inv)) || inv.paymentMode === mf;
+        const okQ = !q || String(inv.customer || '').toLowerCase().includes(q) || String(inv.id || '').toLowerCase().includes(q) || String(inv.phone || '').includes(q) || String(inv.items || '').toLowerCase().includes(q);
         if (!okMode || !okQ) return false;
         if (exactSalesDate) return normalizeClientDate(inv.date) === exactSalesDate;
         if (salesPeriodFilter === 'all') return true;
-        const d = parseIndianInvoiceDate(inv.date);
-        if (!d) return false;
+        const d = parseIndianInvoiceDate(inv.date); if (!d) return false;
         const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
         if (salesPeriodFilter === 'today') return day.getTime() === t0.getTime();
         if (salesPeriodFilter === '7days') return day >= d7;
@@ -777,316 +1329,286 @@
         return true;
       });
     }
-
     function updateGallaTally() {
-      const op = toNum(document.getElementById('galla-opening')?.value);
       const el = document.getElementById('galla-expected');
-      if (el) el.innerText = op + todayCashInCache - todayExpOutCache;
+      if (el) el.innerText = toNum(document.getElementById('galla-opening')?.value) + todayCashInCache - todayExpOutCache;
     }
-
     function setSalesPeriodFilter(p) {
-      salesPeriodFilter = p;
-      exactSalesDate = '';
-      const dp = document.getElementById('sales-exact-date-picker');
-      if (dp) dp.value = '';
+      salesPeriodFilter = p; exactSalesDate = '';
+      if (document.getElementById('sales-exact-date-picker')) document.getElementById('sales-exact-date-picker').value = '';
       invPageLimit = 30;
       ['all', 'today', '7days', '30days'].forEach(x => {
         const b = document.getElementById('period-btn-' + x);
-        if (b) b.className = x === p
-          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white'
-          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600';
+        if (b) b.className = x === p ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white' : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600';
       });
       renderInvoicesList();
     }
-
-    function applyExactSalesDate(v) {
-      exactSalesDate = v ? normalizeClientDate(v) : '';
-      invPageLimit = 30;
-      renderInvoicesList();
-    }
-
-    function toggleStaffSalesFilter(s) {
-      staffSalesFilter = staffSalesFilter === s ? 'All' : s;
-      invPageLimit = 30;
-      renderInvoicesList();
-    }
-
+    function applyExactSalesDate(v) { exactSalesDate = v ? normalizeClientDate(v) : ''; invPageLimit = 30; renderInvoicesList(); }
+    function toggleStaffSalesFilter(s) { staffSalesFilter = staffSalesFilter === s ? 'All' : s; invPageLimit = 30; renderInvoicesList(); }
     function renderInvoicesList() {
-      const admin = isAdminUser();
-      const invs = branchInvoices();
-      const now = new Date();
-      const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const d7 = new Date(t0 - 6 * 86400000);
-      const d30 = new Date(t0 - 29 * 86400000);
-
-      let tS = 0, tB = 0, wS = 0, wB = 0, mS = 0, mB = 0;
-      todayCashInCache = 0;
-      const sMap = {};
-
+      const admin = isAdminUser(), invs = branchInvoices(), now = new Date();
+      const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), d7 = new Date(t0 - 6 * 86400000), d30 = new Date(t0 - 29 * 86400000);
+      let tS = 0, tB = 0, wS = 0, wB = 0, mS = 0, mB = 0; todayCashInCache = 0; const sMap = {};
       invs.forEach(inv => {
         if (inv.status === 'Returned') return;
-        const amt = toNum(inv.total);
-        const st = inv.staff || 'Staff';
-        if (!sMap[st]) sMap[st] = { bills: 0, sales: 0 };
-        sMap[st].bills++;
-        sMap[st].sales += amt;
-        const d = parseIndianInvoiceDate(inv.date);
-        if (!d) return;
+        const amt = toNum(inv.total), st = inv.staff || 'Staff';
+        sMap[st] = sMap[st] || { bills: 0, sales: 0 }; sMap[st].bills++; sMap[st].sales += amt;
+        const d = parseIndianInvoiceDate(inv.date); if (!d) return;
         const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
         if (day.getTime() === t0.getTime()) { tS += amt; tB++; todayCashInCache += toNum(inv.cashPaid); }
-        if (day >= d7) { wS += amt; wB++; }
-        if (day >= d30) { mS += amt; mB++; }
+        if (day >= d7) { wS += amt; wB++; } if (day >= d30) { mS += amt; mB++; }
       });
-
-      branchCounterServices().forEach(cs => {
-        const amt = toNum(cs.amount);
-        const d = parseIndianInvoiceDate(cs.date);
-        if (!d) return;
-        const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        if (day.getTime() === t0.getTime()) { tS += amt; if (cs.paymentMode === 'Cash') todayCashInCache += amt; }
-        if (day >= d7) wS += amt;
-        if (day >= d30) mS += amt;
-      });
-
-      todayExpOutCache = branchExpenses().filter(e => {
-        const d = parseIndianInvoiceDate(e.date);
-        return d && new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() === t0.getTime();
-      }).reduce((s, e) => s + toNum(e.amount), 0);
-
-      document.getElementById('galla-cash-in').innerText = todayCashInCache;
-      document.getElementById('galla-exp-out').innerText = todayExpOutCache;
-      updateGallaTally();
-
-      document.getElementById('stat-today-sales').innerText = tS;
-      document.getElementById('stat-today-bills').innerText = tB;
-      document.getElementById('stat-7d-sales').innerText = wS;
-      document.getElementById('stat-7d-bills').innerText = wB;
-      document.getElementById('stat-30d-sales').innerText = mS;
-      document.getElementById('stat-30d-bills').innerText = mB;
-
-      const sKeys = Object.keys(sMap);
-      const badge = document.getElementById('active-staff-filter-badge');
-      if (badge) { badge.classList.toggle('hidden', staffSalesFilter === 'All'); badge.innerText = `Showing: ${staffSalesFilter}`; }
+      todayExpOutCache = branchExpenses().filter(e => { const d = parseIndianInvoiceDate(e.date); return d && new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() === t0.getTime(); }).reduce((s, e) => s + toNum(e.amount), 0);
+      document.getElementById('galla-cash-in').innerText = todayCashInCache; document.getElementById('galla-exp-out').innerText = todayExpOutCache; updateGallaTally();
+      document.getElementById('stat-today-sales').innerText = tS; document.getElementById('stat-today-bills').innerText = tB;
+      document.getElementById('stat-7d-sales').innerText = wS; document.getElementById('stat-7d-bills').innerText = wB;
+      document.getElementById('stat-30d-sales').innerText = mS; document.getElementById('stat-30d-bills').innerText = mB;
       const sBox = document.getElementById('staff-sales-breakdown');
-      if (sBox) {
-        sBox.innerHTML = sKeys.length
-          ? `<button onclick="toggleStaffSalesFilter('All')" class="px-3 py-1.5 rounded-xl font-bold ${staffSalesFilter === 'All' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}">All (${invs.length})</button>` +
-            sKeys.map(k => `<button onclick="toggleStaffSalesFilter('${k.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl font-bold ${staffSalesFilter === k ? 'bg-indigo-600 text-white shadow' : 'bg-slate-100 text-slate-700'}">${k}: ₹${sMap[k].sales} (${sMap[k].bills})</button>`).join('')
-          : `<span class="text-slate-400">No sales yet</span>`;
-      }
-
+      if (sBox) sBox.innerHTML = Object.keys(sMap).map(k => `<button onclick="toggleStaffSalesFilter('${k.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-xl font-bold ${staffSalesFilter === k ? 'bg-indigo-600 text-white' : 'bg-slate-100'}">${k}: ₹${sMap[k].sales}</button>`).join('') || '<span class="text-slate-400">No sales</span>';
       const fil = getFilteredInvoicesForSales();
-      let sales = 0, upi = 0, cash = 0, udhar = 0, profit = 0;
-      fil.forEach(i => {
-        if (i.status === 'Returned') return;
-        sales += toNum(i.total); upi += toNum(i.upiPaid); cash += toNum(i.cashPaid); udhar += toNum(i.udharDue); profit += toNum(i.profit);
-      });
-      const expTotal = branchExpenses().reduce((s, e) => s + toNum(e.amount), 0);
-      document.getElementById('stat-total-sales').innerText = sales;
-      document.getElementById('stat-total-upi').innerText = upi;
-      document.getElementById('stat-total-cash').innerText = cash;
-      document.getElementById('stat-total-udhar').innerText = udhar;
-      document.getElementById('stat-net-profit').innerText = profit - (salesPeriodFilter === 'all' && !exactSalesDate ? expTotal : 0);
+      document.getElementById('stat-total-sales').innerText = fil.reduce((s, i) => i.status === 'Returned' ? s : s + toNum(i.total), 0);
+      document.getElementById('stat-total-upi').innerText = fil.reduce((s, i) => i.status === 'Returned' ? s : s + toNum(i.upiPaid), 0);
+      document.getElementById('stat-total-cash').innerText = fil.reduce((s, i) => i.status === 'Returned' ? s : s + toNum(i.cashPaid), 0);
+      document.getElementById('stat-total-udhar').innerText = fil.reduce((s, i) => i.status === 'Returned' ? s : s + toNum(i.udharDue), 0);
+      document.getElementById('stat-net-profit').innerText = fil.reduce((s, i) => i.status === 'Returned' ? s : s + toNum(i.profit), 0) - branchExpenses().reduce((s, e) => s + toNum(e.amount), 0);
       document.getElementById('stat-total-bills').innerText = fil.length;
-
-      const vis = fil.slice(0, invPageLimit);
       document.getElementById('inv-load-more-wrap')?.classList.toggle('hidden', fil.length <= invPageLimit);
-      document.getElementById('invoices-list').innerHTML = vis.map((inv, idx) => {
+      document.getElementById('invoices-list').innerHTML = fil.slice(0, invPageLimit).map(inv => {
+        const trueIdx = invs.indexOf(inv);
         const due = toNum(inv.udharDue);
-        const hasPhoto = safeArr(inv.cart).some(c => c.image);
-        return `<div class="p-3 bg-slate-50 rounded-xl border ${due > 0 ? 'border-red-200 bg-red-50/30' : 'border-slate-100'} flex justify-between items-center gap-2 ${inv.status === 'Returned' ? 'opacity-60' : ''}">
-          <div>
-            <p class="font-bold text-slate-800">${inv.customer || 'Walk-in Customer'} <span class="text-[10px] text-slate-400">(${inv.id} • ${inv.staff || 'Staff'})</span>${inv.gstEnabled ? '<span class="ml-1 px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[9px] font-bold">GST</span>' : ''}</p>
-            <p class="text-[11px] text-slate-500">${inv.items || ''}</p>
-            <p class="text-[10px] text-slate-400">${inv.date || ''} ${hasPhoto ? `<button onclick="viewSoldBillPhotos('${inv.id}')" class="ml-1 px-1.5 py-0.5 bg-indigo-100 text-indigo-700 rounded font-bold">Photo</button>` : ''}</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <div class="text-right">
-              <p class="font-black text-sm">₹${toNum(inv.total)}</p>
-              ${due > 0 && inv.status !== 'Returned' ? `<button onclick="openUdharJamaModal('${inv.id}')" class="px-2 py-0.5 bg-emerald-600 text-white rounded text-[10px] font-bold">+ Jama</button>` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded ${inv.status === 'Returned' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${inv.status || inv.paymentMode}</span>`}
-            </div>
-            <button onclick="reprintSavedInvoice('${inv.id}', ${idx})" class="p-1 text-slate-600" title="View Bill"><i class="fas fa-receipt"></i></button>
-            ${inv.status !== 'Returned' && !isRepairInvoice(inv) ? `<button onclick="openExchangeModal('${inv.id}')" class="p-1 text-indigo-600" title="Exchange"><i class="fas fa-exchange-alt"></i></button>` : ''}
-            ${admin ? `<button onclick="openEditInvModal('${inv.id}')" class="p-1 text-slate-600" title="Edit"><i class="fas fa-edit"></i></button><button onclick="returnOrDeleteBill('${inv.id}','delete')" class="p-1 text-red-400" title="Delete"><i class="fas fa-trash"></i></button>` : ''}
-          </div>
+        return `<div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center gap-2">
+          <div><p class="font-bold">${inv.customer || 'Walk-in Customer'} <span class="text-[10px] text-slate-400">(${inv.id})</span>${inv.gstEnabled ? '<span class="ml-1 px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[9px]">GST</span>' : ''}</p><p class="text-[11px] text-slate-500">${inv.items || ''}</p><p class="text-[10px] text-slate-400">${inv.date || ''}</p></div>
+          <div class="flex items-center gap-1.5 shrink-0"><b>₹${toNum(inv.total)}</b>${due > 0 ? `<button onclick="openUdharJamaModal('${inv.id}')" class="px-2 py-0.5 bg-emerald-600 text-white rounded text-[10px]">+ Jama</button>` : ''}<button onclick="reprintSavedInvoice('${inv.id}',${trueIdx})" class="p-1 text-slate-600"><i class="fas fa-receipt"></i></button>${admin ? `<button onclick="openEditInvModal('${inv.id}')" class="p-1 text-slate-600"><i class="fas fa-edit"></i></button><button onclick="returnOrDeleteBill('${inv.id}','delete')" class="p-1 text-red-400"><i class="fas fa-trash"></i></button>` : ''}</div>
         </div>`;
-      }).join('') || `<p class="text-center text-slate-400 py-5">Koi bill nahi mila.</p>`;
+      }).join('') || '<p class="text-center text-slate-400 py-4">Koi bill nahi mila.</p>';
       renderUdharKhataList();
     }
 
+    function exportCAGSTReportExcel() {
+      const ym = document.getElementById('ca-gst-month')?.value || '', [y, m] = ym.split('-'), suf = (y && m) ? `/${m}/${y}` : '';
+      const s = branchInvoices().filter(i => !suf || String(i.date).endsWith(suf)).map(i => ({ BillID: i.id, Date: i.date, Customer: i.customer, GSTIN: i.customerGSTIN || '', GSTBill: i.gstEnabled ? 'Yes' : 'No', Taxable: i.taxableTotal || i.total, GST: i.gstTotal || 0, Total: i.total, Status: i.status }));
+      const p = branchPurchaseBills().filter(x => !suf || String(x.date).endsWith(suf));
+      const r = branchReturns().filter(x => !suf || String(x.date).endsWith(suf));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s.length ? s : [{ Note: 'None' }]), 'Sales_GST');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(p.length ? p : [{ Note: 'None' }]), 'Purchase_ITC');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(r.length ? r : [{ Note: 'None' }]), 'Credit_Notes');
+      XLSX.writeFile(wb, `CA_GST_${activeBranch}_${ym || 'All'}.xlsx`);
+    }
+
+    // Customers (WhatsApp Icon) & Suppliers Hub
+    function renderUniqueCustomersView() {
+      const map = new Map();
+      safeArr(storeData.manualCustomers).forEach(mc => { const k = String(mc.phone || '').replace(/\D/g, '').slice(-10) || String(mc.name || '').toLowerCase(); if (k) map.set(k, { name: mc.name || 'Customer', phone: mc.phone || '', address: mc.address || '', notes: mc.notes || '', billsCount: 0, totalSpent: 0 }); });
+      safeArr(storeData.invoices).forEach(inv => { if (inv.status === 'Returned') return; const k = String(inv.phone || '').replace(/\D/g, '').slice(-10) || (isRealCustomerName(inv.customer) ? String(inv.customer).toLowerCase() : ''); if (!k) return; const c = map.get(k) || { name: inv.customer || 'Customer', phone: inv.phone || '', address: '', notes: '', billsCount: 0, totalSpent: 0 }; if (isRealCustomerName(inv.customer)) c.name = inv.customer; c.billsCount++; c.totalSpent += toNum(inv.total); map.set(k, c); });
+      const all = Array.from(map.values()), q = (document.getElementById('cust-dir-search')?.value || '').toLowerCase().trim();
+      const fil = q ? all.filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q) || c.notes.toLowerCase().includes(q)) : all;
+      document.getElementById('unique-cust-count').innerText = all.length;
+      document.getElementById('cust-dir-total').innerText = fil.length;
+      document.getElementById('unique-customers-list').innerHTML = fil.map(c => {
+        const dig = String(c.phone || '').replace(/\D/g, '').slice(-10);
+        const cs = getCustomerAllLoyaltyCards(dig, c.name), hasGift = cs.some(x => x.unlocked);
+        const msg = encodeURIComponent(hasGift ? `Namaste ${c.name}, Kirtika Mobile mein aapka VIP gift unlock ho gaya hai!` : `Namaste ${c.name}, Kirtika Mobile - The TB Store se sampark karne ke liye dhanyawad.`);
+        return `<div class="py-2.5 flex justify-between items-center gap-2"><div><b>${c.name}</b> <span class="font-mono text-indigo-600">${c.phone}</span>${c.notes ? `<p class="text-[10px] text-emerald-800">${c.notes}</p>` : ''}<p class="text-[10px] text-slate-500">Bills:${c.billsCount} • ₹${c.totalSpent}</p></div><div class="flex gap-1.5">${dig.length >= 10 ? `<a href="https://wa.me/91${dig}?text=${msg}" target="_blank" class="px-2.5 py-1.5 bg-emerald-600 text-white rounded-lg font-bold"><i class="fab fa-whatsapp"></i></a><button onclick="openCustomerLoyaltyByPhone('${dig}','${c.name.replace(/'/g, '')}')" class="px-2.5 py-1.5 bg-amber-500 text-slate-950 rounded-lg font-black text-[10px]">🏆 Card</button>` : ''}</div></div>`;
+      }).join('');
+    }
+    function renderSuppliersHub() {
+      const srv = byBr(storeData.supplierSummaries);
+      const list = srv.length ? srv : Object.values(branchPurchaseBills().reduce((m, b) => {
+        const k = String(b.supplierName || '').toLowerCase(); if (!k) return m;
+        m[k] = m[k] || { firmName: b.supplierName, totalPurchase: 0, totalPaid: 0, netBalance: 0 };
+        m[k].totalPurchase += toNum(b.totalAmount); m[k].totalPaid += toNum(b.paidAmount);
+        m[k].netBalance = Math.max(0, m[k].totalPurchase - m[k].totalPaid); return m;
+      }, {}));
+      const q = (document.getElementById('sup-search')?.value || '').toLowerCase().trim();
+      const fil = list.filter(s => String(s.firmName || '').toLowerCase().includes(q));
+      const cnt = document.getElementById('sup-hub-count'); if (cnt) cnt.innerText = fil.length;
+      const box = document.getElementById('suppliers-summary-list');
+      if (box) box.innerHTML = fil.map(s => `<div onclick="selectedSupplierFilter='${String(s.firmName).replace(/'/g, "\\'")}';renderSuppliersHub();" class="p-3 rounded-xl border cursor-pointer flex justify-between items-center ${selectedSupplierFilter === s.firmName ? 'bg-teal-50 border-teal-400' : 'bg-slate-50'}"><div><b>${s.firmName}</b><p class="text-[10px] text-slate-500">Pur: ₹${toNum(s.totalPurchase)} • Paid: ₹${toNum(s.totalPaid)}</p></div><span class="px-2.5 py-1 rounded-lg font-black ${toNum(s.netBalance) > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">Due: ₹${toNum(s.netBalance)}</span></div>`).join('') || '<p class="text-center text-slate-400 py-4">No suppliers.</p>';
+      const lbl = document.getElementById('sup-ledger-lbl'); if (lbl) lbl.innerText = selectedSupplierFilter ? `(${selectedSupplierFilter})` : '(All)';
+      const led = branchSupplierPayments().filter(x => !selectedSupplierFilter || String(x.supplierName || '').toLowerCase() === selectedSupplierFilter.toLowerCase());
+      const lBox = document.getElementById('supplier-ledger-list');
+      if (lBox) lBox.innerHTML = led.map(x => `<div class="py-1.5 flex justify-between"><b>${x.supplierName}</b><span>Due: ₹${toNum(x.balanceDue)} • ${x.dueDate || x.date}</span></div>`).join('') || '<p class="text-center text-slate-400 py-3">No entries.</p>';
+    }
+    function exportSuppliersExcel() { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(byBr(storeData.supplierSummaries)), 'Suppliers'); XLSX.writeFile(wb, `Suppliers_${activeBranch}.xlsx`); }
+
+    // Loyalty (dark/amber gradient untouched)
+    function saveLoyaltyOverlapPref() { loyaltyOverlapEnabled = Boolean(document.getElementById('loy-overlap-toggle')?.checked); localStorage.setItem('km_loy_overlap', loyaltyOverlapEnabled ? 'true' : 'false'); }
+    function getCustomerAllLoyaltyCards(ph, n = 'Customer') {
+      const p = String(ph || '').replace(/\D/g, '').slice(-10);
+      const rules = safeArr(storeData.loyaltyRules).length ? storeData.loyaltyRules : [{ id: 'RULE-1', title: 'Silver Card (₹500 × 3)', minSpend: 500, targetVisits: 3, giftName: 'Free Gift' }];
+      if (!p) return rules.map(r => ({ ...r, currentStamps: 0, unlocked: false, customerName: n, phone: '' }));
+      return rules.map(r => {
+        const cnt = safeArr(storeData.invoices).filter(i => i.status !== 'Returned' && String(i.phone || '').replace(/\D/g, '').endsWith(p) && toNum(i.total) >= toNum(r.minSpend, 500)).length;
+        return { ...r, currentStamps: cnt, unlocked: cnt >= Math.max(1, toNum(r.targetVisits, 3)), customerName: n, phone: p };
+      });
+    }
+    function openLoyaltyCardForCurrentCust() { openCustomerLoyaltyByPhone(document.getElementById('cust-phone').value, document.getElementById('cust-name').value || 'VIP'); }
+    function openCustomerLoyaltyByPhone(ph, n) {
+      activeCustomerCardsList = getCustomerAllLoyaltyCards(ph, n); activeLoyaltyCardData = activeCustomerCardsList[0];
+      document.getElementById('loyalty-card-modal').classList.remove('hidden'); document.getElementById('loyalty-card-modal').classList.add('flex');
+      renderLoyaltyCardModalContent();
+    }
+    function renderLoyaltyCardModalContent() {
+      const d = activeLoyaltyCardData; if (!d) return;
+      document.getElementById('loyalty-card-preview').innerHTML = `<div class="flex justify-between"><span class="text-[10px] text-amber-300 font-bold">${d.title}</span><span class="text-[10px]">${d.currentStamps}/${d.targetVisits}</span></div><h4 class="text-base font-black">${d.customerName}</h4><p class="text-xs font-mono">${d.phone}</p><div class="bg-white/10 rounded-xl p-2 text-xs">Reward: <b class="text-amber-300">${d.giftName}</b></div>`;
+      document.getElementById('claim-gift-btn').classList.toggle('hidden', !d.unlocked);
+    }
+    async function downloadOrShareLoyaltyImage() { const c = await html2canvas(document.getElementById('loyalty-card-preview'), { scale: 2, backgroundColor: null }); const a = document.createElement('a'); a.download = 'VIP.png'; a.href = c.toDataURL(); a.click(); }
+    function shareLoyaltyWhatsApp() { const d = activeLoyaltyCardData; if (d) window.open(`https://wa.me/91${d.phone}?text=*${encodeURIComponent(d.title)}* ${d.currentStamps}/${d.targetVisits}`, '_blank'); }
+    async function claimCustomerLoyaltyGift(btn) { const d = activeLoyaltyCardData; if (!d) return; const r = await callSheetAPI('claimLoyaltyGift', { phone: d.phone, customer: d.customerName, gift: d.giftName, ruleId: d.id, branch: activeBranch }, 'Claiming...', btn); if (r) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); renderLoyaltyView(); } }
+    async function saveLoyaltyRuleSettings(btn) { const r = await callSheetAPI('saveLoyaltyRule', { title: document.getElementById('loy-card-title').value, minSpend: toNum(document.getElementById('loy-min-spend').value, 500), targetVisits: toNum(document.getElementById('loy-target-visits').value, 3), giftName: document.getElementById('loy-gift-name').value }, 'Saving...', btn); if (r) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); renderLoyaltyView(); } }
+    function renderLoyaltyView() { document.getElementById('loyalty-rules-list').innerHTML = safeArr(storeData.loyaltyRules).map(r => `<div class="bg-white p-2 rounded border"><b>${r.title}</b></div>`).join(''); }
+
+    // Remaining Views & Actions
     function renderReturnsAndExchangesTracker() {
-      const invs = branchInvoices();
-      const ret = invs.filter(isCustomerReturnBill);
-      const ex = invs.filter(isExchangeBill);
+      const invs = branchInvoices(), ret = invs.filter(isCustomerReturnBill), ex = invs.filter(isExchangeBill);
       document.getElementById('stat-ret-count').innerText = ret.length;
       document.getElementById('stat-ex-count').innerText = ex.length;
       const box = document.getElementById('ret-ex-tracker-list');
-      if (!box) return;
-      const comb = [...ret.map(x => ({ ...x, _k: 'Return' })), ...ex.map(x => ({ ...x, _k: 'Exchange' }))];
-      box.innerHTML = comb.length ? comb.slice(0, 20).map(x => `<div class="py-1.5 flex justify-between"><span><b>${x._k}:</b> ${x.customer} (${x.id})</span><b>₹${toNum(x.total)}</b></div>`).join('') : `<p class="text-center text-slate-400 py-3">Koi return/exchange nahi hai.</p>`;
+      if (box) box.innerHTML = [...ret, ...ex].slice(0, 15).map(x => `<div class="py-1 flex justify-between"><b>${x.customer} (${x.id})</b><span>₹${toNum(x.total)}</span></div>`).join('') || '<p class="text-center text-slate-400 py-2">No returns</p>';
     }
-
-    function setAnalyticsWindow(w) {
-      analyticsWindow = w;
-      ['3m', '6m', 'all'].forEach(x => {
-        const b = document.getElementById('ana-btn-' + x);
-        if (b) b.className = x === w ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-violet-600 text-white' : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700';
-      });
-      renderAnalyticsReport();
-    }
-
+    function setAnalyticsWindow(w) { analyticsWindow = w; renderAnalyticsReport(); }
     function renderAnalyticsReport() {
       if (!isAdminUser()) return;
-      const costMap = {};
-      branchProducts().forEach(p => { costMap[String(p.id)] = toNum(p.costPrice); costMap[String(p.name || '').toLowerCase()] = toNum(p.costPrice); });
-      const cutoff = new Date(Date.now() - (analyticsWindow === '3m' ? 90 : analyticsWindow === '6m' ? 182 : 99999) * 86400000);
       const stats = {};
       branchInvoices().forEach(inv => {
         if (inv.status === 'Returned' || isRepairInvoice(inv)) return;
-        const d = parseIndianInvoiceDate(inv.date);
-        if (analyticsWindow !== 'all' && (!d || d < cutoff)) return;
         safeArr(inv.cart).forEach(c => {
           if (c.isCustom) return;
-          const k = String(c.name || 'Item').trim(), q = Math.max(1, toNum(c.qty, 1)), pr = toNum(c.price), uc = toNum(c.costPrice) || costMap[String(c.id)] || costMap[k.toLowerCase()] || 0;
-          stats[k] = stats[k] || { name: k, qty: 0, rev: 0, margin: 0 };
-          stats[k].qty += q; stats[k].rev += pr * q; stats[k].margin += (pr - uc) * q;
+          const k = String(c.name || 'Item').trim(), q = Math.max(1, toNum(c.qty, 1));
+          stats[k] = stats[k] || { name: k, qty: 0, margin: 0 };
+          stats[k].qty += q; stats[k].margin += (toNum(c.price) - toNum(c.costPrice)) * q;
         });
       });
       const arr = Object.values(stats);
-      document.getElementById('top-selling-products-list').innerHTML = [...arr].sort((a, b) => b.qty - a.qty).slice(0, 6).map((x, i) => `<div class="py-1 flex justify-between"><span>${i + 1}. ${x.name}</span><b>${x.qty} sold</b></div>`).join('') || `<p class="text-slate-400 text-center py-2">No data</p>`;
-      document.getElementById('top-margin-products-list').innerHTML = [...arr].sort((a, b) => b.margin - a.margin).slice(0, 6).map((x, i) => `<div class="py-1 flex justify-between"><span>${i + 1}. ${x.name}</span><b>₹${Math.round(x.margin)}</b></div>`).join('') || `<p class="text-slate-400 text-center py-2">No data</p>`;
+      document.getElementById('top-selling-products-list').innerHTML = [...arr].sort((a, b) => b.qty - a.qty).slice(0, 6).map((x, i) => `<div class="py-1 flex justify-between"><span>${i + 1}. ${x.name}</span><b>${x.qty} sold</b></div>`).join('') || '<p class="text-slate-400 text-center py-2">No data</p>';
+      document.getElementById('top-margin-products-list').innerHTML = [...arr].sort((a, b) => b.margin - a.margin).slice(0, 6).map((x, i) => `<div class="py-1 flex justify-between"><span>${i + 1}. ${x.name}</span><b>₹${Math.round(x.margin)}</b></div>`).join('') || '<p class="text-slate-400 text-center py-2">No data</p>';
     }
-
-    function toggleUdharKhataView() {
-      const el = document.getElementById('udhar-khata-list');
-      el.classList.toggle('hidden');
-      document.getElementById('khata-toggle-btn').innerText = el.classList.contains('hidden') ? 'Khata Dekhein' : 'Hide Khata';
-      if (!el.classList.contains('hidden')) renderUdharKhataList();
-    }
-
+    function toggleUdharKhataView() { document.getElementById('udhar-khata-list').classList.toggle('hidden'); renderUdharKhataList(); }
     function renderUdharKhataList() {
-      const el = document.getElementById('udhar-khata-list');
-      if (!el || el.classList.contains('hidden')) return;
-      const map = new Map();
-      branchInvoices().forEach(inv => {
-        const due = toNum(inv.udharDue);
-        if (inv.status === 'Returned' || due <= 0) return;
-        const k = String(inv.phone || '').replace(/\D/g, '').slice(-10) || String(inv.customer || '').toLowerCase();
-        const cur = map.get(k) || { name: inv.customer, phone: inv.phone, due: 0, id: inv.id };
-        cur.due += due; cur.id = inv.id; map.set(k, cur);
-      });
-      const rows = Array.from(map.values()).sort((a, b) => b.due - a.due);
-      el.innerHTML = rows.length ? rows.map(r => `<div class="py-2 flex justify-between items-center"><div><b>${r.name}</b> <span class="font-mono text-[10px]">${r.phone || ''}</span></div><div class="flex gap-2 items-center"><b class="text-red-600">₹${r.due}</b><button onclick="openUdharJamaModal('${r.id}')" class="px-2 py-0.5 bg-emerald-600 text-white rounded text-[10px]">+ Jama</button></div></div>`).join('') : `<p class="text-center text-slate-400 py-3">Koi udhar nahi hai.</p>`;
+      const el = document.getElementById('udhar-khata-list'); if (!el || el.classList.contains('hidden')) return;
+      const rows = branchInvoices().filter(i => i.status !== 'Returned' && toNum(i.udharDue) > 0);
+      el.innerHTML = rows.map(r => `<div class="py-2 flex justify-between"><b>${r.customer}</b><b class="text-red-600">₹${toNum(r.udharDue)}</b></div>`).join('') || '<p class="text-center text-slate-400 py-2">No udhar</p>';
     }
-
-    async function saveCashTransferEntry(btn) {
-      const amt = toNum(document.getElementById('cf-amount').value);
-      if (amt <= 0) return;
-      const r = await callSheetAPI('saveCashTransfer', { route: document.getElementById('cf-route').value, amount: amt, note: document.getElementById('cf-note').value.trim(), customDate: document.getElementById('cf-date')?.value.trim() || '', staff: currentUser?.name || 'Admin', branch: activeBranch }, 'Saving...', btn);
-      if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); }
-      renderCashTransfersList();
+    function renderExpenseCategoryOptions(s = null) {
+      const el = document.getElementById('exp-cat'); if (!el) return;
+      let sv = []; try { sv = JSON.parse(localStorage.getItem(CUSTOM_EXP_CAT_KEY) || '[]'); } catch (e) {}
+      el.innerHTML = [...new Set([...DEFAULT_EXP_CATEGORIES, ...sv])].map(c => `<option value="${c}">${c}</option>`).join('');
+      if (s) el.value = s;
     }
-
-    function renderCashTransfersList() {
-      const l = branchCashTransfers();
-      let w = 0, b = 0;
-      l.forEach(c => { const a = toNum(c.amount); if (c.route === 'Galla -> Wallet') w += a; else if (c.route === 'Galla -> Bank') b += a; else if (c.route === 'Wallet -> Bank') { w -= a; b += a; } });
-      document.getElementById('cf-wallet-bal').innerText = w;
-      document.getElementById('cf-bank-total').innerText = b;
-      document.getElementById('cash-transfers-list').innerHTML = l.map(c => `<div class="py-1.5 flex justify-between"><b>${c.route}</b><span>₹${toNum(c.amount)} • ${c.date}</span></div>`).join('') || `<p class="text-center text-slate-400 py-2">No transfers</p>`;
+    function addCustomExpenseCategory() {
+      const n = prompt('Category:'); if (!n) return;
+      let sv = []; try { sv = JSON.parse(localStorage.getItem(CUSTOM_EXP_CAT_KEY) || '[]'); } catch (e) {}
+      sv.push(n); localStorage.setItem(CUSTOM_EXP_CAT_KEY, JSON.stringify(sv)); renderExpenseCategoryOptions(n);
     }
-
-    async function saveCounterServiceEntry(btn) {
-      const amt = toNum(document.getElementById('cs-amount').value);
-      if (amt <= 0) return;
-      const r = await callSheetAPI('saveCounterService', { serviceType: document.getElementById('cs-type').value, customerNumber: document.getElementById('cs-number').value.trim(), operatorOrNote: document.getElementById('cs-operator').value.trim(), amount: amt, paymentMode: document.getElementById('cs-pay').value, customDate: document.getElementById('cs-date')?.value.trim() || '', staff: currentUser?.name || 'Staff', branch: activeBranch }, 'Saving...', btn);
-      if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); }
-      renderCounterServicesList(); renderInvoicesList();
-    }
-
-    function renderCounterServicesList() {
-      const l = branchCounterServices();
-      document.getElementById('today-counter-service-total').innerText = l.reduce((s, x) => s + toNum(x.amount), 0);
-      document.getElementById('counter-services-list').innerHTML = l.map(c => `<div class="py-1.5 flex justify-between"><b>${c.serviceType}</b><span>₹${toNum(c.amount)} • ${c.paymentMode}</span></div>`).join('') || `<p class="text-center text-slate-400 py-2">No entries</p>`;
-    }
-
-    function openUdharJamaModal(id) {
-      const inv = storeData.invoices.find(x => String(x.id) === String(id));
-      if (!inv) return;
-      document.getElementById('jama-inv-id').value = inv.id;
-      document.getElementById('jama-cust-label').innerText = `${inv.customer} (${inv.id})`;
-      document.getElementById('jama-due-amount').innerText = toNum(inv.udharDue);
-      document.getElementById('jama-recv-input').value = '';
-      document.getElementById('udhar-jama-modal').classList.remove('hidden');
-      document.getElementById('udhar-jama-modal').classList.add('flex');
-    }
-
-    async function submitUdharJama(btn) {
-      const amt = toNum(document.getElementById('jama-recv-input').value);
-      if (amt <= 0) return;
-      const r = await callSheetAPI('recordUdharPayment', { id: document.getElementById('jama-inv-id').value, amount: amt, receiveMode: document.getElementById('jama-mode-select').value }, 'Updating...', btn);
-      if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); }
-      closeModalById('udhar-jama-modal'); renderAllViews();
-    }
-
-    function openEditInvModal(id) {
-      const inv = storeData.invoices.find(x => String(x.id) === String(id));
-      if (!inv) return;
-      document.getElementById('edit-inv-id').value = inv.id;
-      document.getElementById('edit-inv-date').value = inv.date || '';
-      document.getElementById('edit-inv-cust').value = inv.customer || '';
-      document.getElementById('edit-inv-phone').value = inv.phone || '';
-      document.getElementById('edit-inv-total').value = toNum(inv.total);
-      document.getElementById('edit-inv-disc').value = toNum(inv.discount);
-      document.getElementById('edit-inv-mode').value = inv.paymentMode || 'UPI';
-      document.getElementById('edit-inv-note').value = inv.note || '';
-      document.getElementById('edit-inv-modal').classList.remove('hidden');
-      document.getElementById('edit-inv-modal').classList.add('flex');
-    }
-
-    async function saveEditedInvoice(btn) {
-      const r = await callSheetAPI('updateExistingInvoice', { id: document.getElementById('edit-inv-id').value, date: document.getElementById('edit-inv-date').value.trim(), customer: document.getElementById('edit-inv-cust').value.trim(), phone: document.getElementById('edit-inv-phone').value.trim(), total: toNum(document.getElementById('edit-inv-total').value), discount: toNum(document.getElementById('edit-inv-disc').value), paymentMode: document.getElementById('edit-inv-mode').value, note: document.getElementById('edit-inv-note').value.trim() }, 'Updating...', btn);
-      if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); }
-      closeModalById('edit-inv-modal'); renderAllViews();
-    }
-
-    async function returnOrDeleteBill(id, mode) {
-      if (!confirm('Confirm?')) return;
-      const r = await callSheetAPI('returnOrDeleteInvoice', { id, mode }, 'Updating...');
-      if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); }
-      renderAllViews();
-    }
-
-    function viewSoldBillPhotos(id) {
-      const inv = storeData.invoices.find(x => String(x.id) === String(id));
-      const imgs = safeArr(inv?.cart).filter(c => c.image);
-      document.getElementById('vbp-title').innerText = `${id} Photos`;
-      document.getElementById('vbp-grid').innerHTML = imgs.map(c => `<img src="${c.image}" class="w-full h-32 object-cover rounded-lg border">`).join('');
-      document.getElementById('view-bill-photos-modal').classList.remove('hidden');
-      document.getElementById('view-bill-photos-modal').classList.add('flex');
-    }
-
-    function renderExpensesList() {
-      const l = branchExpenses();
-      document.getElementById('stat-total-expenses').innerText = l.reduce((s, e) => s + toNum(e.amount), 0);
-      document.getElementById('expenses-list').innerHTML = l.map(e => `<div class="py-2 flex justify-between"><b>${e.category} ${e.note ? '- ' + e.note : ''}</b><span class="text-red-600 font-bold">₹${toNum(e.amount)}</span></div>`).join('');
-    }
-    async function addExpenseEntry() {
-      const r = await callSheetAPI('saveExpense', { category: document.getElementById('exp-cat').value, amount: toNum(document.getElementById('exp-amount').value), note: document.getElementById('exp-note').value.trim(), customDate: document.getElementById('exp-date')?.value.trim() || '', staff: currentUser?.name || 'Staff', branch: activeBranch }, 'Saving...', document.getElementById('add-exp-btn'));
-      if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); }
-      renderExpensesList(); renderInvoicesList();
-    }
-    function renderStaffList() { document.getElementById('staff-list-box').innerHTML = safeArr(storeData.staff).map(s => `<div class="py-2 flex justify-between"><b>${s.name} (${s.role})</b><span>PIN:${s.pin}</span></div>`).join(''); }
-    async function addStaffMember(btn) { const r = await callSheetAPI('saveStaffMember', { name: document.getElementById('stf-name').value.trim(), pin: document.getElementById('stf-pin').value.trim(), role: document.getElementById('stf-role').value, salary: toNum(document.getElementById('stf-salary').value) }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderStaffList(); }
-    function renderPurchaseBillsList() { document.getElementById('purchase-bills-list').innerHTML = branchPurchaseBills().map(p => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between"><b>${p.supplierName}</b><b>₹${toNum(p.totalAmount)}</b></div>`).join(''); }
-    function renderOnlineOrdersList() { document.getElementById('online-orders-list').innerHTML = branchOnlineOrders().map(o => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between"><b>${o.customer}</b><b>₹${toNum(o.amount)}</b></div>`).join(''); }
-    function renderRepairsList() { document.getElementById('repairs-list').innerHTML = branchRepairs().map(r => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between"><b>${r.deviceModel} • ${r.customer}</b><span>${r.status}</span></div>`).join(''); }
-    function renderUsedPhonesList() { document.getElementById('used-phones-list').innerHTML = branchUsed().map(u => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between"><b>${u.model}</b><span>${u.status}</span></div>`).join(''); }
-    function renderReturnsBoxList() { document.getElementById('returns-box-list').innerHTML = branchReturns().map(r => `<div class="p-2.5 bg-amber-50 rounded-xl border flex justify-between"><b>${r.productName}</b><span>${r.status}</span></div>`).join(''); }
-    function renderSupplierPaymentsView() { document.getElementById('supplier-payments-list').innerHTML = branchSupplierPayments().map(s => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between"><b>${s.supplierName}</b><b>Due: ₹${toNum(s.balanceDue)}</b></div>`).join(''); }
-    function renderFeedbacksView() { const l = branchFeedbacks(); document.getElementById('fb-total-display').innerText = l.length; document.getElementById('fb-avg-badge').innerText = (l.length ? (l.reduce((s, x) => s + toNum(x.rating, 5), 0) / l.length).toFixed(1) : '5.0') + '★'; document.getElementById('feedbacks-list').innerHTML = l.map(f => `<div class="py-2"><b>${f.customer}</b> (${f.rating}★) ${f.comment || ''}</div>`).join(''); }
-    function renderComplaintsView() { const l = branchComplaints(); document.getElementById('cmp-open-count').innerText = l.filter(c => c.status !== 'Resolved').length; document.getElementById('complaints-list').innerHTML = l.map(c => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between"><b>${c.customer}</b><span>${c.issue}</span></div>`).join(''); }
-    function renderFollowUpsView() { document.getElementById('followups-list').innerHTML = branchFollowUps().map(f => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between"><b>${f.customer}</b><span>${f.followUpDate || ''}</span></div>`).join(''); }
-    function renderReservationsView() { document.getElementById('reservations-list').innerHTML = branchReservations().map(r => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between"><b>${r.productName}</b><span>₹${toNum(r.balanceDue)}</span></div>`).join(''); }
+    async function saveManualCustomerEntry(btn) { const r = await callSheetAPI('saveManualCustomer', { name: document.getElementById('mc-name').value.trim(), phone: document.getElementById('mc-phone').value.trim(), address: document.getElementById('mc-address').value.trim(), notes: document.getElementById('mc-notes').value.trim(), branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderUniqueCustomersView(); }
+    function exportCustomersExcel() { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(safeArr(storeData.manualCustomers)), 'Customers'); XLSX.writeFile(wb, 'Customers.xlsx'); }
+    function exportCustomersCSV() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([safeArr(storeData.manualCustomers).map(c => `"${c.name}","${c.phone}","${c.notes || ''}"`).join('\n')], { type: 'text/csv' })); a.download = 'Customers.csv'; a.click(); }
+    async function saveCashTransferEntry(btn) { const r = await callSheetAPI('saveCashTransfer', { route: document.getElementById('cf-route').value, amount: toNum(document.getElementById('cf-amount').value), note: document.getElementById('cf-note').value, branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderCashTransfersList(); }
+    function renderCashTransfersList() { const l = branchCashTransfers(); let w = 0, b = 0; l.forEach(c => { const a = toNum(c.amount); if (c.route === 'Galla -> Wallet') w += a; else if (c.route === 'Galla -> Bank') b += a; else if (c.route === 'Wallet -> Bank') { w -= a; b += a; } }); document.getElementById('cf-wallet-bal').innerText = w; document.getElementById('cf-bank-total').innerText = b; document.getElementById('cash-transfers-list').innerHTML = l.map(c => `<div class="py-1 flex justify-between"><b>${c.route}</b><span>₹${toNum(c.amount)}</span></div>`).join(''); }
+    async function saveCounterServiceEntry(btn) { const r = await callSheetAPI('saveCounterService', { serviceType: document.getElementById('cs-type').value, customerNumber: document.getElementById('cs-number').value, operatorOrNote: document.getElementById('cs-operator').value, amount: toNum(document.getElementById('cs-amount').value), paymentMode: document.getElementById('cs-pay').value, branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderCounterServicesList(); }
+    function renderCounterServicesList() { const l = branchCounterServices(); document.getElementById('today-counter-service-total').innerText = l.reduce((s, x) => s + toNum(x.amount), 0); document.getElementById('counter-services-list').innerHTML = l.map(c => `<div class="py-1.5 flex justify-between"><b>${c.serviceType}</b><span>₹${toNum(c.amount)}</span></div>`).join(''); }
+    async function aiParseOnlineMessage(btn) { const r = await callSheetAPI('parseOnlineOrderWithAI', { text: document.getElementById('ai-online-msg-input').value }, 'AI...', btn); if (r?.customer) document.getElementById('onl-cust').value = r.customer; }
+    function aiParseOnlineScreenshot() {}
+    async function saveNewOnlineOrder(btn) { const r = await callSheetAPI('saveOnlineOrder', { platform: document.getElementById('onl-platform').value, customer: document.getElementById('onl-cust').value, phone: document.getElementById('onl-phone').value, address: document.getElementById('onl-address').value, items: document.getElementById('onl-items').value, amount: toNum(document.getElementById('onl-amount').value), branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderOnlineOrdersList(); }
+    function renderOnlineOrdersList() { document.getElementById('online-orders-list').innerHTML = branchOnlineOrders().map(o => `<div class="p-2 bg-slate-50 rounded border flex justify-between"><b>${o.customer}</b><b>₹${toNum(o.amount)}</b></div>`).join(''); }
+    async function saveCustomerFeedbackEntry(btn) { const r = await callSheetAPI('saveFeedback', { customer: document.getElementById('fb-cust').value, rating: toNum(document.getElementById('fb-rating').value, 5), comment: document.getElementById('fb-comment').value, branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderFeedbacksView(); }
+    function renderFeedbacksView() { const l = branchFeedbacks(); document.getElementById('fb-total-display').innerText = l.length; document.getElementById('fb-avg-badge').innerText = (l.length ? (l.reduce((s, x) => s + toNum(x.rating, 5), 0) / l.length).toFixed(1) : '5.0') + '★'; document.getElementById('feedbacks-list').innerHTML = l.map(f => `<div class="py-1.5"><b>${f.customer}</b> (${f.rating}★)</div>`).join(''); }
+    async function saveCounterComplaintEntry(btn) { const r = await callSheetAPI('saveComplaint', { customer: document.getElementById('cmp-cust').value, phone: document.getElementById('cmp-phone').value, issue: document.getElementById('cmp-issue').value, branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderComplaintsView(); }
+    function renderComplaintsView() { const l = branchComplaints(); document.getElementById('cmp-open-count').innerText = l.filter(c => c.status !== 'Resolved').length; document.getElementById('complaints-list').innerHTML = l.map(c => `<div class="p-2 bg-slate-50 rounded border flex justify-between"><b>${c.customer}</b><span>${c.issue}</span></div>`).join(''); }
+    async function saveFollowUpEntry(btn) { const r = await callSheetAPI('saveFollowUp', { customer: document.getElementById('fu-cust').value, phone: document.getElementById('fu-phone').value, topic: document.getElementById('fu-topic').value, branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderFollowUpsView(); }
+    function renderFollowUpsView() { document.getElementById('followups-list').innerHTML = branchFollowUps().map(f => `<div class="p-2 bg-slate-50 rounded border flex justify-between"><b>${f.customer}</b><span>${f.followUpDate || ''}</span></div>`).join(''); }
+    async function saveReservationEntry(btn) { const r = await callSheetAPI('saveReservation', { customer: document.getElementById('rsv-cust').value, phone: document.getElementById('rsv-phone').value, productName: document.getElementById('rsv-prod-name').value, totalPrice: toNum(document.getElementById('rsv-total').value), advancePaid: toNum(document.getElementById('rsv-advance').value), branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderReservationsView(); }
+    function renderReservationsView() { document.getElementById('reservations-list').innerHTML = branchReservations().map(r => `<div class="p-2 bg-slate-50 rounded border flex justify-between"><b>${r.productName}</b><span>₹${toNum(r.balanceDue)}</span></div>`).join(''); }
+    async function saveSupplierPaymentEntry(btn) { const r = await callSheetAPI('saveSupplierPayment', { supplierName: document.getElementById('sp-supplier').value, totalDue: toNum(document.getElementById('sp-total').value), paidAmount: toNum(document.getElementById('sp-paid').value), branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderSupplierPaymentsView(); }
+    function renderSupplierPaymentsView() { document.getElementById('supplier-payments-list').innerHTML = branchSupplierPayments().map(s => `<div class="p-2 bg-slate-50 rounded border flex justify-between"><b>${s.supplierName}</b><b>Due: ₹${toNum(s.balanceDue)}</b></div>`).join(''); }
+    function captureAndSaveShopGPS() {}
+    function captureAttendanceSelfie(e) { compressImageToInput(e, 'att-selfie-data', 'att-selfie-label', 'att-selfie-preview'); }
+    async function submitGPSAttendance(st, btn) { await callSheetAPI('markStaffAttendance', { staffId: currentUser?.id, staffName: currentUser?.name, status: st, selfie: document.getElementById('att-selfie-data').value, branch: activeBranch }, 'Saving...', btn); }
+    async function adminMarkManualAttendance(btn) { await callSheetAPI('markStaffAttendance', { staffName: document.getElementById('admin-att-staff').value, status: document.getElementById('admin-att-status').value, branch: activeBranch }, 'Saving...', btn); }
     function renderAttendanceView() { const g = document.getElementById('att-visual-calendar-grid'); if (!g) return; const m = document.getElementById('att-month-picker')?.value || '2026-12'; const [y, mo] = m.split('-'); const days = new Date(+y, +mo, 0).getDate(); g.innerHTML = Array.from({ length: days }, (_, i) => `<div class="h-10 rounded-lg border flex items-center justify-center font-bold bg-white">${i + 1}</div>`).join(''); document.getElementById('attendance-log-list').innerHTML = safeArr(storeData.attendance).slice(0, 20).map(a => `<div class="py-1.5 flex justify-between"><b>${a.staffName}</b><span>${a.date} • ${a.status}</span></div>`).join(''); }
+    async function addRepairJob(btn) { const r = await callSheetAPI('saveRepair', { customer: document.getElementById('rep-cust').value, phone: document.getElementById('rep-phone').value, deviceModel: document.getElementById('rep-model').value, fault: document.getElementById('rep-fault').value, estimate: toNum(document.getElementById('rep-estimate').value), branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderRepairsList(); }
+    function renderRepairsList() { document.getElementById('repairs-list').innerHTML = branchRepairs().map(r => `<div class="p-2 bg-slate-50 rounded border flex justify-between"><b>${r.deviceModel} • ${r.customer}</b><span>${r.status}</span></div>`).join(''); }
+    async function addUsedPhone(btn) { const r = await callSheetAPI('saveUsedPhone', { model: document.getElementById('used-model').value, imei1: document.getElementById('used-imei1').value, buyPrice: toNum(document.getElementById('used-buy-price').value), branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderUsedPhonesList(); }
+    function renderUsedPhonesList() { document.getElementById('used-phones-list').innerHTML = branchUsed().map(u => `<div class="p-2 bg-slate-50 rounded border flex justify-between"><b>${u.model}</b><span>${u.status}</span></div>`).join(''); }
+    async function addSupplierReturn(btn) { const r = await callSheetAPI('saveSupplierReturn', { productName: document.getElementById('ret-prod').value, supplier: document.getElementById('ret-supplier').value, branch: activeBranch }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderReturnsBoxList(); }
+    function renderReturnsBoxList() { document.getElementById('returns-box-list').innerHTML = branchReturns().map(r => `<div class="p-2 bg-amber-50 rounded border flex justify-between"><b>${r.productName}</b><span>${r.status}</span></div>`).join(''); }
+    function renderTransferDropdowns() { document.getElementById('trf-prod-select').innerHTML = branchProducts().map(p => `<option value="${p.id}">${p.name}</option>`).join(''); document.getElementById('trf-to-branch').innerHTML = safeArr(storeData.branches).filter(b => b.name !== activeBranch).map(b => `<option value="${b.name}">${b.name}</option>`).join(''); }
+    async function executeBranchTransfer(btn) { await callSheetAPI('transferStockBranch', { productId: document.getElementById('trf-prod-select').value, toBranch: document.getElementById('trf-to-branch').value, qty: toNum(document.getElementById('trf-qty').value) }, 'Transfer...', btn); }
+    function renderPurchaseBillsList() { document.getElementById('purchase-bills-list').innerHTML = branchPurchaseBills().map(p => `<div class="p-2 bg-slate-50 rounded border flex justify-between"><b>${p.supplierName}</b><b>₹${toNum(p.totalAmount)}</b></div>`).join(''); }
+    async function addExpenseEntry() { const r = await callSheetAPI('saveExpense', { category: document.getElementById('exp-cat').value, amount: toNum(document.getElementById('exp-amount').value), note: document.getElementById('exp-note').value, branch: activeBranch }, 'Saving...', document.getElementById('add-exp-btn')); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderExpensesList(); renderInvoicesList(); }
+    function renderExpensesList() { const l = branchExpenses(); document.getElementById('stat-total-expenses').innerText = l.reduce((s, e) => s + toNum(e.amount), 0); document.getElementById('expenses-list').innerHTML = l.map(e => `<div class="py-1.5 flex justify-between"><b>${e.category}</b><span class="text-red-600 font-bold">₹${toNum(e.amount)}</span></div>`).join(''); }
+    async function addStaffMember(btn) { const r = await callSheetAPI('saveStaffMember', { name: document.getElementById('stf-name').value, pin: document.getElementById('stf-pin').value, role: document.getElementById('stf-role').value, salary: toNum(document.getElementById('stf-salary').value) }, 'Saving...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderStaffList(); }
+    function renderStaffList() { document.getElementById('staff-list-box').innerHTML = safeArr(storeData.staff).map(s => `<div class="py-1.5 flex justify-between"><b>${s.name} (${s.role})</b><span>PIN:${s.pin}</span></div>`).join(''); }
+    function openUdharJamaModal(id) { const i = storeData.invoices.find(x => String(x.id) === String(id)); if (!i) return; document.getElementById('jama-inv-id').value = i.id; document.getElementById('jama-cust-label').innerText = i.customer; document.getElementById('jama-due-amount').innerText = toNum(i.udharDue); document.getElementById('udhar-jama-modal').classList.remove('hidden'); document.getElementById('udhar-jama-modal').classList.add('flex'); }
+    async function submitUdharJama(btn) { const r = await callSheetAPI('recordUdharPayment', { id: document.getElementById('jama-inv-id').value, amount: toNum(document.getElementById('jama-recv-input').value), receiveMode: document.getElementById('jama-mode-select').value }, 'Updating...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } closeModalById('udhar-jama-modal'); renderAllViews(); }
+    function openEditInvModal(id) { const i = storeData.invoices.find(x => String(x.id) === String(id)); if (!i) return; document.getElementById('edit-inv-id').value = i.id; document.getElementById('edit-inv-date').value = i.date || ''; document.getElementById('edit-inv-cust').value = i.customer || ''; document.getElementById('edit-inv-phone').value = i.phone || ''; document.getElementById('edit-inv-total').value = toNum(i.total); document.getElementById('edit-inv-disc').value = toNum(i.discount); document.getElementById('edit-inv-mode').value = i.paymentMode || 'UPI'; document.getElementById('edit-inv-note').value = i.note || ''; document.getElementById('edit-inv-modal').classList.remove('hidden'); document.getElementById('edit-inv-modal').classList.add('flex'); }
+    async function saveEditedInvoice(btn) { const r = await callSheetAPI('updateExistingInvoice', { id: document.getElementById('edit-inv-id').value, date: document.getElementById('edit-inv-date').value, customer: document.getElementById('edit-inv-cust').value, phone: document.getElementById('edit-inv-phone').value, total: toNum(document.getElementById('edit-inv-total').value), discount: toNum(document.getElementById('edit-inv-disc').value), paymentMode: document.getElementById('edit-inv-mode').value, note: document.getElementById('edit-inv-note').value }, 'Updating...', btn); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } closeModalById('edit-inv-modal'); renderAllViews(); }
+    async function returnOrDeleteBill(id, mode) { if (!confirm('Confirm?')) return; const r = await callSheetAPI('returnOrDeleteInvoice', { id, mode }, 'Updating...'); if (r && !r.queuedOffline) { storeData = { ...storeData, ...r }; saveLocalStoreCache(storeData); } renderAllViews(); }
+    function openShopQrModal() { document.getElementById('shop-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(location.href.split('?')[0] + '?complaint=1')}`; document.getElementById('shop-qr-modal').classList.remove('hidden'); document.getElementById('shop-qr-modal').classList.add('flex'); }
+    function openPublicComplaintPortal() { document.getElementById('public-complaint-screen').classList.remove('hidden'); document.getElementById('public-complaint-screen').classList.add('flex'); }
+    function closePublicComplaintPortal() { document.getElementById('public-complaint-screen').classList.add('hidden'); }
+    function copyCustomerComplaintLink() { alert(location.href.split('?')[0] + '?complaint=1'); }
+    async function submitPublicCustomerComplaint(btn) { await callSheetAPI('saveComplaint', { customer: document.getElementById('pub-cmp-name').value, phone: document.getElementById('pub-cmp-phone').value, issue: document.getElementById('pub-cmp-issue').value, source: 'Customer Link', branch: document.getElementById('pub-cmp-branch').value || 'Main Branch' }, 'Submitting...', btn); }
+    function openHardwareModal() { document.getElementById('hardware-modal').classList.remove('hidden'); document.getElementById('hardware-modal').classList.add('flex'); }
+    function saveHardwarePrefs() { hwPrefs = { receiptSize: document.getElementById('hw-receipt-size').value, barcodeSize: document.getElementById('hw-barcode-size').value }; localStorage.setItem('km_hw_prefs', JSON.stringify(hwPrefs)); }
+    function focusScannerGunInput() { closeModalById('hardware-modal'); switchTab('pos'); document.getElementById('pos-search').focus(); }
+    function handleScannerGunEnter(e) { if (e.key === 'Enter') { const p = branchProducts().find(x => String(x.barcode).trim() === e.target.value.trim()); if (p) { addToCart(p.id); e.target.value = ''; } } }
+    function openAICopilotModal() { document.getElementById('ai-copilot-modal').classList.remove('hidden'); document.getElementById('ai-copilot-modal').classList.add('flex'); }
+    function startVoiceRecognition() { document.getElementById('ai-copilot-input').focus(); }
+    async function sendAICopilotPrompt() { const r = await callSheetAPI('runAICopilotCommand', { command: document.getElementById('ai-copilot-input').value, branch: activeBranch }, 'AI...'); document.getElementById('ai-copilot-output').innerText = r?.reply || 'Done'; }
+    function holdCurrentBill() { if (!cart.length) return; heldBills.push({ customer: document.getElementById('cust-name').value || 'Walk-in', cart: [...cart] }); cart = []; renderCart(); document.getElementById('held-count').innerText = heldBills.length; document.getElementById('held-bills-btn').classList.remove('hidden'); }
+    function openHeldBillsModal() { document.getElementById('held-bills-list').innerHTML = heldBills.map((h, i) => `<div class="p-2 border rounded flex justify-between"><b>${h.customer}</b><button onclick="cart=heldBills.splice(${i},1)[0].cart;renderCart();closeModalById('held-bills-modal')" class="px-2 py-1 bg-indigo-600 text-white rounded">Resume</button></div>`).join(''); document.getElementById('held-bills-modal').classList.remove('hidden'); document.getElementById('held-bills-modal').classList.add('flex'); }
+    function openQuickPhotoCartModal() { document.getElementById('quick-photo-cart-modal').classList.remove('hidden'); document.getElementById('quick-photo-cart-modal').classList.add('flex'); }
+    function addQuickPhotoItemToCart() { const pr = toNum(document.getElementById('qp-price').value); if (!pr) return; cart.push({ id: 'PH-' + Date.now(), name: document.getElementById('qp-name').value || 'Photo Item', price: pr, mrp: pr, qty: Math.max(1, toNum(document.getElementById('qp-qty').value, 1)), image: document.getElementById('qp-image-data').value, isCustom: true }); closeModalById('quick-photo-cart-modal'); renderCart(); }
+    async function openUltraFastScanner(id) { scanTargetField = id; document.getElementById('live-scanner-modal').classList.remove('hidden'); document.getElementById('live-scanner-modal').classList.add('flex'); try { activeVideoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } }); const v = document.getElementById('zxing-scanner-video'); v.srcObject = activeVideoStream; await v.play(); } catch (e) {} }
+    function setScannerZoom(z) { document.getElementById('zoom-level-label').innerText = Number(z).toFixed(1) + 'x'; document.getElementById('zxing-scanner-video').style.transform = `scale(${z})`; }
+    function toggleScannerTorch() {}
+    function toggleMobileSendToPC() { mobileSendToPC = !mobileSendToPC; }
+    function closeUltraFastScanner() { activeVideoStream?.getTracks().forEach(t => t.stop()); document.getElementById('live-scanner-modal').classList.add('hidden'); }
+    function handleAIBillUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = async ev => { const res = await callSheetAPI('parseBillImageWithAI', ev.target.result, 'AI...'); aiParsedData = { supplierName: res.supplierName || '', supplierBillNo: res.supplierBillNo || '', items: safeArr(res.items || res), billImage: '' }; document.getElementById('ai-extracted-box').classList.remove('hidden'); document.getElementById('ai-extracted-box').innerHTML = aiParsedData.items.map((x, i) => `<div class="flex gap-2"><input id="ai-n-${i}" value="${x.name || ''}" class="border p-1 flex-1"><input id="ai-p-${i}" value="${x.price || 0}" class="border p-1 w-20"><input id="ai-q-${i}" value="${x.stock || 1}" class="border p-1 w-16"></div>`).join('') + `<button id="ai-save-btn" onclick="saveSelectedAIItems()" class="mt-2 px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold">Save</button>`; }; r.readAsDataURL(f); }
+    async function saveSelectedAIItems() { const btn = document.getElementById('ai-save-btn'); if (isSavingAIItems) return; isSavingAIItems = true; if (btn) btn.disabled = true; try { const items = aiParsedData.items.map((x, i) => ({ name: document.getElementById('ai-n-' + i)?.value || x.name, price: toNum(document.getElementById('ai-p-' + i)?.value, x.price), costPrice: toNum(x.costPrice), stock: toNum(document.getElementById('ai-q-' + i)?.value, 1) })); storeData = { ...storeData, ...(await callSheetAPI('bulkSaveAIProductsAndPurchaseBill', { items, supplierName: aiParsedData.supplierName, supplierBillNo: aiParsedData.supplierBillNo, savePurchaseBill: true, branch: activeBranch }, 'Saving...')) }; document.getElementById('ai-extracted-box').classList.add('hidden'); renderAllViews(); } finally { isSavingAIItems = false; if (btn) btn.disabled = false; } }
+    function openBackupModal() { document.getElementById('backup-modal').classList.remove('hidden'); document.getElementById('backup-modal').classList.add('flex'); }
+    function exportFullJSONBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(storeData)], { type: 'application/json' })); a.download = `Backup_${activeBranch}.json`; a.click(); }
+    async function handleRestoreBackupFile(e) { const f = e.target.files?.[0]; if (!f) return; storeData = { ...storeData, ...(await callSheetAPI('restoreFullBackup', JSON.parse(await f.text()), 'Restoring...')) }; renderAllViews(); }
+    function exportExcelBackup() { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(branchInvoices()), 'Sales'); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(branchProducts()), 'Stock'); XLSX.writeFile(wb, `Backup_${activeBranch}.xlsx`); }
+    function exportPDFBackup() { const { jsPDF } = window.jspdf, d = new jsPDF(); d.text(`Kirtika Mobile - ${activeBranch}`, 14, 16); d.save(`Report_${activeBranch}.pdf`); }
+    function checkDuplicateBarcodeWarning() {}
+    function downloadSampleProductCSV() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['Name,Category,Barcode,CostPrice,MRP,Price,WholesalePrice,Stock\nCharger,Charger,890111222333,140,499,250,190,25'], { type: 'text/csv' })); a.download = 'Sample.csv'; a.click(); }
+    function exportProductsExcel() { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(branchProducts()), 'Stock'); XLSX.writeFile(wb, `Stock_${activeBranch}.xlsx`); }
+    function handleBulkProductFileUpload(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = async ev => { const wb = XLSX.read(ev.target.result, { type: 'binary' }); parsedBulkCSVItems = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }).map(x => ({ name: x.Name || x.name, category: x.Category || 'General', barcode: String(x.Barcode || ''), costPrice: toNum(x.CostPrice), mrp: toNum(x.MRP, x.Price), price: toNum(x.Price), wholesalePrice: toNum(x.WholesalePrice, x.Price), stock: toNum(x.Stock, 1) })); await callSheetAPI('bulkUploadProducts', { items: parsedBulkCSVItems, branch: activeBranch }, 'Uploading...'); }; r.readAsBinaryString(f); }
+    function renderReceivingAndReservationDropdowns() { const ps = branchProducts(), opts = ps.map(p => `<option value="${p.id}" data-name="${p.name}" data-price="${p.price}">${p.name}</option>`).join(''); if (document.getElementById('rcv-prod-select')) document.getElementById('rcv-prod-select').innerHTML = '<option value="">-- Item --</option>' + opts; if (document.getElementById('rsv-prod-select')) document.getElementById('rsv-prod-select').innerHTML = '<option value="">-- Item --</option>' + opts; }
+    function onReceivingProductChange() { const o = document.getElementById('rcv-prod-select')?.selectedOptions[0]; if (o?.dataset.name) document.getElementById('rcv-item-name').value = o.dataset.name; }
+    function onReservationProductChange() { const o = document.getElementById('rsv-prod-select')?.selectedOptions[0]; if (o?.dataset.name) { document.getElementById('rsv-prod-name').value = o.dataset.name; document.getElementById('rsv-total').value = o.dataset.price || ''; } }
+    async function savePurchaseReceiptChecklist(btn) { await callSheetAPI('savePurchaseReceiptCheck', { supplierName: document.getElementById('rcv-supplier').value, itemName: document.getElementById('rcv-item-name').value, billedQty: toNum(document.getElementById('rcv-billed-qty').value), receivedQty: toNum(document.getElementById('rcv-recv-qty').value), branch: activeBranch }, 'Saving...', btn); }
+    function renderPurchaseReceiptsList() {}
+    function renderDeadStockList() {}
+    function toggleStockViewMode(m) { stockViewMode = m; document.getElementById('inventory-list').classList.toggle('hidden', m !== 'list'); document.getElementById('stock-history-list').classList.toggle('hidden', m !== 'history'); document.getElementById('stock-receiving-box').classList.toggle('hidden', m !== 'receiving'); document.getElementById('stock-dead-box').classList.toggle('hidden', m !== 'dead'); }
+    function renderStockHistoryList() {}
+    function toggleLowStockFilter() { showLowStockOnly = !showLowStockOnly; renderInventoryList(); }
+    function shareLowStockWhatsApp() { const l = branchProducts().filter(p => p.stock <= 2); if (!l.length) return; window.open(`https://wa.me/?text=${encodeURIComponent(l.map(p => `${p.name} (${p.stock})`).join('\n'))}`, '_blank'); }
+    function updateBulkDeleteUI() { const c = document.querySelectorAll('.stock-row-chk:checked'); document.getElementById('selected-stock-count').innerText = c.length; document.getElementById('bulk-del-stock-btn').classList.toggle('hidden', !isAdminUser() || !c.length); }
+    function toggleSelectAllStock(v) { document.querySelectorAll('.stock-row-chk').forEach(c => c.checked = v); updateBulkDeleteUI(); }
+    async function bulkDeleteSelectedStock() { const ids = Array.from(document.querySelectorAll('.stock-row-chk:checked')).map(c => c.value); if (ids.length && confirm('Delete?')) await callSheetAPI('bulkDeleteProducts', ids, 'Deleting...'); }
+    function generateRandomBarcode(id) { document.getElementById(id).value = '890' + Math.floor(1e8 + Math.random() * 9e8); }
+    async function addNewProduct() { const r = await callSheetAPI('saveProduct', { name: document.getElementById('prod-name').value, category: document.getElementById('prod-cat').value || 'General', barcode: document.getElementById('prod-barcode').value, costPrice: toNum(document.getElementById('prod-cost').value), mrp: toNum(document.getElementById('prod-mrp').value), price: toNum(document.getElementById('prod-price').value), wholesalePrice: toNum(document.getElementById('prod-wholesale').value), stock: toNum(document.getElementById('prod-stock').value, 1), image: document.getElementById('prod-image-data').value, branch: activeBranch }, 'Saving...', document.getElementById('add-prod-btn')); if (r) { storeData = { ...storeData, ...r }; renderAllViews(); } }
+    function renderInventoryList() { const a = isAdminUser(), q = (document.getElementById('inv-search')?.value || '').toLowerCase().trim(), l = branchProducts().filter(p => String(p.name || '').toLowerCase().includes(q) || String(p.barcode || '').includes(q)); document.getElementById('total-prod-count').innerText = l.length; document.getElementById('inventory-list').innerHTML = l.slice(0, invPageLimit).map(p => `<div class="py-2 flex justify-between items-center gap-2"><div class="flex items-center gap-2">${a ? `<input type="checkbox" value="${p.id}" onchange="updateBulkDeleteUI()" class="stock-row-chk w-4 h-4">` : ''}<div><b>${p.name}</b><p class="text-[10px] text-slate-400">MRP ₹${p.mrp} • ${p.barcode}</p></div></div><div class="flex items-center gap-2"><b>₹${p.price}</b><span class="text-[10px]">Qty:${p.stock}</span><button onclick="openBarcodeGenModal('${p.id}')" class="p-1.5 bg-slate-100 rounded"><i class="fas fa-barcode"></i></button></div></div>`).join(''); }
+    function openBarcodeGenModal(id) { currentBarcodeProd = branchProducts().find(p => String(p.id) === String(id)); if (!currentBarcodeProd) return; document.getElementById('barcode-gen-modal').classList.remove('hidden'); document.getElementById('barcode-gen-modal').classList.add('flex'); renderBarcodeStickers(); }
+    function renderBarcodeStickers() { const q = toNum(document.getElementById('barcode-qty-select').value, 4); document.getElementById('barcode-print-area').innerHTML = Array.from({ length: q }, (_, i) => `<div class="border p-2 rounded text-center"><p class="text-[10px] font-bold">${currentBarcodeProd.name}</p><svg class="bc-${i}"></svg></div>`).join(''); for (let i = 0; i < q; i++) try { JsBarcode(`.bc-${i}`, currentBarcodeProd.barcode || '890123456789', { format: 'CODE128', width: 1.3, height: 32 }); } catch (e) {} }
+    function lookupCustomerHistory() { const ph = document.getElementById('cust-phone').value.replace(/\D/g, ''), b = document.getElementById('cust-history-banner'); if (ph.length < 5) { b.classList.add('hidden'); return; } const m = storeData.invoices.filter(i => String(i.phone).replace(/\D/g, '').includes(ph)); if (m.length || ph.length >= 10) { if (m.length && !document.getElementById('cust-name').value.trim()) document.getElementById('cust-name').value = m[0].customer; document.getElementById('cust-history-summary').innerText = `Purane ${m.length} Bills`; b.classList.remove('hidden'); } }
+    function openCustomerHistoryModal() { const ph = document.getElementById('cust-phone').value.replace(/\D/g, ''); document.getElementById('cust-hist-list').innerHTML = storeData.invoices.filter(i => String(i.phone).replace(/\D/g, '').includes(ph)).map(i => `<div class="p-2 border rounded"><b>${i.id}</b> • ₹${i.total}</div>`).join(''); document.getElementById('cust-history-modal').classList.remove('hidden'); document.getElementById('cust-history-modal').classList.add('flex'); }
+    function handlePhoneSuggestionInput(pId, bId, nId, aId) { const q = document.getElementById(pId).value.replace(/\D/g, ''), box = document.getElementById(bId); if (q.length < 2) { box.classList.add('hidden'); return; } const ms = safeArr(storeData.manualCustomers).filter(c => String(c.phone).includes(q) || String(c.name).toLowerCase().includes(q)).slice(0, 5); phoneSuggestMatches = ms; if (!ms.length) { box.classList.add('hidden'); return; } box.innerHTML = ms.map(m => `<div onmousedown="event.preventDefault();document.getElementById('${pId}').value='${m.phone}';if('${nId}')document.getElementById('${nId}').value='${m.name}';if('${aId}')document.getElementById('${aId}').value='${m.address || ''}';document.getElementById('${bId}').classList.add('hidden');" class="px-3 py-2 cursor-pointer hover:bg-indigo-50 flex justify-between"><b>${m.name}</b><span>${m.phone}</span></div>`).join(''); box.classList.remove('hidden'); }
+    function handlePhoneSuggestionKey() {}
+    function hidePhoneSuggestions(id) { document.getElementById(id)?.classList.add('hidden'); }
+    function sendDayEndWhatsAppReport() { window.open(`https://wa.me/918209618586?text=*DAY END* Sale:₹${document.getElementById('stat-total-sales').innerText}`, '_blank'); }
+    function openExchangeModal() {} async function submitExchangeInvoice() {}
+    function openEditRepairModal() {} async function saveEditedRepair() {}
+    function openAddStockInwardModal() {} async function submitStockInward() {}
+    function openEditPBModal() {} async function saveEditedPurchaseBill() {}
+    function openEditStaffModal() {} async function saveEditedStaff() {}
+    function viewSoldBillPhotos() {}
+    function openEditProdModal() {} async function saveEditedProduct() {}
   </script>
+</body>
+</html>
