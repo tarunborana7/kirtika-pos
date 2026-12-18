@@ -1543,8 +1543,31 @@
       } finally { btn.disabled = false; }
     }
 
-     function showReceiptModal(invId, dateStr, sale) {
-      lastReceipt = { invId, dateStr, ...sale };
+      function showReceiptModal(invId, dateStr, sale) {
+      lastReceipt = {
+        invId: invId || sale?.id || "",
+        dateStr: dateStr || sale?.date || "",
+        customerName: sale?.customerName || sale?.customer || "Walk-in Customer",
+        customerPhone: sale?.customerPhone || sale?.phone || "",
+        customerAddress: sale?.customerAddress || "",
+        customerGSTIN: sale?.customerGSTIN || "",
+        note: sale?.note || "",
+        items: sale?.items || "",
+        cart: sale?.cart || [],
+        cartJSON: sale?.cartJSON || sale?.CartJSON || "",
+        mrpTotal: toNum(sale?.mrpTotal, 0),
+        discount: toNum(sale?.discount, 0),
+        totalSavings: toNum(sale?.totalSavings, 0),
+        total: toNum(sale?.total, 0),
+        cashPaid: toNum(sale?.cashPaid, 0),
+        upiPaid: toNum(sale?.upiPaid, 0),
+        udharDue: toNum(sale?.udharDue, 0),
+        paymentMode: sale?.paymentMode || "UPI",
+        gstEnabled: Boolean(sale?.gstEnabled),
+        taxableTotal: toNum(sale?.taxableTotal, 0),
+        gstTotal: toNum(sale?.gstTotal, 0),
+        staffName: sale?.staffName || sale?.staff || ""
+      };
       document.getElementById('receipt-modal').classList.remove('hidden');
       document.getElementById('receipt-modal').classList.add('flex');
       setBillTheme(currentBillTheme || 'thermal');
@@ -1574,29 +1597,65 @@
       renderReceiptTheme();
     }
 
+    function parseItemsStringFallback_(itemsStr, totalAmt) {
+      const str = String(itemsStr || "").trim();
+      if (!str) return [];
+      const parts = str.split(",").map(s => s.trim()).filter(Boolean);
+      return parts.map(part => {
+        const m = part.match(/^(.*?)\s*\(x(\d+)\)\s*$/i);
+        if (m) {
+          const name = m[1].trim() || "Item";
+          const qty = Math.max(1, toNum(m[2], 1));
+          return { name, qty, price: parts.length === 1 ? +(totalAmt / qty).toFixed(2) : 0, mrp: 0, hsn: "8517" };
+        }
+        return { name: part, qty: 1, price: parts.length === 1 ? totalAmt : 0, mrp: 0, hsn: "8517" };
+      });
+    }
+
     function renderReceiptTheme() {
       if (!lastReceipt) return;
       const r = lastReceipt;
       const s = getShopSettings();
       const box = document.getElementById('receipt-print-area');
-      const rawCart = Array.isArray(r.cart) ? r.cart : safeJsonParse(r.cartJSON || r.CartJSON, []);
+
+      // 1. Safe Cart Extraction (NEVER empty if items string exists)
+      let rawCart = Array.isArray(r.cart) ? r.cart : [];
+      if (!rawCart.length && r.cartJSON) {
+        try { rawCart = typeof r.cartJSON === "string" ? JSON.parse(r.cartJSON) : r.cartJSON; } catch (e) { rawCart = []; }
+      }
+      if (!Array.isArray(rawCart) || !rawCart.length) {
+        rawCart = parseItemsStringFallback_(r.items, toNum(r.total, 0));
+      }
+
       const rCart = rawCart.length
-        ? rawCart.map(c => ({
-            name: c.name || c.item || "Item",
-            qty: Math.max(1, toNum(c.qty, 1)),
-            price: toNum(c.price, 0),
-            mrp: toNum(c.mrp, c.price),
-            hsn: c.hsn || "8517",
-            gstPercent: toNum(c.gstPercent, 18)
-          }))
+        ? rawCart.map(c => {
+            const qty = Math.max(1, toNum(c.qty, 1));
+            const price = toNum(c.price, 0);
+            const mrp = Math.max(price, toNum(c.mrp, price));
+            return {
+              name: c.name || c.item || "Item",
+              qty,
+              price,
+              mrp,
+              hsn: c.hsn || "8517",
+              gstPercent: toNum(c.gstPercent, 18)
+            };
+          })
         : [{ name: r.items || "Item", qty: 1, price: toNum(r.total, 0), mrp: toNum(r.mrpTotal, r.total), hsn: "8517", gstPercent: 18 }];
 
-      const totalAmt = toNum(r.total, rCart.reduce((sum, x) => sum + x.price * x.qty, 0));
-      const mrpTotal = Math.max(totalAmt, toNum(r.mrpTotal, rCart.reduce((sum, x) => sum + Math.max(x.mrp, x.price) * x.qty, 0)));
-      const disc = toNum(r.discount, 0);
+      // 2. Accurate Totals & Discount Calculation
+      const cartSubTotal = rCart.reduce((sum, x) => sum + (x.price * x.qty), 0);
+      const cartMrpTotal = rCart.reduce((sum, x) => sum + (Math.max(x.mrp, x.price) * x.qty), 0);
+      const totalAmt = toNum(r.total, cartSubTotal) || cartSubTotal;
+      const extraDisc = toNum(r.discount, 0);
+      const mrpTotal = Math.max(totalAmt + extraDisc, toNum(r.mrpTotal, 0), cartMrpTotal);
+      const mrpDiscount = Math.max(0, mrpTotal - (totalAmt + extraDisc));
+      const totalSavings = Math.max(toNum(r.totalSavings, 0), mrpTotal - totalAmt);
+
       const gstEnabled = Boolean(r.gstEnabled || currentBillTheme === 'a4_gst');
-      const taxable = gstEnabled ? toNum(r.taxableTotal, +(totalAmt / 1.18).toFixed(2)) : totalAmt;
-      const gstAmt = gstEnabled ? toNum(r.gstTotal, +(totalAmt - taxable).toFixed(2)) : 0;
+      const taxable = gstEnabled ? (toNum(r.taxableTotal, 0) || +(totalAmt / 1.18).toFixed(2)) : totalAmt;
+      const gstAmt = gstEnabled ? (toNum(r.gstTotal, 0) || +(totalAmt - taxable).toFixed(2)) : 0;
+
       const isA4 = currentBillTheme === 'a4_pro' || currentBillTheme === 'a4_gst';
       const isDark = currentBillTheme === 'dark';
 
@@ -1620,14 +1679,22 @@
           ? "text-center bg-slate-900 text-amber-300 p-2.5 rounded-lg"
           : "text-center border-b pb-2";
 
+      // Clear, non-overlapping columns: Item | Qty | MRP | Rate | Amt
       const rowsHtml = rCart.map((c, idx) => `
         <tr class="border-b ${isDark ? 'border-slate-800' : 'border-slate-100'}">
-          <td class="py-1 text-left">${isA4 ? (idx + 1) + '. ' : ''}${c.name}</td>
-          ${isA4 ? `<td class="py-1 text-center font-mono">${c.hsn}</td>` : ''}
-          <td class="py-1 text-center">${c.qty}</td>
+          <td class="py-1 text-left pr-1">${isA4 ? (idx + 1) + '. ' : ''}${c.name}</td>
+          ${isA4 ? `<td class="py-1 text-center font-mono text-[10px]">${c.hsn}</td>` : ''}
+          <td class="py-1 text-center font-bold">${c.qty}</td>
+          <td class="py-1 text-right text-[10px] opacity-70">₹${c.mrp}</td>
           <td class="py-1 text-right">₹${c.price}</td>
           <td class="py-1 text-right font-bold">₹${(c.price * c.qty).toFixed(0)}</td>
         </tr>`).join('');
+
+      const noteBox = r.note
+        ? `<div class="p-2 rounded-lg text-[10px] ${isDark ? 'bg-slate-900 border border-slate-700 text-slate-300' : 'bg-amber-50/80 border border-amber-200 text-slate-700'}">
+            <b>Note:</b> ${r.note}
+          </div>`
+        : '';
 
       const gstBox = gstEnabled
         ? `<div class="p-2 rounded-lg text-[10px] ${isDark ? 'bg-emerald-950/60 border border-emerald-700 text-emerald-200' : 'bg-emerald-50 border border-emerald-200 text-emerald-900'}">
@@ -1637,9 +1704,11 @@
         : '';
 
       const paySummary = `
-        <div class="space-y-0.5 text-[11px] ${isDark ? 'text-slate-300' : 'text-slate-600'}">
+        <div class="space-y-0.5 text-[11px] ${isDark ? 'text-slate-300' : 'text-slate-700'}">
           <div class="flex justify-between"><span>MRP Total</span><span>₹${mrpTotal.toFixed(0)}</span></div>
-          ${disc > 0 ? `<div class="flex justify-between"><span>Discount</span><span>-₹${disc.toFixed(0)}</span></div>` : ''}
+          ${mrpDiscount > 0 ? `<div class="flex justify-between text-emerald-600 font-bold"><span>MRP Discount</span><span>-₹${mrpDiscount.toFixed(0)}</span></div>` : ''}
+          ${extraDisc > 0 ? `<div class="flex justify-between text-sky-600 font-bold"><span>Extra Discount</span><span>-₹${extraDisc.toFixed(0)}</span></div>` : ''}
+          ${totalSavings > 0 ? `<div class="flex justify-between text-amber-600 font-black"><span>Total Bachat / Savings</span><span>-₹${totalSavings.toFixed(0)}</span></div>` : ''}
           ${toNum(r.cashPaid, 0) > 0 ? `<div class="flex justify-between"><span>Cash Paid</span><span>₹${toNum(r.cashPaid, 0)}</span></div>` : ''}
           ${toNum(r.upiPaid, 0) > 0 ? `<div class="flex justify-between"><span>UPI Paid</span><span>₹${toNum(r.upiPaid, 0)}</span></div>` : ''}
           ${toNum(r.udharDue, 0) > 0 ? `<div class="flex justify-between font-bold text-rose-500"><span>Baaki Udhar</span><span>₹${toNum(r.udharDue, 0)}</span></div>` : ''}
@@ -1657,7 +1726,7 @@
             <span>${r.dateStr || ''}</span>
           </div>
           <div class="text-[10px]">
-            Party: <b>${r.customerName || 'Walk-in Customer'}</b> ${r.customerPhone ? '(' + r.customerPhone + ')' : ''}
+            Party: <b>${r.customerName || r.customer || 'Walk-in Customer'}</b> ${r.customerPhone ? '(' + r.customerPhone + ')' : ''}
           </div>
           <table class="w-full text-[11px] border-collapse">
             <thead>
@@ -1665,12 +1734,14 @@
                 <th class="py-1 text-left">Item</th>
                 ${isA4 ? '<th class="py-1 text-center">HSN</th>' : ''}
                 <th class="py-1 text-center">Qty</th>
+                <th class="py-1 text-right">MRP</th>
                 <th class="py-1 text-right">Rate</th>
                 <th class="py-1 text-right">Amt</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
+          ${noteBox}
           ${gstBox}
           ${paySummary}
           <div class="flex justify-between items-center pt-1.5 border-t ${isDark ? 'border-slate-700 text-amber-300' : 'border-slate-300 text-slate-900'} font-black text-sm">
@@ -1705,29 +1776,32 @@
     function reprintSavedInvoice(id) {
       const inv = safeArr(storeData.invoices).find(x => String(x.id) === String(id));
       if (!inv) return;
-      const parsedCart = Array.isArray(inv.cart) ? inv.cart : safeJsonParse(inv.cartJSON || inv.CartJSON, []);
       showReceiptModal(inv.id, inv.date, {
-        customerName: inv.customer,
-        customerPhone: inv.phone,
-        customerGSTIN: inv.customerGSTIN,
-        gstEnabled: inv.gstEnabled,
-        taxableTotal: inv.taxableTotal,
-        gstTotal: inv.gstTotal,
-        mrpTotal: inv.mrpTotal,
-        discount: inv.discount,
-        cashPaid: inv.cashPaid,
-        upiPaid: inv.upiPaid,
-        udharDue: inv.udharDue,
-        paymentMode: inv.paymentMode,
-        total: inv.total,
-        cart: parsedCart.length ? parsedCart : [{ name: inv.items || "Item", price: inv.total, qty: 1 }]
+        customerName: inv.customer || "Walk-in Customer",
+        customerPhone: inv.phone || "",
+        customerGSTIN: inv.customerGSTIN || "",
+        gstEnabled: Boolean(inv.gstEnabled),
+        taxableTotal: toNum(inv.taxableTotal, 0),
+        gstTotal: toNum(inv.gstTotal, 0),
+        mrpTotal: toNum(inv.mrpTotal, 0),
+        discount: toNum(inv.discount, 0),
+        totalSavings: toNum(inv.totalSavings, 0),
+        cashPaid: toNum(inv.cashPaid, 0),
+        upiPaid: toNum(inv.upiPaid, 0),
+        udharDue: toNum(inv.udharDue, 0),
+        paymentMode: inv.paymentMode || "UPI",
+        total: toNum(inv.total, 0),
+        note: inv.note || "",
+        items: inv.items || "",
+        cart: Array.isArray(inv.cart) ? inv.cart : [],
+        cartJSON: inv.cartJSON || inv.CartJSON || ""
       });
     }
 
     function shareWhatsAppReceipt() {
       if (!lastReceipt) return;
       const ph = lastReceipt.customerPhone ? '91' + String(lastReceipt.customerPhone).replace(/\D/g, '').slice(-10) : '';
-      window.open(`https://wa.me/${ph}?text=*${encodeURIComponent(getShopSettings().shopName)}*%0ABill: ${lastReceipt.invId}%0ATotal: ₹${lastReceipt.total}`, '_blank');
+      window.open(`https://wa.me/${ph}?text=*${encodeURIComponent(getShopSettings().shopName)}*%0ABill: ${lastReceipt.invId}%0AParty: ${encodeURIComponent(lastReceipt.customerName)}%0ATotal: ₹${lastReceipt.total}`, '_blank');
     }
     function openExchangeModal(invId) { const inv = safeArr(storeData.invoices).find(x => String(x.id) === String(invId)); if (!inv) return; const items = safeArr(inv.cart).length ? safeArr(inv.cart) : [{ name: inv.items, price: inv.total, qty: 1 }]; document.getElementById('ex-inv-id').value = inv.id; document.getElementById('ex-inv-label').innerText = `${inv.customer} • ${inv.id}`; document.getElementById('ex-ret-idx').innerHTML = items.map((it, i) => `<option value="${i}">${it.name} (₹${it.price} × ${it.qty})</option>`).join(''); document.getElementById('ex-new-prod').innerHTML = `<option value="">-- Sirf Return --</option>` + branchProducts().map(p => `<option value="${p.id}" data-price="${p.price}">${p.name} (₹${p.price})</option>`).join(''); document.getElementById('exchange-bill-modal').classList.remove('hidden'); document.getElementById('exchange-bill-modal').classList.add('flex'); }
     async function submitExchangeInvoice(btn) { const res = await callSheetAPI("exchangeInvoiceItems", { invoiceId: document.getElementById('ex-inv-id').value, returnItemIndex: toNum(document.getElementById('ex-ret-idx').value, 0), returnQty: toNum(document.getElementById('ex-ret-qty').value, 1), newProductId: document.getElementById('ex-new-prod').value, newQty: toNum(document.getElementById('ex-new-qty').value, 1), newPrice: toNum(document.getElementById('ex-new-price').value, 0), diffPaid: toNum(document.getElementById('ex-diff-paid').value, 0), diffMode: document.getElementById('ex-diff-mode').value }, "Processing...", btn); if (!res) return; storeData = { ...storeData, ...res }; saveLocalStoreCache(storeData); closeModalById('exchange-bill-modal'); renderAllViews(); }
