@@ -3236,14 +3236,24 @@
       }).join('') : `<p class="text-center text-slate-400 py-5">Abhi phone wale customers nahi hain.</p>`;
     }
   </script>
-  <script>
+ <script>
 (function () {
+  if (window.__KM_FINAL_ADDON_LOADED__) return;
+  window.__KM_FINAL_ADDON_LOADED__ = true;
+
+  // ===== CONFIG (GST nahi hai toh blank rakho) =====
+  const SELLER_STATE_CODE = '08'; // 08 = Rajasthan
+  const SELLER_GSTIN = ''; // Jab GST mile tab yahan daalna
   const PB_KEY = 'km_addon_pbills_v1';
+
   const pad2 = n => String(n).padStart(2, '0');
+  const r2 = n => Math.round((Number(n) || 0) * 100) / 100;
+
   const nowTimeStr = () => {
     const d = new Date();
     return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
   };
+
   const normalizeBillTime = raw => {
     const s = String(raw || '').trim();
     if (!s) return `${new Date().toLocaleDateString('en-IN')} ${nowTimeStr()}`;
@@ -3252,49 +3262,122 @@
     return s;
   };
 
-  // 1) Bill time (00 fix) + GST fields in receipt wrapper
-  if (typeof window.showReceiptModal === 'function') {
-    const origShow = window.showReceiptModal;
-    window.showReceiptModal = function (invId, dateStr, sale = {}) {
-      const fixedDate = normalizeBillTime(dateStr);
-      const gstOn = Boolean(document.getElementById('addon-gst-toggle')?.checked || sale.gstEnabled);
-      const gstin = (document.getElementById('addon-gst-input')?.value || sale.customerGSTIN || '').trim().toUpperCase();
-      const out = origShow.call(this, invId, fixedDate, { ...sale, gstEnabled: gstOn, customerGSTIN: gstin });
-      const area = document.getElementById('receipt-print-area');
-      if (area && !area.dataset.addonGstPatched) {
-        const total = Number(sale.total || 0);
-        const taxable = total ? (total / 1.18).toFixed(2) : '0.00';
-        const gstAmt = total ? (total - Number(taxable)).toFixed(2) : '0.00';
-        const box = document.createElement('div');
-        box.id = 'addon-receipt-meta';
-        box.className = 'mt-2 p-2 rounded-lg bg-slate-100 text-slate-900 text-[10px] font-mono';
-        box.innerHTML = `Time: <b>${fixedDate}</b>` + (gstOn ? ` | GSTIN: <b>${gstin || 'N/A'}</b> | Taxable: ₹${taxable} | CGST+SGST: ₹${gstAmt}` : '');
-        area.appendChild(box);
-      }
-      return out;
-    };
+  function calcGSTBreakdown() {
+    // Default OFF: jab tak toggle on na ho, normal bill hi rahega
+    const enabled = Boolean(document.getElementById('addon-gst-toggle')?.checked);
+    const rate = Number(document.getElementById('addon-gst-rate')?.value || 18);
+    const mode = document.getElementById('addon-gst-mode')?.value || 'inclusive';
+    const place = document.getElementById('addon-gst-pos')?.value || 'intra';
+    const buyerGstin = (document.getElementById('addon-gst-input')?.value || '').trim().toUpperCase();
+    const hsn = (document.getElementById('addon-gst-hsn')?.value || '8517').trim();
+
+    const subTotal = Array.isArray(window.cart)
+      ? window.cart.reduce((s, c) => s + Number(c.price || 0) * Number(c.qty || 1), 0)
+      : Number(document.getElementById('cart-final-total')?.innerText || 0);
+    const extraDisc = Number(document.getElementById('bill-discount')?.value || 0);
+    const baseNet = Math.max(0, subTotal - extraDisc);
+
+    if (!enabled) {
+      return {
+        enabled: false, rate: 0, mode, place, buyerGstin, hsn,
+        taxable: r2(baseNet), cgst: 0, sgst: 0, igst: 0, totalTax: 0,
+        exactTotal: r2(baseNet), roundOff: 0, grandTotal: Math.round(baseNet)
+      };
+    }
+
+    let taxable = 0, totalTax = 0, exactTotal = 0;
+    if (mode === 'inclusive') {
+      taxable = r2(baseNet / (1 + rate / 100));
+      totalTax = r2(baseNet - taxable);
+      exactTotal = r2(baseNet);
+    } else {
+      taxable = r2(baseNet);
+      totalTax = r2(taxable * (rate / 100));
+      exactTotal = r2(taxable + totalTax);
+    }
+
+    const cgst = place === 'intra' ? r2(totalTax / 2) : 0;
+    const sgst = place === 'intra' ? r2(totalTax - cgst) : 0;
+    const igst = place === 'inter' ? r2(totalTax) : 0;
+    const grandTotal = Math.round(exactTotal);
+    const roundOff = r2(grandTotal - exactTotal);
+
+    return { enabled, rate, mode, place, buyerGstin, hsn, taxable, cgst, sgst, igst, totalTax, exactTotal, roundOff, grandTotal };
   }
 
-  // 2) Billing cart mein GST toggle + GSTIN inject
-  function injectBillingGstControls() {
+  function injectFullGSTPanel() {
     const cartPanel = document.getElementById('billing-cart-panel');
-    if (!cartPanel || document.getElementById('addon-gst-wrap')) return;
+    if (!cartPanel || document.getElementById('addon-gst-panel')) return;
     const payMode = document.getElementById('pay-mode');
     const anchor = payMode ? payMode.parentElement : cartPanel;
-    const wrap = document.createElement('div');
-    wrap.id = 'addon-gst-wrap';
-    wrap.className = 'grid grid-cols-2 gap-2 mt-2 text-xs';
-    wrap.innerHTML = `
-      <label class="flex items-center gap-1.5 p-2 bg-emerald-50 border border-emerald-200 rounded-lg font-bold text-emerald-900 cursor-pointer">
-        <input type="checkbox" id="addon-gst-toggle" class="accent-emerald-600">
-        <span>GST Bill (18%)</span>
-      </label>
-      <input type="text" id="addon-gst-input" placeholder="Buyer GSTIN (Optional)" class="p-2 bg-slate-50 border rounded-lg font-mono uppercase">
+
+    const panel = document.createElement('div');
+    panel.id = 'addon-gst-panel';
+    panel.className = 'mt-2 p-2.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs';
+    panel.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <label class="flex items-center gap-1.5 font-extrabold text-slate-800 cursor-pointer">
+          <input type="checkbox" id="addon-gst-toggle" class="accent-emerald-600 w-4 h-4">
+          <span>GST Option (Optional - Off by default)</span>
+        </label>
+        <select id="addon-gst-rate" class="p-1 bg-white border rounded font-bold text-[11px]">
+          <option value="0">0%</option><option value="5">5%</option><option value="12">12%</option>
+          <option value="18" selected>18%</option><option value="28">28%</option>
+        </select>
+      </div>
+      <div id="addon-gst-fields" class="hidden space-y-1.5">
+        <div class="grid grid-cols-2 gap-1.5">
+          <select id="addon-gst-mode" class="p-1.5 bg-white border rounded-lg font-bold text-[11px]">
+            <option value="inclusive">Inclusive</option><option value="exclusive">Exclusive (+Tax)</option>
+          </select>
+          <select id="addon-gst-pos" class="p-1.5 bg-white border rounded-lg font-bold text-[11px]">
+            <option value="intra">Intra-State</option><option value="inter">Inter-State</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <input id="addon-gst-input" placeholder="Buyer GSTIN (Optional)" class="p-1.5 bg-white border rounded-lg font-mono uppercase text-[11px]">
+          <input id="addon-gst-hsn" value="8517" placeholder="HSN Code" class="p-1.5 bg-white border rounded-lg font-mono text-[11px]">
+        </div>
+        <div id="addon-gst-live" class="p-2 bg-white border border-slate-200 rounded-lg font-mono text-[10px] space-y-0.5 text-slate-800"></div>
+      </div>
     `;
-    anchor.insertAdjacentElement('afterend', wrap);
+    anchor.insertAdjacentElement('afterend', panel);
+
+    document.getElementById('addon-gst-input').addEventListener('input', e => {
+      const code = e.target.value.trim().slice(0, 2);
+      if (/^\d{2}$/.test(code)) {
+        document.getElementById('addon-gst-pos').value = (code === SELLER_STATE_CODE) ? 'intra' : 'inter';
+      }
+      refreshGSTLiveUI();
+    });
+    ['addon-gst-toggle', 'addon-gst-rate', 'addon-gst-mode', 'addon-gst-pos', 'addon-gst-hsn'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', refreshGSTLiveUI);
+      document.getElementById(id)?.addEventListener('input', refreshGSTLiveUI);
+    });
   }
 
-  // 3) Customers list mein Call ke jagah WhatsApp button
+  function refreshGSTLiveUI() {
+    const fields = document.getElementById('addon-gst-fields');
+    const live = document.getElementById('addon-gst-live');
+    if (!fields || !live) return;
+    const g = calcGSTBreakdown();
+    fields.classList.toggle('hidden', !g.enabled);
+    if (!g.enabled) return;
+
+    const taxLine = g.place === 'intra'
+      ? `CGST (${g.rate / 2}%): ₹${g.cgst.toFixed(2)} | SGST (${g.rate / 2}%): ₹${g.sgst.toFixed(2)}`
+      : `IGST (${g.rate}%): ₹${g.igst.toFixed(2)}`;
+
+    live.innerHTML = `
+      <div class="flex justify-between"><span>Taxable:</span><b>₹${g.taxable.toFixed(2)}</b></div>
+      <div class="flex justify-between text-emerald-700"><span>${taxLine}</span></div>
+      <div class="flex justify-between"><span>Round Off:</span><span>₹${g.roundOff.toFixed(2)}</span></div>
+      <div class="flex justify-between border-t pt-0.5 text-[11px] font-black"><span>Total:</span><span>₹${g.grandTotal}</span></div>
+    `;
+    const finalEl = document.getElementById('cart-final-total');
+    if (finalEl && g.mode === 'exclusive') finalEl.innerText = g.grandTotal;
+  }
+
   function swapCustomerCallWithWhatsApp() {
     const list = document.getElementById('unique-customers-list');
     if (!list) return;
@@ -3302,13 +3385,7 @@
       if (link.dataset.waSwapped) return;
       const digits = link.href.replace(/\D/g, '').slice(-10);
       if (digits.length < 10) return;
-      const rowText = link.closest('div')?.parentElement?.textContent || '';
-      const hasGift = /gift|reward|unlock/i.test(rowText);
-      const msg = encodeURIComponent(
-        hasGift
-          ? 'Namaste, Kirtika Mobile mein aapka VIP gift unlock ho gaya hai!'
-          : 'Namaste, Kirtika Mobile - The TB Store se sampark karne ke liye dhanyawad.'
-      );
+      const msg = encodeURIComponent('Namaste, Kirtika Mobile - The TB Store se sampark karne ke liye dhanyawad.');
       link.href = `https://wa.me/91${digits}?text=${msg}`;
       link.target = '_blank';
       link.rel = 'noopener';
@@ -3318,7 +3395,6 @@
     });
   }
 
-  // 4) Manual Add + Edit Purchase Bills (Supplier, Contact, GST, Bill No., Date, Amount)
   const loadPBs = () => { try { return JSON.parse(localStorage.getItem(PB_KEY) || '[]'); } catch (e) { return []; } };
   const savePBs = arr => { try { localStorage.setItem(PB_KEY, JSON.stringify(arr)); } catch (e) {} };
 
@@ -3428,9 +3504,56 @@
   }
 
   function runAddons() {
-    try { injectBillingGstControls(); } catch (e) { console.error(e); }
+    try { injectFullGSTPanel(); refreshGSTLiveUI(); } catch (e) { console.error(e); }
     try { swapCustomerCallWithWhatsApp(); } catch (e) { console.error(e); }
     try { injectManualPurchaseBillHub(); } catch (e) { console.error(e); }
+  }
+
+  if (typeof window.updateCartTotals === 'function') {
+    const origUpdate = window.updateCartTotals;
+    window.updateCartTotals = function (...args) {
+      const out = origUpdate.apply(this, args);
+      try { refreshGSTLiveUI(); } catch (e) { console.error(e); }
+      return out;
+    };
+  }
+
+  if (typeof window.showReceiptModal === 'function') {
+    const origShow = window.showReceiptModal;
+    window.showReceiptModal = function (invId, dateStr, sale = {}) {
+      const fixedDate = normalizeBillTime(dateStr);
+      const g = calcGSTBreakdown();
+      const out = origShow.call(this, invId, fixedDate, { ...sale, gstMeta: g });
+      const area = document.getElementById('receipt-print-area');
+      area?.querySelectorAll('#addon-receipt-meta, #addon-tax-invoice-box').forEach(n => n.remove());
+
+      if (area) {
+        const meta = document.createElement('div');
+        meta.id = 'addon-receipt-meta';
+        meta.className = 'mt-2 p-1.5 rounded-lg bg-slate-100 text-slate-900 text-[10px] font-mono';
+        meta.innerText = `Time: ${fixedDate}`;
+        area.appendChild(meta);
+
+        if (g.enabled) {
+          const sellerLine = SELLER_GSTIN ? `Seller GSTIN: <b>${SELLER_GSTIN}</b>` : `Non-GST Firm (No GSTIN Registered)`;
+          const box = document.createElement('div');
+          box.id = 'addon-tax-invoice-box';
+          box.className = 'mt-1.5 p-2.5 bg-white border-2 border-slate-800 rounded-lg text-[10px] text-slate-900 font-mono space-y-1';
+          box.innerHTML = `
+            <div class="font-black text-center border-b border-slate-400 pb-1">OPTIONAL TAX BREAKUP (${g.rate}% • ${g.mode.toUpperCase()})</div>
+            <div class="flex justify-between"><span>${sellerLine}</span><span>HSN: <b>${g.hsn}</b></span></div>
+            <div>Buyer GSTIN: <b>${g.buyerGstin || 'Unregistered / Consumer'}</b></div>
+            <div class="flex justify-between pt-1 border-t">
+              <span>Taxable: ₹${g.taxable.toFixed(2)}</span>
+              <span>${g.place === 'intra' ? `CGST ₹${g.cgst.toFixed(2)} + SGST ₹${g.sgst.toFixed(2)}` : `IGST ₹${g.igst.toFixed(2)}`}</span>
+              <b>Total: ₹${g.grandTotal}</b>
+            </div>
+          `;
+          area.appendChild(box);
+        }
+      }
+      return out;
+    };
   }
 
   if (typeof window.renderAllViews === 'function') {
@@ -3441,7 +3564,8 @@
       return out;
     };
   }
-  window.addEventListener('DOMContentLoaded', () => setTimeout(runAddons, 200));
+
+  window.addEventListener('DOMContentLoaded', () => setTimeout(runAddons, 250));
 })();
 </script>
 </body>
